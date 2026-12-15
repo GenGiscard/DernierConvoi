@@ -691,7 +691,7 @@ function paint(){
 
 const ILLI={"antiquaire": "assets/2f70dd1d44.jpg", "atelier": "assets/fbd1a8102d.jpg", "butin": "assets/f0cbed5e80.jpg", "forge": "assets/1c02ceb3ed.jpg", "marche": "assets/14e977dffb.jpg", "pret": "assets/e11fda1aed.jpg", "raid": "assets/543eb78082.jpg", "soir": "assets/667dce0872.jpg", "spec_Acier": "assets/c734b83a6b.jpg", "spec_Atelier": "assets/c237095c38.jpg", "spec_Chimie": "assets/886203c266.jpg", "spec_Feu": "assets/bc76d7b93a.jpg", "spec_Signal": "assets/1e896015b1.jpg", "_cadre": "assets/ecd67662b4.png", "_tole": "assets/e60e8910b3.jpg"};
 
-const DUI={"st_r": "assets/36588ed36b.png", "st_v": "assets/56fe655a15.png", "paper": "assets/2a649b77be.png", "sif0": "assets/b104ac167d.png", "sif1": "assets/50e2b2fc78.png", "tdb": "assets/dc1b86d33e.png"};
+const DUI={"st_r": "assets/36588ed36b.png", "st_v": "assets/56fe655a15.png", "paper": "assets/08be037515.png", "sif0": "assets/b104ac167d.png", "sif1": "assets/50e2b2fc78.png", "tdb": "assets/dc1b86d33e.png"};
 
 const LEVI=new Image();LEVI.src="assets/05bff0af94.png";
 
@@ -1518,7 +1518,7 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .cab .mano .aiguille{left:91px!important;top:84px!important;width:72px!important;height:10px!important;transform-origin:38px 50%!important}
 .cab .mano .val{left:113px!important;top:105px!important;font-size:11px!important;background:#1a120c!important;border:1px solid #6a4a22;border-radius:2px}
 .cab .mano .lbl,.cab .fente .n,.cab .leviers .tag{font-family:'Stardos Stencil',monospace!important;letter-spacing:1px;color:#2a1808!important;text-shadow:0 1px 0 rgba(255,236,190,.55)!important;
- background:radial-gradient(circle at 6px 50%,#4a2e12 0 1.4px,#f6dc9a 1.9px,transparent 2.6px),radial-gradient(circle at calc(100% - 6px) 50%,#4a2e12 0 1.4px,#f6dc9a 1.9px,transparent 2.6px),linear-gradient(#e2bf74,#b08440 55%,#82592a)!important;
+ background:linear-gradient(#4a2e12,#4a2e12) left 6px center/2px 2px no-repeat,linear-gradient(#4a2e12,#4a2e12) right 6px center/2px 2px no-repeat,linear-gradient(#f0d08a 0 1px,#d4ab62 1px 3px,#b08440 3px calc(100% - 3px),#82592a calc(100% - 3px))!important;
  border:1px solid #3a2410!important;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,244,210,.7),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.65)!important;padding:2px 14px 3px!important;box-sizing:border-box;white-space:nowrap}
 .cab .mano .lbl{left:126px!important;top:146px!important;width:auto!important;transform:translateX(-50%);font-size:10px!important;letter-spacing:0!important;line-height:13px}
 .cab .fente .n{left:203px!important;top:143px!important;width:62px!important;font-size:16px!important;line-height:16px;padding:2px 6px 1px!important;font-family:'Pixelify Sans',monospace!important;font-weight:700}
@@ -1527,29 +1527,25 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .cab .leviers .tag.off{filter:saturate(.35) brightness(.8)}
 .cab .leviers .btns button{font-family:'Stardos Stencil',monospace!important;color:#e9d6ae!important;background:linear-gradient(#4a3a2c,#2a1e16)!important;border:1px solid #0e0905!important;box-shadow:inset 0 0 0 1px #8a6a3a,inset 0 1px 0 1px rgba(255,220,160,.2),0 2px 0 #0a0604!important;border-radius:2px}
 .cab .leviers .btns button.on{color:#ffe08a!important;box-shadow:inset 0 0 0 1px #e8b923,0 0 6px rgba(232,185,35,.5),0 2px 0 #0a0604!important}
-/* boutons : plaque rivetée, relief, enfoncement au clic */
-.cab .scene button:not(.ch),#ov button.go,#ov .pan button,.cab #fin button{position:relative;font-family:'Stardos Stencil',monospace!important;font-size:17px!important;letter-spacing:1px;color:#ffe9be!important;padding:7px 24px 8px!important;
- border:2px solid #140b06!important;border-radius:3px;cursor:pointer;text-shadow:0 2px 0 #120a06;
- background:radial-gradient(circle at 7px 7px,#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) 7px,#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),
-  radial-gradient(circle at 7px calc(100% - 7px),#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),
-  linear-gradient(#5e4632,#3c2b1e 52%,#2a1d14)!important;
- box-shadow:inset 0 0 0 2px #b8913e,inset 0 3px 0 2px rgba(255,222,160,.22),inset 0 -3px 0 2px rgba(0,0,0,.4),0 4px 0 #0c0805,0 7px 12px rgba(0,0,0,.55)!important;transition:transform .07s,filter .12s,box-shadow .12s}
-.cab .scene button.go,#ov button.go,.cab #fin button.go{color:#fff3dc!important;font-size:19px!important;padding:9px 30px 10px!important;
- background:radial-gradient(circle at 7px 7px,#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) 7px,#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),
-  radial-gradient(circle at 7px calc(100% - 7px),#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),
-  linear-gradient(#c8462a,#962a18 52%,#641408)!important;
- box-shadow:inset 0 0 0 2px #ffd166,inset 0 3px 0 2px rgba(255,214,150,.35),inset 0 -3px 0 2px rgba(0,0,0,.35),0 4px 0 #2a0804,0 0 16px rgba(255,120,60,.35),0 8px 14px rgba(0,0,0,.6)!important;animation:gopulse 2.4s ease-in-out infinite}
-@keyframes gopulse{50%{filter:brightness(1.12)}}
-.cab .scene button:not(.ch):not(:disabled):hover,#ov button.go:hover,#ov .pan button:hover,.cab #fin button:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.cab .scene button:not(.ch):not(:disabled):active,#ov button.go:active,#ov .pan button:active,.cab #fin button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #b8913e,inset 0 3px 6px rgba(0,0,0,.5),0 1px 0 #0c0805!important}
+/* boutons : plaque de métal en pixel art (aplats, arêtes nettes, rivets carrés) */
+.cab .scene button:not(.ch),#ov button.go,#ov .pan button,.cab #fin button{position:relative;font-family:'Stardos Stencil',monospace!important;font-size:17px!important;letter-spacing:1px;color:#f6e2b4!important;padding:7px 24px 8px!important;
+ border:2px solid #120a05!important;border-radius:0!important;cursor:pointer;text-shadow:2px 2px 0 #140a04;image-rendering:pixelated;
+ background:linear-gradient(#e8c27a,#e8c27a) left 4px top 4px/3px 3px no-repeat, linear-gradient(#e8c27a,#e8c27a) right 4px top 4px/3px 3px no-repeat, linear-gradient(#e8c27a,#e8c27a) left 4px bottom 4px/3px 3px no-repeat, linear-gradient(#e8c27a,#e8c27a) right 4px bottom 4px/3px 3px no-repeat,linear-gradient(#8a6a44 0 2px,#5a4430 2px 4px,#46342a 4px calc(100% - 6px),#2e2219 calc(100% - 6px) calc(100% - 2px),#1e160f calc(100% - 2px))!important;
+ box-shadow:inset 2px 0 0 #6e5236,inset -2px 0 0 #2a1e15,0 4px 0 #0c0805,4px 4px 0 rgba(0,0,0,.35)!important;transition:transform .06s steps(2),filter .1s steps(2)}
+.cab .scene button.go,#ov button.go,.cab #fin button.go{color:#fff2d8!important;font-size:19px!important;padding:9px 30px 10px!important;
+ background:linear-gradient(#ffe08a,#ffe08a) left 4px top 4px/3px 3px no-repeat, linear-gradient(#ffe08a,#ffe08a) right 4px top 4px/3px 3px no-repeat, linear-gradient(#ffe08a,#ffe08a) left 4px bottom 4px/3px 3px no-repeat, linear-gradient(#ffe08a,#ffe08a) right 4px bottom 4px/3px 3px no-repeat,linear-gradient(#f08a5a 0 2px,#d0583a 2px 4px,#a83822 4px calc(100% - 6px),#7a2414 calc(100% - 6px) calc(100% - 2px),#561608 calc(100% - 2px))!important;
+ box-shadow:inset 2px 0 0 #c8583a,inset -2px 0 0 #6a1c0c,0 0 0 2px #ffd166,0 4px 0 2px #2a0804,4px 6px 0 rgba(0,0,0,.35)!important;animation:gopulse 1.6s steps(2) infinite}
+@keyframes gopulse{50%{filter:brightness(1.1)}}
+.cab .scene button:not(.ch):not(:disabled):hover,#ov button.go:hover,#ov .pan button:hover,.cab #fin button:hover{filter:brightness(1.18);transform:translateY(-2px)}
+.cab .scene button:not(.ch):not(:disabled):active,#ov button.go:active,#ov .pan button:active,.cab #fin button:active{transform:translateY(2px);filter:brightness(.92)}
 .cab .scene button:disabled{filter:grayscale(.8) brightness(.65);opacity:.8!important;cursor:not-allowed;animation:none}
 /* boutons des cartes d'arrêt : un peu plus compacts */
 .cab .scene .voies button:not(.ch){font-size:15px!important;padding:5px 14px 6px!important}
 /* blocs de la cabine : plaques de métal rivetées sur la texture rouillée */
-.cab .carte-id,.cab .garage-cab{background:radial-gradient(circle at 6px 6px,#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),radial-gradient(circle at calc(100% - 6px) 6px,#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),radial-gradient(circle at 6px calc(100% - 6px),#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),linear-gradient(rgba(26,17,11,.9),rgba(14,9,6,.94)),url(${UIA.tex}) 0 0/206px 112px!important;
+.cab .carte-id,.cab .garage-cab{background:linear-gradient(#e8c27a,#e8c27a) left 6px top 6px/2px 2px no-repeat,linear-gradient(#e8c27a,#e8c27a) right 6px top 6px/2px 2px no-repeat,linear-gradient(#e8c27a,#e8c27a) left 6px bottom 6px/2px 2px no-repeat,linear-gradient(#e8c27a,#e8c27a) right 6px bottom 6px/2px 2px no-repeat,linear-gradient(rgba(26,17,11,.9),rgba(14,9,6,.94)),url(${UIA.tex}) 0 0/206px 112px!important;
  border:2px solid #140b06!important;border-left:2px solid #140b06!important;box-shadow:inset 0 0 0 1px #7a5a32,inset 0 0 20px rgba(0,0,0,.7),0 5px 12px rgba(0,0,0,.6)!important;border-radius:3px}
 .cab .scene>h2{color:#2a1808!important;text-shadow:0 1px 0 rgba(255,236,190,.55)!important;border:2px solid #2a1608!important;border-radius:3px;padding:3px 22px 4px!important;
- background:radial-gradient(circle at 8px 50%,#4a2e12 0 1.8px,#f6dc9a 2.4px,transparent 3.2px),radial-gradient(circle at calc(100% - 8px) 50%,#4a2e12 0 1.8px,#f6dc9a 2.4px,transparent 3.2px),linear-gradient(#e2bf74,#b08440 55%,#82592a)!important;
+ background:linear-gradient(#4a2e12,#4a2e12) left 8px center/2px 2px no-repeat,linear-gradient(#4a2e12,#4a2e12) right 8px center/2px 2px no-repeat,linear-gradient(#f0d08a 0 1px,#d4ab62 1px 3px,#b08440 3px calc(100% - 3px),#82592a calc(100% - 3px))!important;
  box-shadow:inset 0 1px 0 rgba(255,244,210,.7),inset 0 -2px 0 rgba(0,0,0,.3),0 4px 8px rgba(0,0,0,.6)!important}
 .cab .relbox>*{border:1px solid #140b06;background:linear-gradient(#3a2a1e,#22170f)!important;box-shadow:inset 0 0 0 1px #7a5a32!important}
 /* panneaux d'évènement : feuille de papier épinglée, photo agrafée */
