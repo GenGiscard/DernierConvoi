@@ -1512,6 +1512,58 @@ function placeTip(el){const t=$("#tip"),st=$("#stage").getBoundingClientRect(),k
 document.addEventListener("pointerover",e=>{const t=$("#tip");if(!t)return;const el=e.target.closest("[data-uid],[data-r],[data-tip]");
  if(!el||(drag&&drag.g)||el.tagName==="BUTTON"){t.style.display="none";return}const h=tipHtml(el);if(!h){t.style.display="none";return}t.innerHTML=h;t.style.display="block";placeTip(el)});
 document.addEventListener("pointerleave",()=>{const t=$("#tip");if(t)t.style.display="none"});
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+/* ===== finitions : manomètre recentré, plaques de laiton, boutons rivetés, panneaux papier ===== */
+.cab .mano>img:not(.px):not(.aiguille){left:79px!important;top:39px!important;width:100px!important;height:100px!important}
+.cab .mano .aiguille{left:91px!important;top:84px!important;width:72px!important;height:10px!important;transform-origin:38px 50%!important}
+.cab .mano .val{left:113px!important;top:105px!important;font-size:11px!important;background:#1a120c!important;border:1px solid #6a4a22;border-radius:2px}
+.cab .mano .lbl,.cab .fente .n,.cab .leviers .tag{font-family:'Stardos Stencil',monospace!important;letter-spacing:1px;color:#2a1808!important;text-shadow:0 1px 0 rgba(255,236,190,.55)!important;
+ background:radial-gradient(circle at 6px 50%,#4a2e12 0 1.4px,#f6dc9a 1.9px,transparent 2.6px),radial-gradient(circle at calc(100% - 6px) 50%,#4a2e12 0 1.4px,#f6dc9a 1.9px,transparent 2.6px),linear-gradient(#e2bf74,#b08440 55%,#82592a)!important;
+ border:1px solid #3a2410!important;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,244,210,.7),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.65)!important;padding:2px 14px 3px!important;box-sizing:border-box;white-space:nowrap}
+.cab .mano .lbl{left:126px!important;top:146px!important;width:auto!important;transform:translateX(-50%);font-size:10px!important;letter-spacing:0!important;line-height:13px}
+.cab .fente .n{left:203px!important;top:143px!important;width:62px!important;font-size:16px!important;line-height:16px;padding:2px 6px 1px!important;font-family:'Pixelify Sans',monospace!important;font-weight:700}
+.cab .fente .lbl{left:203px!important;top:165px!important;width:62px!important;font-size:9px!important;color:#e9d6ae!important;text-shadow:0 1px 0 #000!important;letter-spacing:2px}
+.cab .leviers .tag{top:150px!important;font-size:12px!important;line-height:14px}
+.cab .leviers .tag.off{filter:saturate(.35) brightness(.8)}
+.cab .leviers .btns button{font-family:'Stardos Stencil',monospace!important;color:#e9d6ae!important;background:linear-gradient(#4a3a2c,#2a1e16)!important;border:1px solid #0e0905!important;box-shadow:inset 0 0 0 1px #8a6a3a,inset 0 1px 0 1px rgba(255,220,160,.2),0 2px 0 #0a0604!important;border-radius:2px}
+.cab .leviers .btns button.on{color:#ffe08a!important;box-shadow:inset 0 0 0 1px #e8b923,0 0 6px rgba(232,185,35,.5),0 2px 0 #0a0604!important}
+/* boutons : plaque rivetée, relief, enfoncement au clic */
+.cab .scene button:not(.ch),#ov button.go,#ov .pan button,.cab #fin button{position:relative;font-family:'Stardos Stencil',monospace!important;font-size:17px!important;letter-spacing:1px;color:#ffe9be!important;padding:7px 24px 8px!important;
+ border:2px solid #140b06!important;border-radius:3px;cursor:pointer;text-shadow:0 2px 0 #120a06;
+ background:radial-gradient(circle at 7px 7px,#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) 7px,#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),
+  radial-gradient(circle at 7px calc(100% - 7px),#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#f3d38a 0 1.5px,#4a2e12 2.1px,transparent 2.8px),
+  linear-gradient(#5e4632,#3c2b1e 52%,#2a1d14)!important;
+ box-shadow:inset 0 0 0 2px #b8913e,inset 0 3px 0 2px rgba(255,222,160,.22),inset 0 -3px 0 2px rgba(0,0,0,.4),0 4px 0 #0c0805,0 7px 12px rgba(0,0,0,.55)!important;transition:transform .07s,filter .12s,box-shadow .12s}
+.cab .scene button.go,#ov button.go,.cab #fin button.go{color:#fff3dc!important;font-size:19px!important;padding:9px 30px 10px!important;
+ background:radial-gradient(circle at 7px 7px,#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) 7px,#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),
+  radial-gradient(circle at 7px calc(100% - 7px),#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#ffe7a8 0 1.5px,#5a1a0c 2.1px,transparent 2.8px),
+  linear-gradient(#c8462a,#962a18 52%,#641408)!important;
+ box-shadow:inset 0 0 0 2px #ffd166,inset 0 3px 0 2px rgba(255,214,150,.35),inset 0 -3px 0 2px rgba(0,0,0,.35),0 4px 0 #2a0804,0 0 16px rgba(255,120,60,.35),0 8px 14px rgba(0,0,0,.6)!important;animation:gopulse 2.4s ease-in-out infinite}
+@keyframes gopulse{50%{filter:brightness(1.12)}}
+.cab .scene button:not(.ch):not(:disabled):hover,#ov button.go:hover,#ov .pan button:hover,.cab #fin button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.cab .scene button:not(.ch):not(:disabled):active,#ov button.go:active,#ov .pan button:active,.cab #fin button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #b8913e,inset 0 3px 6px rgba(0,0,0,.5),0 1px 0 #0c0805!important}
+.cab .scene button:disabled{filter:grayscale(.8) brightness(.65);opacity:.8!important;cursor:not-allowed;animation:none}
+/* boutons des cartes d'arrêt : un peu plus compacts */
+.cab .scene .voies button:not(.ch){font-size:15px!important;padding:5px 14px 6px!important}
+/* blocs de la cabine : plaques de métal rivetées sur la texture rouillée */
+.cab .carte-id,.cab .garage-cab{background:radial-gradient(circle at 6px 6px,#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),radial-gradient(circle at calc(100% - 6px) 6px,#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),radial-gradient(circle at 6px calc(100% - 6px),#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),#e8c27a 0 1.4px,#3a2410 2px,transparent 2.7px),linear-gradient(rgba(26,17,11,.9),rgba(14,9,6,.94)),url(${UIA.tex}) 0 0/206px 112px!important;
+ border:2px solid #140b06!important;border-left:2px solid #140b06!important;box-shadow:inset 0 0 0 1px #7a5a32,inset 0 0 20px rgba(0,0,0,.7),0 5px 12px rgba(0,0,0,.6)!important;border-radius:3px}
+.cab .scene>h2{color:#2a1808!important;text-shadow:0 1px 0 rgba(255,236,190,.55)!important;border:2px solid #2a1608!important;border-radius:3px;padding:3px 22px 4px!important;
+ background:radial-gradient(circle at 8px 50%,#4a2e12 0 1.8px,#f6dc9a 2.4px,transparent 3.2px),radial-gradient(circle at calc(100% - 8px) 50%,#4a2e12 0 1.8px,#f6dc9a 2.4px,transparent 3.2px),linear-gradient(#e2bf74,#b08440 55%,#82592a)!important;
+ box-shadow:inset 0 1px 0 rgba(255,244,210,.7),inset 0 -2px 0 rgba(0,0,0,.3),0 4px 8px rgba(0,0,0,.6)!important}
+.cab .relbox>*{border:1px solid #140b06;background:linear-gradient(#3a2a1e,#22170f)!important;box-shadow:inset 0 0 0 1px #7a5a32!important}
+/* panneaux d'évènement : feuille de papier épinglée, photo agrafée */
+.cab .scene .prete{background:linear-gradient(rgba(240,226,192,.5),rgba(240,226,192,.5)),url(${DUI.paper}) center/100% 100%!important;border:0!important;padding:30px 38px 30px!important;
+ color:#2a1c10;filter:drop-shadow(0 12px 18px rgba(0,0,0,.7));transform:rotate(-.6deg);align-items:center!important;text-align:center}
+.cab .scene .prete img.soir{border:6px solid #f4ecd8;box-shadow:0 5px 12px rgba(0,0,0,.5);transform:rotate(1.4deg);max-width:440px;max-height:118px;object-fit:cover}
+.cab .scene .prete{gap:6px!important;padding:20px 34px 22px!important;max-height:372px;margin:auto!important}
+.cab .scene .prete .lore{font-size:15px!important;line-height:1.3!important}
+.cab .scene .prete h2{font-size:22px!important}
+.cab .scene .prete h2{background:none!important;color:#8a1a10!important;padding:0!important;font-size:25px!important;text-shadow:none!important;border:0!important}
+.cab .scene .prete .lore{color:#2a1c10!important;font-family:'Special Elite',monospace!important;font-size:17px!important;line-height:1.35;text-shadow:none!important}
+.cab .scene .prete .lore b{color:#8a1a10}
+.cab .scene>.lore,.cab .scene .row>.lore{background:linear-gradient(rgba(240,226,192,.55),rgba(240,226,192,.55)),url(${DUI.paper}) center/100% 100%!important;border:0!important;color:#2a1c10!important;font-family:'Special Elite',monospace;padding:14px 22px!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+`}));
 function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);$("#stage").style.setProperty("--k",k)}
 addEventListener("resize",fit);fit();
 
