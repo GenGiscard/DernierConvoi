@@ -607,16 +607,16 @@ for(const id in WAG){const im=new Image();im.onload=()=>{for(const k in SPR)if(k
 const wImgOk=id=>WIMG[id]&&WIMG[id].complete&&WIMG[id].naturalWidth>0;
 /* Sprite en pixels écran : (s*80+4) x 184, soit (s*40+2) x 92 unités de jeu, roues posées sur le rail en bas */
 /* fûts des tourelles (coordonnées image) : x0,y0,x1,y1,pivotY. Le fût est retiré du dessin du duel et redessiné orienté vers la cible */
-const BAR={c75:[[100,24,153,24,6]],tj:[[103,23,156,23,9]],ga:[[50,12,73,12,5]],bs:[[62,35,96,1,5],[129,35,162,1,5],[196,35,230,1,5]]},BARC={};
+const BAR={ob:[[128,52,207,24,16,26]],c75:[[100,24,153,24,6]],tj:[[103,23,156,23,9]],ga:[[50,12,73,12,5]],bs:[[62,35,96,1,5],[129,35,162,1,5],[196,35,230,1,5]]},BARC={};
 function barGeo(b){return{a:Math.atan2(b[3]-b[1],b[2]-b[0]),L:Math.hypot(b[2]-b[0],b[3]-b[1])+3}}
-function barC(id,j){const key=id+"_"+j;if(BARC[key])return BARC[key];const b=BAR[id][j],g=barGeo(b),cv=document.createElement("canvas");cv.width=Math.ceil(g.L);cv.height=b[4]*2;
- const c=cv.getContext("2d");c.translate(0,b[4]);c.rotate(-g.a);c.translate(-b[0],-b[1]);c.drawImage(WIMG[id],0,0);return BARC[key]=cv}
+function barC(id,j){const key=id+"_"+j;if(BARC[key])return BARC[key];const b=BAR[id][j],g=barGeo(b),bk=b[5]||0,cv=document.createElement("canvas");cv.width=Math.ceil(g.L+bk);cv.height=b[4]*2;
+ const c=cv.getContext("2d");c.translate(bk,b[4]);c.rotate(-g.a);c.translate(-b[0],-b[1]);c.drawImage(WIMG[id],0,0);cv.bk=bk;return BARC[key]=cv}
 /* cheminées des wagons dont la fumée dessinée était coupée : x,y image, taille, teinte */
 const SMK={fg:[110,35,5],ch:[107,32,5,0],fo:[43,8,4]};
 function wSpr(id,tier,f,nb){const cw=W[id].s*80+4;
  if(!wImgOk(id)){const k="WF"+AMB.k+id+"_"+tier+"_"+(f&3);if(SPR[k])return SPR[k];const o=bake(AMB.k+id+"_"+tier+"_"+(f&3),W[id].s*40+2,72,c=>drawWagon(c,1,71,id,tier,f&3)),cv=document.createElement("canvas");cv.width=cw;cv.height=184;const c=cv.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(o,0,40,cw,144);return SPR[k]=cv}
  nb=nb&&BAR[id];const k="WI"+id+"_"+tier+(nb?"nb":"");if(SPR[k])return SPR[k];const D=WAG[id],cv=document.createElement("canvas");cv.width=cw;cv.height=184;const c=cv.getContext("2d");
- c.drawImage(WIMG[id],D.x,D.y);if(nb)for(const b of BAR[id]){const g=barGeo(b);c.save();c.translate(D.x+b[0],D.y+b[1]);c.rotate(g.a);c.clearRect(0,-b[4]-1.5,g.L+1,b[4]*2+3);c.restore()}
+ c.drawImage(WIMG[id],D.x,D.y);if(nb)for(const b of BAR[id]){const g=barGeo(b);c.save();c.translate(D.x+b[0],D.y+b[1]);c.rotate(g.a);c.clearRect(-(b[5]||0),-b[4]-1.5,g.L+1+(b[5]||0),b[4]*2+3);c.restore()}
  // plaque de rang sur le longeron, à gauche
  const bx=D.x+4,by=D.c-9,col=TIERC[tier];px(c,bx-1,by-1,12,9,"#120918");px(c,bx,by,10,7,col);px(c,bx,by,10,1,"#ffffff");for(let i=0;i<=tier;i++)px(c,bx+1+i*2,by+3,1,2,"#120918");
  return SPR[k]=cv}
@@ -1864,12 +1864,22 @@ function renderFight(){const H=HEROS[G.hero],E=HEROS[F.s[1].hero],R=reg();
  </section>
  <div id="fiches" style="display:none;position:absolute;inset:60px 40px 240px;z-index:15;gap:12px"><div class="pan" style="flex:1"><h2>Votre convoi</h2>${ficheDuel(F.spec[0])}</div><div class="pan" style="flex:1"><h2>${F.s[1].name}</h2>${ficheDuel(F.spec[1])}<div class="muted">${E.n} : ${E.pas}</div></div></div>
  <div id="fin"></div>`;
- {const L=V.lay,cv=$("#cv");cv.style.width=DW*L.u+"px";cv.style.height=CH*L.u+"px";cv.style.left=L.l+"px";cv.style.top=L.t+"px"}
+ {const L=V.lay,cv=$("#cv");cv.style.width=DW*L.u+"px";cv.style.height=CH*L.u+"px";cv.style.left=L.l+"px";cv.style.top=L.t+"px";V.layImg=!!V.img}
+ renderFight.refit=()=>{duelFit();const L=V.lay,cv=$("#cv");if(!cv)return;cv.width=DW*2;cv.height=CH*2;cv.style.width=DW*L.u+"px";cv.style.height=CH*L.u+"px";cv.style.left=L.l+"px";cv.style.top=L.t+"px";V.layImg=true;const c=cv.getContext("2d");c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false};
+ duelHover();
  paint();log("")}
 /* cadrage du duel : les deux voies remplissent la vitre, la scène s'élargit au lieu de laisser une bande vide ; les locos s'arrêtent avant le sifflet */
 function duelFit(){const im=!!V.img,top=Math.max(0,POS[1].y-(im?134:126)),bot=Math.min(CH,POS[0].y+(im?64:54)),span=bot-top,u=Math.min(1220/640,430/span);
  DW=im?Math.max(640,Math.ceil(1220/u)):640;const xf=Math.min(DW-6,Math.floor(1170/u)-2);POS[1].xf=xf;POS[0].xf=xf-12;
  V.lay={u,l:Math.max(0,(1220-DW*u)/2),t:-top*u+(430-span*u)/2}}
+/* survol d'un wagon pendant le duel (le vôtre ou celui de l'adversaire) : fiche de l'effet */
+function duelHover(){const cv=$("#cv");if(!cv)return;cv.style.pointerEvents="auto";
+ cv.onpointermove=e=>{const t=$("#tip");if(!t||!F)return;const r=cv.getBoundingClientRect(),ux=(e.clientX-r.left)/r.width*DW,uy=(e.clientY-r.top)/r.height*CH;let hit=null,side=0;
+  for(let si=0;si<2&&!hit;si++){const B=POS[si].y;if(uy<B-92||uy>B+6)continue;for(const w of F.s[si].wag){if(w.x0==null)continue;if(ux>=w.x0&&ux<=w.x0+w.d.s*40){hit=w;side=si;break}}}
+  if(!hit){t.style.display="none";cv.style.cursor="";return}cv.style.cursor="help";const d=W[hit.id];
+  t.innerHTML=`<div class="nm">${d.n}${side?" · adverse":""}</div><div class="muted">${TIERS[hit.tier||0]} · école ${d.tag} · ${tOf(hit)>0?"charge "+tOf(hit).toFixed(1)+" s":"passif"}</div><div>${desc(hit)}</div>`;t.style.display="block";
+  const st=$("#stage").getBoundingClientRect(),k=st.width/1280,x=(e.clientX-st.left)/k,y=(e.clientY-st.top)/k;t.style.left=Math.max(4,Math.min(1276-t.offsetWidth,x-t.offsetWidth/2))+"px";t.style.top=Math.max(4,y-t.offsetHeight-14)+"px"};
+ cv.onpointerleave=()=>{const t=$("#tip");if(t)t.style.display="none";cv.style.cursor=""}}
 function wpos(si,wi){const s=F.s[si],P=POS[si];if(wi<0)return{x:P.xf+V.off[si]-30,y:P.y-36};const w=s.wag[wi];return{x:w.cx||P.xf-100,y:P.y-36}}
 /* bouche du canon, sommet de bobine ou de mortier selon le wagon */
 function mpos(si,wi){const s=F.s[si],B=POS[si].y,w=s.wag[wi];if(wi<0||!w||w.x0==null)return wpos(si,wi);if(w.mz&&w.mz.length){const m=w.mz[(w.sh=(w.sh||0)+1)%w.mz.length];return{x:m.x,y:m.y}}const M=wMuzzle(w.id);if(M)return{x:w.x0-1+M[0]/2,y:B-92+M[1]/2};const t=w.d.top,wp=w.d.s*40-4;
@@ -1928,10 +1938,10 @@ function drawTrain0(c,si,f){
   if(w.flash>.07){c.globalCompositeOperation="lighter";c.globalAlpha=.75;c.drawImage(sp,x-1+rec,B-92-up,sw,92);c.globalAlpha=1;c.globalCompositeOperation="source-over"}
   if(tur){const D=WAG[w.id],o=F.s[1-si],k=Math.min(1,V.dt*7);if(w.tg==null||w.tg>=o.wag.length)w.tg=ri(o.wag.length);const tw=o.wag[w.tg],tx=tw&&tw.cx!=null?tw.cx:POS[1-si].xf-120;
    if(!Array.isArray(w.av))w.av=BAR[w.id].map(b=>{const g=barGeo(b);return{x:Math.cos(g.a),y:Math.sin(g.a)}});w.mz=[];const fw=w.flash;
-   BAR[w.id].forEach((b,j)=>{const ox=x-1+rec+(D.x+b[0])/2,oy=B-92-up+(D.y+b[1])/2,dx=tx-ox,dy=POS[1-si].y-30-oy,n=Math.hypot(dx,dy)||1,av=w.av[j];av.x+=(dx/n-av.x)*k;av.y+=(dy/n-av.y)*k;
-    const ang=Math.atan2(av.y,av.x),Lf=.72+.28*Math.abs(Math.cos(ang)),bc=barC(w.id,j),Lb=bc.width/2*Lf,hh=bc.height/2;
-    V.barq.push(()=>{c.save();c.translate(ox,oy);c.rotate(ang);if(Math.abs(ang)>Math.PI/2)c.scale(1,-1);c.drawImage(bc,fl?-2:0,-hh/2,Lb,hh);
-     if(fw>.07){c.globalCompositeOperation="lighter";c.globalAlpha=.6;c.drawImage(bc,0,-hh/2,Lb,hh);c.globalAlpha=1;c.globalCompositeOperation="source-over"}c.restore()});
+   BAR[w.id].forEach((b,j)=>{const ox=x-1+rec+(D.x+b[0])/2,oy=B-92-up+(D.y+b[1])/2,dx=tx-ox,dy=POS[1-si].y-30-oy,n=Math.hypot(dx,dy)||1,av=w.av[j],lob=w.id==="ob",el=.42+.6*(1-Math.min(1,Math.abs(dx)/420)),gx=lob?(dx>=0?Math.cos(el):-Math.cos(el)):dx/n,gy=lob?-Math.sin(el):dy/n;av.x+=(gx-av.x)*k;av.y+=(gy-av.y)*k;
+    const ang=Math.atan2(av.y,av.x),Lf=lob?1:.72+.28*Math.abs(Math.cos(ang)),bc=barC(w.id,j),Lb=(bc.width-(bc.bk||0))/2*Lf,hh=bc.height/2;
+    V.barq.push(()=>{c.save();c.translate(ox,oy);c.rotate(ang);if(Math.abs(ang)>Math.PI/2)c.scale(1,-1);const bb=(bc.bk||0)/2;c.drawImage(bc,(fl?-2:0)-bb,-hh/2,Lb+bb,hh);
+     if(fw>.07){c.globalCompositeOperation="lighter";c.globalAlpha=.6;c.drawImage(bc,-bb,-hh/2,Lb+bb,hh);c.globalAlpha=1;c.globalCompositeOperation="source-over"}c.restore()});
     w.mz.push({x:ox+Math.cos(ang)*Lb,y:oy+Math.sin(ang)*Lb})})}else w.mz=null;
   {const sm=SMK[w.id];if(sm&&wImgOk(w.id)&&Math.random()<.35){const D=WAG[w.id],sx=x-1+rec+(D.x+sm[0])/2,sy=B-92-up+(D.y+sm[1])/2;
    V.parts.push({t:"smoke",x:sx+rnd(-1,1),y:sy,vx:-50-rnd(0,30),vy:-16-rnd(0,14),life:1.2,max:1.2,g:sm[2],al:.65,tone:sm[3]});
@@ -2049,7 +2059,7 @@ function plaques(){const L=V.lay;if(!L)return;
   const pb=V.pb||(V.pb=[{},{}]),now=performance.now();if(s.burn>(pb[i].b||0))pb[i].t=now+1200;pb[i].b=s.burn;const up=(pb[i].t||0)>now;
   const h=C.map(c=>`<span class="chip ${c[0]}${(c[0]==="feu"?V.bf[i].burn:c[0]==="rouille"?V.bf[i].rust:0)>0?" f":""}"><em>${c[1]}</em><b>${c[2]}</b>${c[0]==="feu"&&up?"<i>&#9650;</i>":""}<small>${c[3]}</small></span>`).join("");
   const ch=q(".chips");if(ch.dataset.h!==h){ch.dataset.h=h;ch.innerHTML=h;el.classList.toggle("serre",C.length>2||wpx<520&&C.length>1)}
-  const ow=Math.max(wpx,el.scrollWidth),gx=Math.max(30,Math.min(lx,1150-ow));el.style.transform=`translate(${Math.round(gx)}px,${Math.round(y)}px)`}}
+  const ow=Math.max(wpx,el.scrollWidth),gx=Math.max(30,Math.min(lx,1150-ow));el.style.transform=`translate(${Math.round(gx)}px,${Math.round(Math.max(6,Math.min(400,y)))}px)`}}
 function hud(){plaques();
  $("#chrono").textContent=F.t.toFixed(1)+" s";$("#orage").textContent=(F.storm?"Tempête de cendres":"Tempête à "+F.stormT+" s")+" · "+reg().md;
 
@@ -2065,7 +2075,7 @@ function loop(now){
  consume();
  if(F.over){V.endT+=dt;const L=1-F.win;V.off[L]-=dt*(20+V.endT*70);V.off[F.win]=Math.min(10,V.off[F.win]+dt*8);V.bt-=dt;
   if(V.bt<=0&&V.endT<1.5){V.bt=.11;const p=tgt(L);boom(p.x,p.y,14);V.shake=.12;sfx("big")}}
- draw(dt);hud();
+ try{if(V.img&&!V.layImg)renderFight.refit&&renderFight.refit();draw(dt);hud()}catch(e){if(!V.errLog){V.errLog=1;console.error(e)}}
  if(F.over&&!V.done&&V.endT>1.7){V.done=true;bilan()}
  requestAnimationFrame(loop)}
 function bilan(){
