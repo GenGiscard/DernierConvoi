@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dernier Convoi</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0c0806"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/icone-192.png">
 <style>
 @font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(assets/f-press-start-2p-400.woff2) format("woff2")}
 @font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(assets/f-vt323-400.woff2) format("woff2")}
@@ -285,7 +286,7 @@ let imgT=0;const imgRender=()=>{clearTimeout(imgT);imgT=setTimeout(()=>{if(typeo
 /* ============ DONNÉES ============ */
 const TIERS=["Bronze","Argent","Or","Diamant"], TIERC=["#b5713a","#c9d1da","#f2c84b","#7fe9ff"];
 const TAGC={Feu:["#e2562b","#ffb347","#7a2413"],Acier:["#8a94a6","#d5dcea","#454d5e"],Signal:["#2f9fd6","#f6e05e","#1b4f73"],Atelier:["#4fa862","#e6f5c8","#235c33"],Chimie:["#9ac438","#e9ff8a","#4c661a"]};
-const ECOLES={Feu:["Brûlures appliquées +2","Brûlures appliquées +3, elles s’atténuent deux fois moins vite"],Acier:["Dégâts +15 %","Dégâts +35 %, critiques +10 %"],Signal:["Charge 12 % plus rapide","Charge 18 % plus rapide, une étincelle de plus pendant 8 s"],Atelier:["PV max +20 %","PV max +40 %, soins +50 %"],Chimie:["Rouille appliquée +1","Rouille appliquée +2, elle ronge deux fois plus fort"]};
+const ECOLES={Feu:["Brûlures appliquées +2","Brûlures appliquées +3, elles s’atténuent deux fois moins vite"],Acier:["Dégâts +15 %","Dégâts +35 %, critiques +10 %"],Signal:["Charge 12 % plus rapide","Charge 18 % plus rapide, une étincelle de plus pendant 6 s"],Atelier:["PV max +20 %","PV max +40 %, soins +50 %"],Chimie:["Rouille appliquée +1","Rouille appliquée +2, elle ronge deux fois plus fort"]};
 const W={
  lf:{n:"Lance-flammes",s:1,t:1.2,tag:"Feu",top:"flame",fx:[["burn",[4,6,10,15]]]},
  ch:{n:"Chaudière",s:2,t:1.6,tag:"Feu",top:"boiler",fx:[["dmg",[10,18,30,50]],["heat",[3,5,9,15]]]},
@@ -307,10 +308,10 @@ const W={
  dy:{n:"Dynamo",s:1,t:1.2,tag:"Signal",top:"dynamo",fx:[["haste",[1,2,2,3]],["dmg",[2,4,7,12]]]},
  te:{n:"Télégraphe",s:1,t:[1.9,1.6,1.4,1.2],tag:"Signal",top:"pole",fx:[["retrig"]]},
  bt:{n:"Bobine Tesla",s:2,t:1.6,tag:"Signal",top:"tesla",fx:[["dmg",[14,24,40,66]],["jam",[.4,.5,.7,.9]]]},
- br:{n:"Brouilleur",s:1,t:1.7,tag:"Signal",top:"dish",fx:[["jam",[.7,.9,1.2,1.5]]]},
+ br:{n:"Brouilleur",s:1,t:1.7,tag:"Signal",top:"dish",fx:[["jam",[.9,1.1,1.4,1.7]],["dmg",[4,7,12,20]]]},
  ss:{n:"Second signal",s:2,t:2.0,tag:"Signal",top:"pole",fx:[["spark"],["dmg",[7,12,21,35]]]},
  am:{n:"Amplificateur",s:1,t:0,tag:"Signal",top:"amp",fx:[["amp",[15,22,30,45]]]},
- hg:{n:"Horloge de gare",s:1,t:1.6,tag:"Signal",top:"clock",fx:[["tempo",[3,4,6,8]]]},
+ hg:{n:"Horloge de gare",s:1,t:1.4,tag:"Signal",top:"clock",fx:[["tempo",[4,5,7,9]]]},
  ac:{n:"Accumulateur",s:2,t:0,tag:"Signal",top:"accu",fx:[["accu",[11,19,32,52]]]},
  at:{n:"Wagon-atelier",s:2,t:1.8,tag:"Atelier",top:"tent",fx:[["heal",[28,48,82,135]]]},
  gr:{n:"Grue de réparation",s:1,t:1.2,tag:"Atelier",top:"crane",fx:[["heal",[6,11,18,30]],["shield",[7,12,20,33]]]},
@@ -340,7 +341,7 @@ const REL={
  gras:{n:"Charbon gras",d:"Les Brûlures que vous infligez s’atténuent deux fois moins vite."},
  sel:{n:"Sel des Salines",d:"Rouille appliquée +1."},
  riv:{n:"Rivets d’or",d:"Blindage gagné +30 %."},
- aig:{n:"Aiguillage fantôme",d:"Une étincelle de plus pendant les 8 premières secondes de chaque duel."},
+ aig:{n:"Aiguillage fantôme",d:"Une étincelle de plus pendant les 6 premières secondes de chaque duel."},
  gra:{n:"Graisse de baleine",d:"Le wagon de tête, contre la locomotive, se charge deux fois plus vite."},
  que:{n:"Fanion de queue",d:"Votre dernier wagon actif tire deux fois à chaque passage."},
  lan:{n:"Lanterne rouge",d:"Sous 50 % de PV, vos wagons se chargent 30 % plus vite."},
@@ -368,10 +369,37 @@ const REG=[
  {n:"Les Fils Chantants",l:"Des lieues de fils télégraphiques qui bourdonnent dans le vent.",mod:"fils",md:"Une étincelle de plus pour chaque convoi."},
  {n:"Terminus",l:"La dernière gare libre. Un seul convoi entre par la grande porte.",mod:"cendres",md:"Soins et Blindage gagnés réduits de 30 %."}];
 const HEROS={
- chauffeuse:{n:"La Chauffeuse",loco:"Salamandre",col:["#c4513f","#ffb347","#6a2018"],face:[6,"#8a2f1c","#e0b08a"],bio:"Née dans une soute à charbon. Elle parle à sa chaudière, et la chaudière répond.",pas:"Vos Brûlures appliquées gagnent +2.",sif:"Plein régime",sifd:"Vos étincelles vont 2,5 fois plus vite pendant 3 s."},
+ chauffeuse:{n:"La Chauffeuse",loco:"Salamandre",col:["#c4513f","#ffb347","#6a2018"],face:[6,"#8a2f1c","#e0b08a"],bio:"Née dans une soute à charbon. Elle parle à sa chaudière, et la chaudière répond.",pas:"Vos Brûlures appliquées gagnent +3.",sif:"Plein régime",sifd:"Vos étincelles vont 2,5 fois plus vite pendant 3 s."},
  ferrailleur:{n:"Le Ferrailleur",loco:"Mastodonte",col:["#6f7f9a","#d5dcea","#333c4d"],face:[7,"#4a5a70","#c9a080"],bio:"Ancien garde du Col. Il a blindé sa locomotive avec les portes de sa caserne.",pas:"Vous démarrez chaque duel avec 10 % de vos PV en Blindage.",sif:"Éperonnage",sifd:"Gagnez 15 % de vos PV en Blindage, puis infligez votre Blindage en dégâts."},
- telegraphiste:{n:"La Télégraphiste",loco:"Fil d’Ariane",col:["#2a8f8a","#f6e05e","#124845"],face:[8,"#1f5a5a","#e8c0a0"],bio:"Elle écoute les fils. Elle sait toujours qui roule devant, et à quelle vitesse.",pas:"Vos wagons se chargent 10 % plus vite.",sif:"Court-circuit",sifd:"Met le convoi adverse en panne 3 s et accélère vos 4 prochains wagons."}
+ telegraphiste:{n:"La Télégraphiste",loco:"Fil d’Ariane",col:["#2a8f8a","#f6e05e","#124845"],face:[8,"#1f5a5a","#e8c0a0"],bio:"Elle écoute les fils. Elle sait toujours qui roule devant, et à quelle vitesse.",pas:"Vos wagons se chargent 10 % plus vite.",sif:"Court-circuit",sifd:""},
+ baron:{n:"Le Baron Ballast",loco:"Péage",col:["#6a4a8a","#e8c25a","#33204a"],face:[1,"#3a2a4a","#e8c0a0"],bio:"Il possédait un pont. Il préfère maintenant posséder la Ligne, un wagon à la fois.",pas:"5 écus de plus au départ, et le premier renouvellement de chaque étal est gratuit.",dv:[1,"Terminez un voyage"]},
+ veuve:{n:"La Veuve du rail",loco:"Crêpe noir",col:["#3a3f55","#c9d1da","#1a1c2a"],face:[4,"#2a2233","#d9b89a"],bio:"Elle a repris le convoi de son mari. Elle dit qu’il lui parle encore, la nuit, dans la chaudière.",pas:"Votre Rouille appliquée gagne +1, et la moitié de ses dégâts vous répare.",dv:[4,"Gagnez 4 duels dans un même voyage"]},
+ horloger:{n:"L’Horloger aveugle",loco:"Remontoir",col:["#a8642a","#f6d98a","#4a2a12"],face:[5,"#4a3a5a","#c9a88a"],bio:"Il règle sa locomotive à l’oreille. Plus le duel dure, plus elle tourne juste.",pas:"Chaque tour complet de votre étincelle accélère vos wagons de 4 %, jusqu’à 32 %.",dv:[7,"Atteignez Terminus"]}
 };
+/* machinistes à débloquer : dv = [meilleur nombre de victoires demandé, consigne] */
+const debloq=h=>{const d=HEROS[h].dv;return !d||(store("dc_best")||0)>=d[0]||(d[0]===1&&(store("dc_voyages")||[]).length>0)};
+{const v=store("dc_voyages")||[];if(v.length)store("dc_best",Math.max(1,store("dc_best")||0,...v.map(x=>x.w)))}
+/* savoir-faire : un choix entre deux au jour 4, propre à chaque machiniste */
+const TAL={chauffeuse:["t_c1","t_c2"],ferrailleur:["t_f1","t_f2"],telegraphiste:["t_t1","t_t2"],baron:["t_b1","t_b2"],veuve:["t_v1","t_v2"],horloger:["t_h1","t_h2"]};
+Object.assign(REL,{
+ t_c1:{n:"Foyer ouvert",d:"Vos Brûlures traversent le Blindage adverse et gagnent +2."},
+ t_c2:{n:"Retour de flamme",d:"Chaque Brûlure que vous appliquez répare 1,5 % de vos PV max."},
+ t_f1:{n:"Tôle hérissée",d:"Votre convoi renvoie des dégâts à chaque tir reçu : 3, plus 1 par jour de voyage."},
+ t_f2:{n:"Arrière-garde",d:"Une fois par duel, sous 40 % de PV, gagnez 25 % de vos PV max en Blindage."},
+ t_t1:{n:"Grandes ondes",d:"Les pannes que vous infligez durent 40 % de plus."},
+ t_t2:{n:"Double transmission",d:"Un tir sur cinq part deux fois."},
+ t_b1:{n:"Mercenaires",d:"+2 % de dégâts par écu gardé, jusqu’à +30 %."},
+ t_b2:{n:"Police d’assurance",d:"Une défaite rapporte 8 écus de plus, une victoire 2."},
+ t_v1:{n:"Grand deuil",d:"Votre Rouille ronge deux fois plus vite un adversaire sous 50 % de PV."},
+ t_v2:{n:"Dernier voyage",d:"Une fois par duel, à 0 PV, votre convoi tient encore 2 secondes."},
+ t_h1:{n:"Ressort bandé",d:"Vos wagons se chargent 8 % plus vite, et les 4 premiers se chargent deux fois plus vite."},
+ t_h2:{n:"Contretemps",d:"Chaque tour de votre étincelle ralentit l’adversaire de 3 %, jusqu’à 24 %."}});
+/* gardiens de Terminus : l'un des trois est tiré au départ et annoncé */
+const BOSS={
+ levi:{n:"Le Léviathan",hero:"ferrailleur",face:"leviathan",tags:["Acier","Acier"],rel:["riv","pou"],per:9,mn:"ÉPERONNAGE",m:"Toutes les 9 s, il éperonne : 8 % de vos PV max. À mi-vie, il se couvre de Blindage.",x:"Le Léviathan barre la dernière voie. Trois fois plus long qu’un convoi ordinaire, il n’a jamais laissé passer personne.",a:"Prévoyez du Blindage, et des dégâts en réserve pour la seconde moitié."},
+ veil:{n:"La Veilleuse",hero:"telegraphiste",face:"veilleuse",tags:["Signal","Signal"],rel:["gra","par"],per:8,mn:"COUPURE",m:"Toutes les 8 s, elle vous met en panne 1,5 s. À mi-vie, elle lance une étincelle de plus.",x:"La Veilleuse attend, tous feux bleus allumés. Quand elle coupe le courant, la Ligne entière se tait.",a:"Une Ancre de voie ou un Paratonnerre raccourcit ses pannes."},
+ goul:{n:"La Goule",hero:"veuve",face:"goule",tags:["Chimie","Feu"],rel:["sel","gras"],per:7,mn:"CRACHAT",m:"Toutes les 7 s, elle crache de la Rouille. À mi-vie, elle efface ses Brûlures et sa Rouille, et se répare.",x:"La Goule ronge les rails sous ses propres roues. L’air pique les yeux bien avant qu’on la voie.",a:"Extincteur et Wagon-hôpital, ou un duel très court."}};
+const BK=Object.keys(BOSS),bossDe=e=>BOSS[e.boss]||BOSS.levi;
 const PSEUDOS=["Vapeur_Noire","LocoMotiv","Mme_Piston","Ballast42","Chef_de_Gare","Tchou2Rage","Rouille_Fine","Aiguilleur_Fou","Braise_Express","Bielle_et_Bete","Petit_Gris","Cendrine"];
 const PILLARDS=["Pillards du ravin","Draisine folle","Contrebandiers","Train fantôme"];
 
@@ -622,7 +650,7 @@ function bake(key,w,h,fn){
  c.putImageData(im,0,0);return SPR[key]=cv}
 function bakePix(key,w,h,fn){if(SPR[key])return SPR[key];const cv=document.createElement("canvas");cv.width=w;cv.height=h;const c=cv.getContext("2d"),im=c.createImageData(w,h),d=im.data;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=fn(x,y);if(p){const i=(y*w+x)*4;d[i]=p[0];d[i+1]=p[1];d[i+2]=p[2];d[i+3]=255}}c.putImageData(im,0,0);return SPR[key]=cv}
-const WAG={"lf": {"src": "assets/9f80cc0503.png", "x": 2, "y": 100, "w": 76, "h": 84, "m": [77, 106], "c": 142}, "ch": {"src": "assets/d6b18bca02.png", "x": 5, "y": 8, "w": 150, "h": 176, "m": [144, 87], "c": 102}, "mb": {"src": "assets/f2905a9b29.png", "x": 2, "y": 35, "w": 236, "h": 149, "m": [237, 50], "c": 122}, "so": {"src": "assets/758a2b8009.png", "x": 2, "y": 114, "w": 76, "h": 70, "m": [72, 121], "c": 160}, "ci": {"src": "assets/fc31856581.png", "x": 2, "y": 53, "w": 156, "h": 131, "m": [147, 107], "c": 118}, "fo": {"src": "assets/6d8eddcf1d.png", "x": 2, "y": 8, "w": 155, "h": 176, "m": [144, 58], "c": 104}, "c75": {"src": "assets/6f164e902e.png", "x": 2, "y": 88, "w": 156, "h": 96, "m": [153, 111], "c": 142}, "ga": {"src": "assets/d99147f19f.png", "x": 2, "y": 119, "w": 76, "h": 65, "m": [72, 131], "c": 162}, "pl": {"src": "assets/5e89375951.png", "x": 2, "y": 120, "w": 76, "h": 64, "m": [72, 153], "c": 152}, "cu": {"src": "assets/e42976955d.png", "x": 2, "y": 54, "w": 236, "h": 130, "m": [230, 105], "c": 119}, "ep": {"src": "assets/24d6431f39.png", "x": 2, "y": 96, "w": 156, "h": 88, "m": [146, 145], "c": 140}, "ob": {"src": "assets/29ccc2ec0c.png", "x": 2, "y": 30, "w": 236, "h": 154, "m": [206, 44], "c": 119}, "at": {"src": "assets/93cf2c2506.png", "x": 2, "y": 35, "w": 156, "h": 149, "m": [157, 123], "c": 109}, "gr": {"src": "assets/849bc27888.png", "x": 2, "y": 106, "w": 76, "h": 78, "m": [75, 122], "c": 163}, "ho": {"src": "assets/f085a98504.png", "x": 2, "y": 25, "w": 236, "h": 159, "m": [226, 91], "c": 104}, "re": {"src": "assets/64c91b6481.png", "x": 2, "y": 71, "w": 156, "h": 113, "m": [153, 109], "c": 127}, "cb": {"src": "assets/9f0a6c512f.png", "x": 2, "y": 126, "w": 76, "h": 58, "m": [72, 143], "c": 155}, "ex": {"src": "assets/f2523ff5b0.png", "x": 2, "y": 128, "w": 76, "h": 56, "m": [71, 152], "c": 165}, "pa": {"src": "assets/377dbfa3b9.png", "x": 2, "y": 96, "w": 76, "h": 88, "m": [77, 103], "c": 140}, "cc": {"src": "assets/3ed3cdbe9b.png", "x": 2, "y": 115, "w": 156, "h": 69, "m": [154, 142], "c": 149}, "ca": {"src": "assets/1cdfd33e29.png", "x": 2, "y": 91, "w": 76, "h": 93, "m": [72, 142], "c": 137}, "po": {"src": "assets/2959fecce2.png", "x": 2, "y": 106, "w": 76, "h": 78, "m": [74, 141], "c": 145}, "al": {"src": "assets/dff5a1cb26.png", "x": 2, "y": 81, "w": 156, "h": 103, "m": [142, 138], "c": 153}, "dy": {"src": "assets/e21675fe08.png", "x": 2, "y": 110, "w": 76, "h": 74, "m": [72, 151], "c": 147}, "te": {"src": "assets/5b57ec2eda.png", "x": 2, "y": 35, "w": 76, "h": 149, "m": [65, 113], "c": 141}, "bt": {"src": "assets/d544a19b71.png", "x": 2, "y": 30, "w": 156, "h": 154, "m": [99, 119], "c": 144}, "br": {"src": "assets/252acd3eef.png", "x": 2, "y": 81, "w": 76, "h": 103, "m": [77, 136], "c": 133}, "ss": {"src": "assets/c28e66839c.png", "x": 2, "y": 55, "w": 156, "h": 129, "m": [154, 72], "c": 151}, "am": {"src": "assets/5d107f0886.png", "x": 2, "y": 76, "w": 76, "h": 108, "m": [77, 138], "c": 133}, "hg": {"src": "assets/eb398731ae.png", "x": 2, "y": 38, "w": 76, "h": 146, "m": [72, 97], "c": 131}, "ac": {"src": "assets/a1f7cffa0d.png", "x": 2, "y": 95, "w": 156, "h": 89, "m": [154, 146], "c": 139}, "tj": {"src": "assets/a890256ef7.png", "x": 2, "y": 34, "w": 156, "h": 150, "m": [157, 57], "c": 109}, "bs": {"src": "assets/0f3b2a70ec.png", "x": 2, "y": 40, "w": 236, "h": 144, "m": [230, 45], "c": 112}, "an": {"src": "assets/297c1c13db.png", "x": 2, "y": 84, "w": 76, "h": 100, "m": [72, 143], "c": 134}, "pt": {"src": "assets/4421dae771.png", "x": 2, "y": 64, "w": 156, "h": 120, "m": [157, 135], "c": 124}, "fg": {"src": "assets/399c7a80a4.png", "x": 2, "y": 19, "w": 156, "h": 165, "m": [157, 19], "c": 101}, "si": {"src": "assets/afaff88316.png", "x": 2, "y": 65, "w": 156, "h": 119, "m": [145, 113], "c": 124}, "tn": {"src": "assets/9d45ce2626.png", "x": 2, "y": 102, "w": 76, "h": 82, "m": [76, 142], "c": 143}};
+const WAG={"lf": {"src": "assets/33f8747a90.webp", "x": 2, "y": 100, "w": 76, "h": 84, "m": [77, 106], "c": 142}, "ch": {"src": "assets/a6afe99f69.webp", "x": 5, "y": 8, "w": 150, "h": 176, "m": [144, 87], "c": 102}, "mb": {"src": "assets/0e71a23017.webp", "x": 2, "y": 35, "w": 236, "h": 149, "m": [237, 50], "c": 122}, "so": {"src": "assets/ce8669ed80.webp", "x": 2, "y": 114, "w": 76, "h": 70, "m": [72, 121], "c": 160}, "ci": {"src": "assets/e657332be3.webp", "x": 2, "y": 53, "w": 156, "h": 131, "m": [147, 107], "c": 118}, "fo": {"src": "assets/8896dfd3be.webp", "x": 2, "y": 8, "w": 155, "h": 176, "m": [144, 58], "c": 104}, "c75": {"src": "assets/9658fd70d2.webp", "x": 2, "y": 88, "w": 156, "h": 96, "m": [153, 111], "c": 142}, "ga": {"src": "assets/02e5dddc12.webp", "x": 2, "y": 119, "w": 76, "h": 65, "m": [72, 131], "c": 162}, "pl": {"src": "assets/71459fa6cf.webp", "x": 2, "y": 120, "w": 76, "h": 64, "m": [72, 153], "c": 152}, "cu": {"src": "assets/012b1546d7.webp", "x": 2, "y": 54, "w": 236, "h": 130, "m": [230, 105], "c": 119}, "ep": {"src": "assets/36160688c7.webp", "x": 2, "y": 96, "w": 156, "h": 88, "m": [146, 145], "c": 140}, "ob": {"src": "assets/339b06c1b3.webp", "x": 2, "y": 30, "w": 236, "h": 154, "m": [206, 44], "c": 119}, "at": {"src": "assets/15f5517368.webp", "x": 2, "y": 35, "w": 156, "h": 149, "m": [157, 123], "c": 109}, "gr": {"src": "assets/98c1315c0e.webp", "x": 2, "y": 106, "w": 76, "h": 78, "m": [75, 122], "c": 163}, "ho": {"src": "assets/48fcb74ca9.webp", "x": 2, "y": 25, "w": 236, "h": 159, "m": [226, 91], "c": 104}, "re": {"src": "assets/bbd58a1640.webp", "x": 2, "y": 71, "w": 156, "h": 113, "m": [153, 109], "c": 127}, "cb": {"src": "assets/68ebfd842a.webp", "x": 2, "y": 126, "w": 76, "h": 58, "m": [72, 143], "c": 155}, "ex": {"src": "assets/f94b3f0c4d.webp", "x": 2, "y": 128, "w": 76, "h": 56, "m": [71, 152], "c": 165}, "pa": {"src": "assets/37fdd0e842.webp", "x": 2, "y": 96, "w": 76, "h": 88, "m": [77, 103], "c": 140}, "cc": {"src": "assets/d79926b7ee.webp", "x": 2, "y": 115, "w": 156, "h": 69, "m": [154, 142], "c": 149}, "ca": {"src": "assets/1869df92fd.webp", "x": 2, "y": 91, "w": 76, "h": 93, "m": [72, 142], "c": 137}, "po": {"src": "assets/a8fa048507.webp", "x": 2, "y": 106, "w": 76, "h": 78, "m": [74, 141], "c": 145}, "al": {"src": "assets/c03023f2e7.webp", "x": 2, "y": 81, "w": 156, "h": 103, "m": [142, 138], "c": 153}, "dy": {"src": "assets/58fcd0a45d.webp", "x": 2, "y": 110, "w": 76, "h": 74, "m": [72, 151], "c": 147}, "te": {"src": "assets/e69e8678a4.webp", "x": 2, "y": 35, "w": 76, "h": 149, "m": [65, 113], "c": 141}, "bt": {"src": "assets/bd7fd50d47.webp", "x": 2, "y": 30, "w": 156, "h": 154, "m": [99, 119], "c": 144}, "br": {"src": "assets/1d33dc4220.webp", "x": 2, "y": 81, "w": 76, "h": 103, "m": [77, 136], "c": 133}, "ss": {"src": "assets/4fe27322a3.webp", "x": 2, "y": 55, "w": 156, "h": 129, "m": [154, 72], "c": 151}, "am": {"src": "assets/a5e04be90b.webp", "x": 2, "y": 76, "w": 76, "h": 108, "m": [77, 138], "c": 133}, "hg": {"src": "assets/b440839c78.webp", "x": 2, "y": 38, "w": 76, "h": 146, "m": [72, 97], "c": 131}, "ac": {"src": "assets/66b8556fe9.webp", "x": 2, "y": 95, "w": 156, "h": 89, "m": [154, 146], "c": 139}, "tj": {"src": "assets/e2dbfbfc49.webp", "x": 2, "y": 34, "w": 156, "h": 150, "m": [157, 57], "c": 109}, "bs": {"src": "assets/7d0938df4d.webp", "x": 2, "y": 40, "w": 236, "h": 144, "m": [230, 45], "c": 112}, "an": {"src": "assets/65950fafa2.webp", "x": 2, "y": 84, "w": 76, "h": 100, "m": [72, 143], "c": 134}, "pt": {"src": "assets/3cf42d89c4.webp", "x": 2, "y": 64, "w": 156, "h": 120, "m": [157, 135], "c": 124}, "fg": {"src": "assets/739e482d05.webp", "x": 2, "y": 19, "w": 156, "h": 165, "m": [157, 19], "c": 101}, "si": {"src": "assets/65d2ef0ad5.webp", "x": 2, "y": 65, "w": 156, "h": 119, "m": [145, 113], "c": 124}, "tn": {"src": "assets/07c42f4dcf.webp", "x": 2, "y": 102, "w": 76, "h": 82, "m": [76, 142], "c": 143}};
 const WIMG={};
 for(const id in WAG){const im=new Image();im.onload=()=>{for(const k in SPR)if(k.indexOf("WI"+id+"_")===0)delete SPR[k];imgRender()};im.src=WAG[id].src;WIMG[id]=im}
 const wImgOk=id=>WIMG[id]&&WIMG[id].complete&&WIMG[id].naturalWidth>0;
@@ -642,13 +670,14 @@ function wSpr(id,tier,f,nb){const cw=W[id].s*80+4;
  const bx=D.x+4,by=D.c-9,col=TIERC[tier];px(c,bx-1,by-1,12,9,"#120918");px(c,bx,by,10,7,col);px(c,bx,by,10,1,"#ffffff");for(let i=0;i<=tier;i++)px(c,bx+1+i*2,by+3,1,2,"#120918");
  return SPR[k]=cv}
 const wMuzzle=id=>wImgOk(id)?WAG[id].m:null;
-const LOCO={"chauffeuse": {"src": "assets/05c52f1ae4.png", "x0": 4, "w": 164, "h": 83, "pt": {"lamp": [142, 66], "stack": [125, 42], "win": [33, 76]}}, "telegraphiste": {"src": "assets/5e71628f34.png", "x0": 18, "w": 150, "h": 118, "pt": {"lamp": [144, 57], "stack": [131, 32], "win": [52, 68]}}, "ferrailleur": {"src": "assets/1b53fa63ac.png", "x0": 4, "w": 164, "h": 71, "pt": {"lamp": [138, 66], "stack": [117, 54], "win": [28, 85]}}};
+const LOCO={"chauffeuse": {"src": "assets/d347232876.webp", "x0": 4, "w": 164, "h": 83, "pt": {"lamp": [142, 66], "stack": [125, 42], "win": [33, 76]}}, "telegraphiste": {"src": "assets/b691bc423a.webp", "x0": 18, "w": 150, "h": 118, "pt": {"lamp": [144, 57], "stack": [131, 32], "win": [52, 68]}}, "ferrailleur": {"src": "assets/d8b67d07ac.webp", "x0": 4, "w": 164, "h": 71, "pt": {"lamp": [138, 66], "stack": [117, 54], "win": [28, 85]}}};
 const LIMG={};
 for(const h in LOCO){const im=new Image();im.onload=()=>{for(const k in SPR)if(k.indexOf("LI"+h)>=0)delete SPR[k];imgRender()};im.src=LOCO[h].src;LIMG[h]=im}
 function rodLine(c,x1,y1,x2,y2,w,col){const n=Math.max(1,Math.round(Math.hypot(x2-x1,y2-y1)));for(let i=0;i<=n;i++)px(c,x1+(x2-x1)*i/n,y1+(y2-y1)*i/n-(w>>1),1,w,col)}
 /* Sprite de 172x144 pixels écran : la locomotive occupe 86x72 unités de jeu */
 /* Locomotives animées (4 images de roulement générées) : remplacent carrosserie + roues dessinées par code */
-const LANIM={"chauffeuse": {"f": ["assets/11d9860020.png", "assets/645f67ae7e.png", "assets/9bee874a0d.png", "assets/04db3d37e4.png"], "x": 2, "y": 36, "pt": {"lamp": [156, 64], "stack": [133, 38], "win": [30, 71]}}},LAI={};Object.assign(LANIM,{"ferrailleur": {"f": ["assets/80ad7da5ea.png", "assets/9990085b7d.png", "assets/06fa9f6bc8.png", "assets/c2e49fcff8.png"], "x": 52, "y": 36, "pt": {"lamp": [157, 56], "stack": [127, 38], "win": [72, 64]}}, "telegraphiste": {"f": ["assets/ce2c376f48.png", "assets/434b639fff.png", "assets/ce2c376f48.png", "assets/434b639fff.png"], "x": 2, "y": 74, "pt": {"lamp": [152, 109], "stack": [143, 84], "win": [19, 106]}}});
+const LANIM={"chauffeuse": {"f": ["assets/69c698a644.webp", "assets/66c4bb5316.webp", "assets/2ea4630af9.webp", "assets/ea274b9427.webp"], "x": 2, "y": 36, "pt": {"lamp": [156, 64], "stack": [133, 38], "win": [30, 71]}}},LAI={};Object.assign(LANIM,{"ferrailleur": {"f": ["assets/c5e3945a6e.webp", "assets/9dd49bd9a6.webp", "assets/1465ddef49.webp", "assets/620be3b359.webp"], "x": 52, "y": 36, "pt": {"lamp": [157, 56], "stack": [127, 38], "win": [72, 64]}}, "telegraphiste": {"f": ["assets/15ac4cb267.webp", "assets/a8f9f432d6.webp", "assets/15ac4cb267.webp", "assets/a8f9f432d6.webp"], "x": 2, "y": 74, "pt": {"lamp": [152, 109], "stack": [143, 84], "win": [19, 106]}}});
+Object.assign(LANIM,{"baron": {"f": ["assets/6163c32336.webp", "assets/7007322805.webp", "assets/dc0974ac4b.webp", "assets/692986cd8f.webp"], "x": 52, "y": 36, "pt": {"lamp": [157, 56], "stack": [127, 38], "win": [72, 64]}}, "veuve": {"f": ["assets/29f721403f.webp", "assets/e5799a7f88.webp", "assets/37c76116ed.webp", "assets/382ba421a0.webp"], "x": 2, "y": 36, "pt": {"lamp": [156, 64], "stack": [133, 38], "win": [30, 71]}}, "horloger": {"f": ["assets/0bff4c2997.webp", "assets/0136b9ee2d.webp", "assets/0bff4c2997.webp", "assets/0136b9ee2d.webp"], "x": 2, "y": 74, "pt": {"lamp": [152, 109], "stack": [143, 84], "win": [19, 106]}}});
 for(const h in LANIM)LAI[h]=LANIM[h].f.map(src=>{const im=new Image();im.onload=()=>{imgRender()};im.src=src;return im});
 const laOk=h=>LAI[h]&&LAI[h].every(i=>i.complete&&i.naturalWidth);
 function lSpr(hero,f){if(laOk(hero)){const k="LA"+hero+((f>>1)&3);if(SPR[k])return SPR[k];const D=LANIM[hero],cv=document.createElement("canvas");cv.width=172;cv.height=144;cv.getContext("2d").drawImage(LAI[hero][(f>>1)&3],D.x,D.y);return SPR[k]=cv}
@@ -691,8 +720,9 @@ function drawNpc(c,p){const hat=p[0],coat=p[1],skin=p[2],S1=sh(skin,1.2),S2=sh(s
   case 7:px(c,8,3,16,6,"#8a94a6");px(c,8,3,16,1,"#d5dcea");px(c,7,8,18,2,"#6f7f9a");px(c,15,2,2,7,"#d5dcea");px(c,10,16,12,6,"#7a7486");px(c,12,22,8,1,"#7a7486");px(c,13,18,6,1,"#3a3344");px(c,10,16,1,5,"#a79cb3");break;
   case 8:px(c,9,3,14,4,"#2a6a6a");px(c,9,3,14,1,"#3fa0a0");px(c,8,7,10,2,"#124845");px(c,12,4,3,2,"#f6e05e");px(c,8,10,2,5,K);px(c,22,10,2,5,K);px(c,23,14,2,9,"#5a3a22");px(c,24,23,2,3,"#f6e05e");px(c,9,15,4,1,K);px(c,12,16,1,2,K);break}}
 /* Portraits peints, 3 images : neutre, yeux fermés, bouche ouverte */
-const FACES={"ferrailleur": ["assets/831739cf73.jpg", "assets/d3da0e4fc3.jpg", "assets/c68ee1c7d2.jpg"], "telegraphiste": ["assets/7b03499e31.jpg", "assets/cee9fdcef9.jpg", "assets/de7977c49a.jpg"], "chauffeuse": ["assets/392a768228.jpg", "assets/940b889de1.jpg", "assets/61a7f88103.jpg"], "moineau": ["assets/217b6847ca.jpg", "assets/980f2aca11.jpg", "assets/754a127d1f.jpg"], "horloger": ["assets/8d49c88f8c.jpg", "assets/3307308a84.jpg", "assets/353941a9ab.jpg"], "veuve": ["assets/fe7945bf83.jpg", "assets/086024de16.jpg", "assets/891b84a97f.jpg"], "braise": ["assets/650d3e9e4f.jpg", "assets/864a27b9fb.jpg", "assets/4111749ea5.jpg"], "baron": ["assets/98aa1a3edc.jpg", "assets/49c435e544.jpg", "assets/a05878e648.jpg"], "loterie": ["assets/e1b467474f.jpg", "assets/f2bfafca21.jpg", "assets/4828775f07.jpg"], "cimetiere": ["assets/548aae3d11.jpg", "assets/00354167d4.jpg", "assets/639c69c890.jpg"], "deserteurs": ["assets/87101e922f.jpg", "assets/8e5959f992.jpg", "assets/8cd8f16e4f.jpg"], "telegramme": ["assets/dd82b58042.jpg", "assets/48757e4d5e.jpg", "assets/9b8192f6ee.jpg"], "mecano": ["assets/f8397e3440.jpg", "assets/ab42389814.jpg", "assets/3c731198b7.jpg"]},FIMG={};
-Object.assign(FACES,{"cartographe": ["assets/345fee313f.jpg", "assets/345fee313f.jpg", "assets/345fee313f.jpg"], "puits": ["assets/9906d43eca.jpg", "assets/9906d43eca.jpg", "assets/9906d43eca.jpg"], "chasseurs": ["assets/95afa8789f.jpg", "assets/95afa8789f.jpg", "assets/95afa8789f.jpg"], "orphelins": ["assets/45087b4726.jpg", "assets/45087b4726.jpg", "assets/45087b4726.jpg"], "ingenieure": ["assets/19dd476338.jpg", "assets/19dd476338.jpg", "assets/19dd476338.jpg"], "alchimiste": ["assets/21f2a21222.jpg", "assets/21f2a21222.jpg", "assets/21f2a21222.jpg"], "tempete": ["assets/8740a5b3cd.jpg", "assets/8740a5b3cd.jpg", "assets/8740a5b3cd.jpg"], "nomades": ["assets/b505c9ab82.jpg", "assets/b505c9ab82.jpg", "assets/b505c9ab82.jpg"], "contrebandier": ["assets/8408bb377b.jpg", "assets/8408bb377b.jpg", "assets/8408bb377b.jpg"], "loco_sauvage": ["assets/b61611f5d7.jpg", "assets/b61611f5d7.jpg", "assets/b61611f5d7.jpg"], "honneur": ["assets/05dcb5fe0f.jpg", "assets/05dcb5fe0f.jpg", "assets/05dcb5fe0f.jpg"], "medecin": ["assets/e4680c42ae.jpg", "assets/e4680c42ae.jpg", "assets/e4680c42ae.jpg"], "cartes": ["assets/af3af258a0.jpg", "assets/af3af258a0.jpg", "assets/af3af258a0.jpg"], "archiviste": ["assets/2b9ef93871.jpg", "assets/2b9ef93871.jpg", "assets/2b9ef93871.jpg"], "eclaireuse": ["assets/605ce536f1.jpg", "assets/605ce536f1.jpg", "assets/605ce536f1.jpg"], "cuisinier": ["assets/648506a41e.jpg", "assets/648506a41e.jpg", "assets/648506a41e.jpg"], "pilleurs": ["assets/8d2bc0c584.jpg", "assets/8d2bc0c584.jpg", "assets/8d2bc0c584.jpg"], "veteran": ["assets/0896686b8f.jpg", "assets/0896686b8f.jpg", "assets/0896686b8f.jpg"], "signaleur": ["assets/20b140b6c9.jpg", "assets/20b140b6c9.jpg", "assets/20b140b6c9.jpg"], "leviathan": ["assets/99f05fa475.jpg", "assets/99f05fa475.jpg", "assets/99f05fa475.jpg"]});
+const FACES={"ferrailleur": ["assets/c6928856d2.webp", "assets/5283ebdb88.webp", "assets/5bff93eedb.webp"], "telegraphiste": ["assets/2364912ed2.webp", "assets/10689b2fd2.webp", "assets/ecab5d2721.webp"], "chauffeuse": ["assets/f3cf9ab719.webp", "assets/d0b41e6c52.webp", "assets/68284304c6.webp"], "moineau": ["assets/b726634b21.webp", "assets/9a5fc96a7b.webp", "assets/9daf917350.webp"], "horloger": ["assets/e53668e06e.webp", "assets/5742408d9e.webp", "assets/f3417ff85d.webp"], "veuve": ["assets/4c1ac9aeb2.webp", "assets/792d01bf86.webp", "assets/d78e10d945.webp"], "braise": ["assets/64ee8a1ea0.webp", "assets/d411733244.webp", "assets/42bad14588.webp"], "baron": ["assets/e9feeb4786.webp", "assets/a12bcb7963.webp", "assets/b0fe4b7044.webp"], "loterie": ["assets/026065ca8d.webp", "assets/d025899f1b.webp", "assets/18e95e45ea.webp"], "cimetiere": ["assets/0b3610ae0c.webp", "assets/45ce3e20fa.webp", "assets/e9d7cde6d4.webp"], "deserteurs": ["assets/f72bc7ffe3.webp", "assets/4b61efc79a.webp", "assets/957abdcb78.webp"], "telegramme": ["assets/f878d2507c.webp", "assets/750965ffd3.webp", "assets/e4373189f5.webp"], "mecano": ["assets/86f1e14e6d.webp", "assets/a5bd233b0c.webp", "assets/a7b9905f71.webp"]},FIMG={};
+Object.assign(FACES,{"cartographe": ["assets/dfec4d8f77.webp", "assets/dfec4d8f77.webp", "assets/dfec4d8f77.webp"], "puits": ["assets/60da239130.webp", "assets/60da239130.webp", "assets/60da239130.webp"], "chasseurs": ["assets/4656528ebd.webp", "assets/4656528ebd.webp", "assets/4656528ebd.webp"], "orphelins": ["assets/7531d74f91.webp", "assets/7531d74f91.webp", "assets/7531d74f91.webp"], "ingenieure": ["assets/006a2f696c.webp", "assets/006a2f696c.webp", "assets/006a2f696c.webp"], "alchimiste": ["assets/994730c1b4.webp", "assets/994730c1b4.webp", "assets/994730c1b4.webp"], "tempete": ["assets/73c2c77503.webp", "assets/73c2c77503.webp", "assets/73c2c77503.webp"], "nomades": ["assets/d88947ff9c.webp", "assets/d88947ff9c.webp", "assets/d88947ff9c.webp"], "contrebandier": ["assets/81d9282523.webp", "assets/81d9282523.webp", "assets/81d9282523.webp"], "loco_sauvage": ["assets/a84a0f3761.webp", "assets/a84a0f3761.webp", "assets/a84a0f3761.webp"], "honneur": ["assets/47ba56e4d9.webp", "assets/47ba56e4d9.webp", "assets/47ba56e4d9.webp"], "medecin": ["assets/33a2066e66.webp", "assets/33a2066e66.webp", "assets/33a2066e66.webp"], "cartes": ["assets/5140aa66dd.webp", "assets/5140aa66dd.webp", "assets/5140aa66dd.webp"], "archiviste": ["assets/079eed4ffd.webp", "assets/079eed4ffd.webp", "assets/079eed4ffd.webp"], "eclaireuse": ["assets/94910e664b.webp", "assets/94910e664b.webp", "assets/94910e664b.webp"], "cuisinier": ["assets/5fe2431aab.webp", "assets/5fe2431aab.webp", "assets/5fe2431aab.webp"], "pilleurs": ["assets/59c21b4f04.webp", "assets/59c21b4f04.webp", "assets/59c21b4f04.webp"], "veteran": ["assets/bb257bd383.webp", "assets/bb257bd383.webp", "assets/bb257bd383.webp"], "signaleur": ["assets/e2aa814b12.webp", "assets/e2aa814b12.webp", "assets/e2aa814b12.webp"], "leviathan": ["assets/a34666a27a.webp", "assets/a34666a27a.webp", "assets/a34666a27a.webp"]});
+Object.assign(FACES,{"cartographe": ["assets/dfec4d8f77.webp", "assets/a525519c6c.webp", "assets/8208f52b92.webp"], "puits": ["assets/60da239130.webp", "assets/b383ec577c.webp", "assets/48f64e26b0.webp"], "chasseurs": ["assets/4656528ebd.webp", "assets/a9d00a7f35.webp", "assets/4656528ebd.webp"], "orphelins": ["assets/7531d74f91.webp", "assets/4704dddd0e.webp", "assets/a3b7441e71.webp"], "ingenieure": ["assets/006a2f696c.webp", "assets/6681b10a4e.webp", "assets/079090fcae.webp"], "alchimiste": ["assets/994730c1b4.webp", "assets/994730c1b4.webp", "assets/ed4ea7ca47.webp"], "tempete": ["assets/73c2c77503.webp", "assets/813896feab.webp", "assets/82deea832c.webp"], "nomades": ["assets/d88947ff9c.webp", "assets/4449feb0a1.webp", "assets/2f1c56d210.webp"], "contrebandier": ["assets/81d9282523.webp", "assets/f5943e18c6.webp", "assets/0145fca54f.webp"], "loco_sauvage": ["assets/a84a0f3761.webp", "assets/904e17ca8e.webp", "assets/9717f7f456.webp"], "honneur": ["assets/47ba56e4d9.webp", "assets/18c8d9ad9b.webp", "assets/11bec6b281.webp"], "medecin": ["assets/33a2066e66.webp", "assets/a017b4cf11.webp", "assets/cadef90d11.webp"], "cartes": ["assets/5140aa66dd.webp", "assets/71cf34ce2e.webp", "assets/4e39170e52.webp"], "archiviste": ["assets/079eed4ffd.webp", "assets/11d15977c4.webp", "assets/dda79c07a7.webp"], "eclaireuse": ["assets/94910e664b.webp", "assets/41f895509e.webp", "assets/0c3c98253c.webp"], "cuisinier": ["assets/5fe2431aab.webp", "assets/7fcbe5f559.webp", "assets/c3b7c31132.webp"], "pilleurs": ["assets/59c21b4f04.webp", "assets/87f811ce70.webp", "assets/845733d32d.webp"], "veteran": ["assets/bb257bd383.webp", "assets/6091c8c159.webp", "assets/2a10773bb2.webp"], "signaleur": ["assets/e2aa814b12.webp", "assets/b5d32932e3.webp", "assets/17cc6b376c.webp"], "leviathan": ["assets/2137aa3292.webp", "assets/3482b60faf.webp", "assets/a0c69a4e20.webp"], "veilleuse": ["assets/cc8d56f730.webp", "assets/d4629360d6.webp", "assets/eaac340e03.webp"], "goule": ["assets/cab6c9e83e.webp", "assets/0b88228633.webp", "assets/6d78253a0f.webp"]});
 for(const k in FACES)FIMG[k]=FACES[k].map(src=>{const im=new Image();im.src=src;return im});
 const portOk=k=>FIMG[k]&&FIMG[k].every(i=>i.complete&&i.naturalWidth);
 function talk(sel,ms){document.querySelectorAll(sel).forEach(cv=>cv.dataset.talk=performance.now()+(ms||1600))}
@@ -710,13 +740,13 @@ function paint(){
 
 
 
-const ILLI={"antiquaire": "assets/2f70dd1d44.jpg", "atelier": "assets/fbd1a8102d.jpg", "butin": "assets/f0cbed5e80.jpg", "forge": "assets/1c02ceb3ed.jpg", "marche": "assets/14e977dffb.jpg", "pret": "assets/e11fda1aed.jpg", "raid": "assets/543eb78082.jpg", "soir": "assets/667dce0872.jpg", "spec_Acier": "assets/c734b83a6b.jpg", "spec_Atelier": "assets/c237095c38.jpg", "spec_Chimie": "assets/886203c266.jpg", "spec_Feu": "assets/bc76d7b93a.jpg", "spec_Signal": "assets/1e896015b1.jpg", "_cadre": "assets/ecd67662b4.png", "_tole": "assets/e60e8910b3.jpg"};
+const ILLI={"antiquaire": "assets/a0582430fd.webp", "atelier": "assets/ad3b724c29.webp", "butin": "assets/20b5e1cb9e.webp", "forge": "assets/ab3395ab79.webp", "marche": "assets/3f33eea929.webp", "pret": "assets/2a88eadc71.webp", "raid": "assets/6ab6dae254.webp", "soir": "assets/45f2cd0031.webp", "spec_Acier": "assets/ac01f37126.webp", "spec_Atelier": "assets/ffb7040f7e.webp", "spec_Chimie": "assets/0198836e13.webp", "spec_Feu": "assets/5e788d03ce.webp", "spec_Signal": "assets/7bf6f1c974.webp", "_cadre": "assets/df768ca724.webp", "_tole": "assets/08ac2cb8af.webp"};
 
-const DUI={"st_r": "assets/36588ed36b.png", "st_v": "assets/56fe655a15.png", "paper": "assets/08be037515.png", "sif0": "assets/b104ac167d.png", "sif1": "assets/50e2b2fc78.png", "tdb": "assets/dc1b86d33e.png"};
+const DUI={"st_r": "assets/d06dc30177.webp", "st_v": "assets/d6a43f893e.webp", "paper": "assets/9e1d0cbe27.webp", "sif0": "assets/9951e49c38.webp", "sif1": "assets/7eb840dd46.webp", "tdb": "assets/9a9deb567a.webp"};
 
-const LEVI=new Image();LEVI.src="assets/05bff0af94.png";
+const BIMG={};for(const [k,u] of [["levi","assets/b179392135.webp"],["veil","assets/e085ef5418.webp"],["goul","assets/ec65eee070.webp"]]){const i=new Image();i.src=u;BIMG[k]=i}
 
-const UIA={"wind": "assets/fd96a5310b.png", "c_bronze": "assets/b1387800be.png", "c_argent": "assets/d44fc5cf87.png", "c_or": "assets/e38b8704fe.png", "c_diamant": "assets/6d6260acb5.png", "giro": "assets/bb4836cfa3.png", "lev": "assets/f8abd44207.png", "mano": "assets/c9f5df8c4b.png", "needle": "assets/33caa442de.png", "hole": "assets/ca7f9eba56.png", "slot": "assets/f641dd4e69.png", "ecran": "assets/91e46fe48e.png", "tex": "assets/8652285cd7.png", "tape": "assets/aebd05646f.png", "hazard": "assets/8495c9fa4b.png", "mask": "assets/92b1878ebf.png", "charm": "assets/4d867a05c3.png"};
+const UIA={"wind": "assets/b6ec1f2596.webp", "c_bronze": "assets/24e61eeafe.webp", "c_argent": "assets/3f3c246843.webp", "c_or": "assets/fbad5758fd.webp", "c_diamant": "assets/5aba515c67.webp", "giro": "assets/3f5728a9cf.webp", "lev": "assets/ce7e8a0d97.webp", "mano": "assets/276f417bbf.webp", "needle": "assets/55209f128b.webp", "hole": "assets/887ce28bad.webp", "slot": "assets/08c72c7826.webp", "ecran": "assets/bb0f73d00d.webp", "tex": "assets/c324ca74b8.webp", "tape": "assets/b01db40623.webp", "hazard": "assets/1157776ea0.webp", "mask": "assets/4cde361032.webp", "charm": "assets/3cd736e1cf.webp"};
 (function(){const u=k=>`url(${UIA[k]})`,fr=(k,w)=>`border-style:solid;border-width:${w};border-image:${u(k)} 60 43 50 43 fill / ${w} stretch`;
 const css=`
 #app.cab{padding:0;display:block;gap:0;font-family:'Alegreya Sans',var(--f,sans-serif);color:#efe3cc;background:#1b1511}
@@ -1095,12 +1125,12 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .cab .scene .renc button.go{align-self:flex-start}
 `}));
 
-const POV={"0": "assets/4b72c8b0b1.jpg", "1": "assets/8a89ba3742.jpg", "2": "assets/9658214491.jpg", "3": "assets/e6d1662c4a.jpg", "4": "assets/7a98fb6a00.jpg", "5": "assets/68fa312926.jpg", "6": "assets/04689ff5f9.jpg", "7": "assets/43303aa938.jpg", "8": "assets/e7d4f0f7f5.jpg"};
+const POV={"0": "assets/9c31ee96ef.webp", "1": "assets/137560a263.webp", "2": "assets/21f99b079e.webp", "3": "assets/9c23aa8cca.webp", "4": "assets/499a6606ef.webp", "5": "assets/5665473e25.webp", "6": "assets/e9812c9e69.webp", "7": "assets/7e9b070323.webp", "8": "assets/1c8e55898b.webp"};
 
 /* ============ COMBAT (simulation) ============ */
 function mkSide(sp,ix,mod){
  const h=sp.hero,R=new Set(sp.rel||[]),s={ix,hero:h,name:sp.name,rel:R,shield:0,burn:0,rust:0,jam:0,jamImm:0,haste:0,pressure:0,boostT:0,tempo:0,thorns:0,rage:0,
-  burnPlus:h==="chauffeuse"?2:0,rustPlus:(R.has("sel")?1:0)+(mod==="sel"?1:0),dmgMult:mod==="fonderie"?1.2:1,critPlus:R.has("pou")?.15:0,speed:(h==="telegraphiste"?1.1:1)*(mod==="vent"?.9:1),
+  bk:sp.boss?(BOSS[sp.boss]?sp.boss:"levi"):null,bn:sp.boss?bossDe(sp).per:0,slow:0,tn:0,inv:0,burnPlus:(h==="chauffeuse"?3:0)+(R.has("t_c1")?2:0),rustPlus:(h==="veuve"?1:0)+(R.has("sel")?1:0)+(mod==="sel"?1:0),dmgMult:mod==="fonderie"?1.2:1,critPlus:R.has("pou")?.15:0,speed:(h==="telegraphiste"?1.1:1)*(mod==="vent"?.9:1),
   keep:R.has("gras")?.9:.8,healMult:mod==="cendres"?.7:1,shieldMult:(R.has("riv")?1.3:1)*(mod==="cendres"?.7:1),jamRes:R.has("par")?.5:1,pressRate:R.has("sif")?1.6:1,rustFast:false,
   ai:sp.ai!==false,aiWait:rnd(.3,2.5),uses:0,st:{burn:0,rust:0,sif:0,thorn:0},wag:[],act:[],sparks:[]};
  if(mod==="canicule")s.keep=1-(1-s.keep)/2;
@@ -1113,7 +1143,7 @@ function mkSide(sp,ix,mod){
  maxHp*=[1,1.2,1.4][lv("Atelier")];if(lv("Atelier")===2)s.healMult*=1.5;
  s.rustPlus+=lv("Chimie");s.rustFast=lv("Chimie")===2;
  if(R.has("man"))s.dmgMult*=1+.07*Object.keys(cnt).length;
- if(R.has("coe"))maxHp*=1.25;
+ if(R.has("coe"))maxHp*=1.25;if(R.has("t_f1"))s.thorns+=3+sp.day;if(R.has("t_h1")){s.speed*=1.08;s.haste=4}if(R.has("t_b1"))s.dmgMult*=1+Math.min(30,2*(sp.gold==null?10:sp.gold))/100;
  const acts=s.wag.filter(w=>w.t>0),mono=R.has("mon")&&acts.length>0&&acts.every(w=>w.d.tag===acts[0].d.tag);
  s.wag.forEach((w,i)=>{
   if(R.has("min")&&w.d.s===1)w.mult+=.3;if(mono)w.mult+=.4;if(R.has("con")&&w.d.s===3)w.t*=.7;
@@ -1127,7 +1157,7 @@ function mkSide(sp,ix,mod){
  s.maxHp=Math.round(maxHp);
  if(h==="ferrailleur")s.shield+=Math.round(s.maxHp*.1);if(mod==="col")s.shield+=Math.round(s.maxHp*.2);
  s.hp=s.maxHp;
- if(s.act.length){const n=Math.min(4,1+(R.has("aig")?1:0)+(lv("Signal")===2?1:0)+(mod==="fils"?1:0));const perm=1+(mod==="fils"?1:0);for(let q=0;q<n;q++){const k={i:Math.floor(q*s.act.length/n)%s.act.length,p:0,h:false};if(q>=perm)k.ttl=8;s.sparks.push(k)}}
+ if(s.act.length){const n=Math.min(4,1+(R.has("aig")?1:0)+(lv("Signal")===2?1:0)+(mod==="fils"?1:0));const perm=1+(mod==="fils"?1:0);for(let q=0;q<n;q++){const k={i:Math.floor(q*s.act.length/n)%s.act.length,p:0,h:false};if(q>=perm)k.ttl=6;s.sparks.push(k)}}
  return s}
 function mkFight(a,b,mod){return{t:0,mod:mod||null,stormT:mod==="erg"?15:22,s:[mkSide(a,0,mod),mkSide(b,1,mod)],ev:[],bt:0,rt:0,over:false,win:-1,storm:false}}
 function hit(F,s,o,w,v,crit){v=Math.max(0,Math.round(v));const a=Math.min(o.shield,v);o.shield-=a;o.hp-=v-a;if(w)w.st.d+=v;
@@ -1142,7 +1172,7 @@ function fire(F,s,o,w,depth){
  for(const f of w.d.fx){const b=f[1]?f[1][T]:0;switch(f[0]){
   case"dmg":{let v=b+w.heat;if(w.d.tail&&w.ix===s.wag.length-1)v*=w.d.tail;dmgOf(F,s,o,w,v);break}
   case"heat":w.heat+=b;break;
-  case"burn":{const v=Math.round(b*w.mult)+s.burnPlus;o.burn+=v;F.ev.push({k:"burn",s:s.ix,w:w.ix,v});break}
+  case"burn":{const v=Math.round(b*w.mult)+s.burnPlus;o.burn+=v;if(s.rel.has("t_c2"))s.hp=Math.min(s.maxHp,s.hp+Math.max(1,Math.round(s.maxHp*.015)));F.ev.push({k:"burn",s:s.ix,w:w.ix,v});break}
   case"dmgPerBurn":dmgOf(F,s,o,w,o.burn*b);break;
   case"dmgPerRust":dmgOf(F,s,o,w,o.rust*b);break;
   case"dmgPerShield":dmgOf(F,s,o,w,s.shield*b/100);break;
@@ -1155,7 +1185,7 @@ function fire(F,s,o,w,depth){
   case"rustPerBurn":{const v=Math.round(b*w.mult)+s.rustPlus+Math.floor(o.burn/5);o.rust+=v;F.ev.push({k:"rust",s:s.ix,w:w.ix,v});break}
   case"haste":s.haste+=b;break;
   case"tempo":s.tempo=Math.min(.6,s.tempo+b/100);break;
-  case"jam":if(o.jam<=0&&o.jamImm<=0){o.jam=b*o.jamRes;F.ev.push({k:"jam",s:s.ix,w:w.ix,v:+o.jam.toFixed(1)})}break;
+  case"jam":if(o.jam<=0&&o.jamImm<=0){o.jam=b*o.jamRes*(s.rel.has("t_t1")?1.4:1);F.ev.push({k:"jam",s:s.ix,w:w.ix,v:+o.jam.toFixed(1)})}break;
   case"retrig":if(depth<3){for(let j=w.ix-1;j>=0;j--)if(s.wag[j].t>0){fire(F,s,o,s.wag[j],depth+1);break}}break;
   case"spark":if(!w.sparked&&s.sparks.length<4){w.sparked=true;s.sparks.push({i:s.act.indexOf(w.ix),p:0,h:false,ttl:10});F.ev.push({k:"spark",s:s.ix,w:w.ix})}break;
   case"cleanse":s.burn=0;s.rust=Math.floor(s.rust/2);break;
@@ -1167,7 +1197,7 @@ function fire(F,s,o,w,depth){
  else if(w.mod==="cor"){o.rust+=1+T;F.ev.push({k:"rust",s:s.ix,w:w.ix,v:1+T})}
  else if(w.mod==="vam")healS(F,s,w,4*(T+1));
  if(depth<4)for(const j of [w.ix-1,w.ix+1]){const a=s.wag[j];if(a&&a.accu){a.chg++;if(a.chg>=3){a.chg=0;a.flash=.15;a.st.f++;dmgOf(F,s,o,a,a.accu)}}}}
-function trig(F,s,o,w){fire(F,s,o,w,0);w.cnt++;let n=0;if(w.echoN&&w.cnt%w.echoN===0)n++;if(w.mod==="jum"&&Math.random()<.25)n++;if(s.rel.has("que")&&w.ix===s.act[s.act.length-1])n++;
+function trig(F,s,o,w){fire(F,s,o,w,0);w.cnt++;let n=0;if(w.echoN&&w.cnt%w.echoN===0)n++;if(w.mod==="jum"&&Math.random()<.25)n++;if(s.rel.has("que")&&w.ix===s.act[s.act.length-1])n++;if(s.rel.has("t_t2")&&++s.tn%5===0)n++;
  for(let q=0;q<n&&s.hp>0&&o.hp>0;q++)fire(F,s,o,w,1)}
 function whistle(F,s){return false;
  if(s.pressure<100||F.over)return false;const o=F.s[1-s.ix];s.pressure=0;s.uses++;s.aiWait=rnd(.3,2.5);
@@ -1176,23 +1206,40 @@ function whistle(F,s){return false;
  else{o.jam=3*o.jamRes;o.jamImm=0;s.jam=0;s.haste+=4}
  if(s.rel.has("vap")&&s.act.length)s.sparks.push({i:0,p:0,h:false,ttl:5});
  F.ev.push({k:"sif",s:s.ix});return true}
+/* vitesse de charge d'un convoi, partagée par le moteur et l'affichage */
+const vit=s=>s.speed*(1+s.tempo)*(1-s.slow)*(s.boostT>0?2.5:1)*(s.rel.has("lan")&&s.hp<s.maxHp/2?1.3:1);
+function tour(s,o){if(s.hero==="horloger")s.tempo=Math.min(Math.max(.32,s.tempo),s.tempo+.04);if(s.rel.has("t_h2"))o.slow=Math.min(.24,o.slow+.03)}
+/* attaques et seconde phase des gardiens */
+function gardien(F,s,o,dt){const B=BOSS[s.bk];s.bn-=dt;
+ if(s.bn<=0){s.bn+=B.per;
+  if(s.bk==="levi")hit(F,s,o,null,o.maxHp*.08,true);
+  else if(s.bk==="veil"){o.jam=Math.max(o.jam,1.5*o.jamRes);F.ev.push({k:"jam",s:s.ix,w:-1,v:+o.jam.toFixed(1)})}
+  else{const v=3+Math.round(o.maxHp/220);o.rust+=v;F.ev.push({k:"rust",s:s.ix,w:-1,v})}
+  F.ev.push({k:"boss",s:s.ix,tx:B.mn})}
+ if(!s.ph2&&s.hp<s.maxHp/2&&s.hp>0){s.ph2=true;
+  if(s.bk==="levi")s.shield+=Math.round(s.maxHp*.18);
+  else if(s.bk==="veil"){if(s.act.length)s.sparks.push({i:0,p:0,h:false})}
+  else{s.burn=0;s.rust=0;s.hp=Math.min(s.maxHp,s.hp+Math.round(s.maxHp*.1))}
+  F.ev.push({k:"boss",s:s.ix,tx:"SECONDE PHASE",p2:1})}}
 function step(F,dt){
  if(F.over)return;F.t+=dt;
  for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i];
-if(s.boostT>0)s.boostT-=dt;
+  if(s.boostT>0)s.boostT-=dt;if(s.inv>0)s.inv-=dt;if(s.bk)gardien(F,s,o,dt);
+  if(s.rel.has("t_f2")&&!s.ag&&s.hp>0&&s.hp<s.maxHp*.4){s.ag=true;s.shield+=Math.round(s.maxHp*.25*s.shieldMult);F.ev.push({k:"boss",s:s.ix,tx:"ARRIÈRE-GARDE"})}
   for(const w of s.wag)if(w.flash>0)w.flash-=dt;
 
   if(s.jam>0){s.jam-=dt;if(s.jam<=0)s.jamImm=2.5}
   else{if(s.jamImm>0)s.jamImm-=dt;
-   const sp=s.speed*(1+s.tempo)*(s.boostT>0?2.5:1)*(s.rel.has("lan")&&s.hp<s.maxHp/2?1.3:1);
+   const sp=vit(s);
    for(const k of s.sparks.slice()){if(k.ttl!=null)k.ttl-=dt;k.p+=dt*sp;let g=0;
     while(g++<20){const w=s.wag[s.act[k.i]],need=w.t/(k.h?2:1);if(k.p<need)break;k.p-=need;trig(F,s,o,w);
-     k.i=(k.i+1)%s.act.length;k.h=false;if(s.haste>0){s.haste--;k.h=true}}}
+     k.i=(k.i+1)%s.act.length;k.h=false;if(k.i===0&&k.ttl==null)tour(s,o);if(s.haste>0){s.haste--;k.h=true}}}
    if(s.sparks.some(k=>k.ttl!=null&&k.ttl<=0))s.sparks=s.sparks.filter(k=>k.ttl==null||k.ttl>0)}}
  F.bt+=dt;if(F.bt>=.5){F.bt-=.5;
-  for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i];if(s.burn>0){const v=s.burn,a=Math.min(s.shield,v);s.shield-=a;s.hp-=v-a;o.st.burn+=v;s.burn=Math.floor(s.burn*o.keep);F.ev.push({k:"tick",s:i,v,c:"#ffb347"})}}
+  for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i];if(s.burn>0){const v=s.burn,a=o.rel.has("t_c1")?0:Math.min(s.shield,v);s.shield-=a;s.hp-=v-a;o.st.burn+=v;s.burn=Math.floor(s.burn*o.keep);F.ev.push({k:"tick",s:i,v,c:"#ffb347"})}}
   if(F.t>F.stormT){if(!F.storm){F.storm=true;F.ev.push({k:"storm"})}for(const s of F.s)s.hp-=Math.round(s.maxHp*.015*(1+(F.t-F.stormT)*.4)*(s.rel.has("hor")?.5:1))}}
- F.rt+=dt;if(F.rt>=1){F.rt-=1;for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i];if(s.rust>0){const v=s.rust*(o.rustFast?2:1);s.hp-=v;o.st.rust+=v;F.ev.push({k:"tick",s:i,v,c:"#9ac438"})}}}
+ F.rt+=dt;if(F.rt>=1){F.rt-=1;for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i];if(s.rust>0){const v=s.rust*(o.rustFast?2:1)*(o.rel.has("t_v1")&&s.hp<s.maxHp/2?2:1);s.hp-=v;o.st.rust+=v;if(o.hero==="veuve"&&o.hp>0)o.hp=Math.min(o.maxHp,o.hp+Math.round(v/2));F.ev.push({k:"tick",s:i,v,c:"#9ac438"})}}}
+ for(const s of F.s)if(s.hp<=0){if(s.inv>0)s.hp=1;else if(s.rel.has("t_v2")&&!s.dv){s.dv=true;s.inv=2;s.hp=1;F.ev.push({k:"boss",s:s.ix,tx:"DERNIER VOYAGE"})}}
  if(F.s[0].hp<=0||F.s[1].hp<=0){F.over=true;F.win=F.s[0].hp>=F.s[1].hp?0:1}}
 function simScore(sp){const F=mkFight(sp,{hero:"chauffeuse",name:"",train:[],day:sp.day,hpAdd:1e6});const h0=F.s[1].hp;while(F.t<14&&!F.over)step(F,.05);const s=F.s[0];
  return h0-F.s[1].hp+.7*(s.shield+s.wag.reduce((a,w)=>a+w.st.h,0))}
@@ -1201,22 +1248,24 @@ function simScore(sp){const F=mkFight(sp,{hero:"chauffeuse",name:"",train:[],day
 const KG=.8; /* budget des convois adverses */
 function merge(lists){let again=true,did=false;while(again){again=false;const all=[].concat(...lists);
   for(const a of all){if(a.tier>=3)continue;const b=all.find(x=>x!==a&&x.id===a.id&&x.tier===a.tier);if(b){a.tier++;if(!a.mod)a.mod=b.mod;for(const L of lists){const i=L.indexOf(b);if(i>=0)L.splice(i,1)}again=did=true;break}}}return did}
-function genGhost(day,k,name){
- let gold=((k||KG)+.07*(G.peril||0))*Array.from({length:day},(_,i)=>9+2*i).reduce((a,b)=>a+b,0);
- const hero=pick(Object.keys(HEROS)),tags=[pick(Object.keys(TAGC)),pick(Object.keys(TAGC))],tr=[],cap=Math.min(12,5+day);
- for(let n=0;n<140&&gold>=3;n++){const w=rollW(day,Math.random()<.75?pick(tags):null),c=price(w);if(c>gold)continue;
+function genGhost(day,k,name,tg){
+ let gold=((k||KG)+.11*(G.peril||0))*Array.from({length:day},(_,i)=>9+2*i).reduce((a,b)=>a+b,0);
+ const hero=pick(Object.keys(HEROS)),tags=tg||[pick(Object.keys(TAGC)),pick(Object.keys(TAGC))],tr=[],cap=Math.min(12,5+day);
+ for(let n=0;n<140&&gold>=3;n++){const w=rollW(day,Math.random()<(tg?.88:.75)?pick(tags):null),c=price(w);if(c>gold)continue;
   const dup=tr.find(x=>x.id===w.id&&x.tier===w.tier&&x.tier<3);
   if(!dup&&sizeOf(tr)+W[w.id].s>cap)continue;
   if(!dup&&W[w.id].fx[0][0]==="income")continue;
   tr.push(w);gold-=c;merge([tr])}
  if(!tr.some(w=>tOf(w)>0))tr.push(mk("ga",0));
  for(const w of tr)if(tOf(w)>0&&Math.random()<Math.min(.35,.045*day))w.mod=pick(Object.keys(MODS));
- const rel=[],nr=day>=7?3:day>=5?2:day>=3?1:0;while(rel.length<nr){const r=pick(REL_GHOST);if(!rel.includes(r))rel.push(r)}
+ const rel=[],nr=(day>=7?3:day>=5?2:day>=3?1:0)+((G.peril||0)>=3&&day>=2?1:0);while(rel.length<nr){const r=pick(REL_GHOST);if(!rel.includes(r))rel.push(r)}
+ if(day>=4&&!tg)rel.push(pick(TAL[hero].filter(t=>t!=="t_b2")));
  let best=tr.slice(),bs=-1;for(let n=0;n<14;n++){const p=tr.slice().sort(()=>Math.random()-.5),sc=simScore({hero,name:"",train:p,day,rel});if(sc>bs){bs=sc;best=p}}
  return{hero,name:name||pick(PSEUDOS),train:best,day,rel,cote:Math.round((G.rating||1000)+rnd(-60,60))}}
-function boss(day){const e=genGhost(Math.min(9,day+1),1.25,"Le Léviathan");e.hero="ferrailleur";e.boss=1;e.hpMul=1.45+.08*(G.peril||0);e.rel=[...new Set(e.rel.concat(["riv","pou"]))];e.cote=G.rating+150;return e}
+function boss(day){const id=BOSS[G.bossId]?G.bossId:"levi",B=BOSS[id],e=genGhost(Math.min(9,day+1),1.05,B.n,B.tags);e.hero=B.hero;e.boss=id;e.hpMul=1.22+.08*(G.peril||0);e.rel=[...new Set(e.rel.concat(B.rel))];e.cote=G.rating+150;return e}
 function pickEnemy(day){if(G.wins===6)return boss(day);
  {const D=store("dc_rival"),x=D&&D.t&&D.t.find(t=>t.day===day);if(x)return{hero:D.hero,name:D.nom,rival:1,train:x.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:x.rel,hpMul:x.hpMul,hpAdd:x.hpAdd,cote:"Défi"}}
+ srvLit(day);srvLit(day+1);{const e=srvEnnemi(day);if(e)return e}
  const gs=(store("dc2_ghosts")||[]).filter(g=>g.day===day);
  if(gs.length&&Math.random()<.3){const g=pick(gs);return{hero:g.hero,name:"Votre écho",train:g.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:g.rel||[],cote:G.rating}}
  return genGhost(day,KG*(day===1?.7:day===2?.85:1))}
@@ -1225,14 +1274,15 @@ function pickEnemy(day){if(G.wins===6)return boss(day);
 const G={phase:"menu",hero:"chauffeuse",rating:store("dc_rating")||1000,speed:1,son:true,mus:true,rel:[]};
 const has=id=>G.rel.includes(id);
 /* réglages gardés d'une visite à l'autre */
-const optSave=()=>store("dc_opt",{son:G.son,mus:G.mus,speed:G.speed,hero:G.hero,peril:G.peril});
-{const o=store("dc_opt");G.peril=0;if(o){G.son=o.son!==false;G.mus=o.mus!==false;G.speed=[1,2,4].includes(o.speed)?o.speed:1;if(HEROS[o.hero])G.hero=o.hero;G.peril=Math.max(0,Math.min(5,store("dc_peril")||0,o.peril|0))}}
+const optSave=()=>store("dc_opt",{son:G.son,mus:G.mus,speed:G.speed,hero:G.hero,peril:G.peril,vs:G.vs,vm:G.vm,calme:G.calme});
+G.vs=80;G.vm=70;G.calme=false;
+{const o=store("dc_opt");G.peril=0;if(o){G.son=o.son!==false;G.mus=o.mus!==false;G.speed=[1,2,4].includes(o.speed)?o.speed:1;if(HEROS[o.hero]&&debloq(o.hero))G.hero=o.hero;if(o.vs>=0)G.vs=Math.min(100,+o.vs);if(o.vm>=0)G.vm=Math.min(100,+o.vm);G.calme=!!o.calme;G.peril=Math.max(0,Math.min(5,store("dc_peril")||0,o.peril|0))}}
 /* ---- sauvegarde du voyage en cours ---- */
-const RUNK=["hero","day","lives","wins","gold","train","stash","rel","stopN","hist","hpMul","hpAdd","buff","seen","msg","enemy","sub","relOpts","trace","rv","peril"];
+const RUNK=["hero","day","lives","wins","gold","train","stash","rel","stopN","hist","hpMul","hpAdd","buff","seen","msg","enemy","sub","relOpts","trace","rv","peril","bossId"];
 function saveRun(pend){if(G.phase!=="build"&&!pend)return;const o={v:1,pend:pend||0};for(const k of RUNK)o[k]=G[k];
  o.options=(G.options||[]).map(x=>{const y=Object.assign({},x);if(y.ev)y.ev=y.ev.id;delete y.choices;return y});o.stop=G.stop?G.options.indexOf(G.stop):-1;store("dc_run",o)}
 function loadRun(){const o=store("dc_run");if(!o||o.v!==1||!HEROS[o.hero]||!o.enemy)return false;
- try{for(const k of RUNK)G[k]=o[k];G.options=o.options.map(x=>{if(x.ev){x.ev=EVENTS.find(e=>e.id===x.ev);if(!x.ev)throw 0}return x});
+ try{for(const k of RUNK)G[k]=o[k];if(!BOSS[G.bossId])G.bossId="levi";if(G.enemy.boss===1)G.enemy.boss="levi";G.options=o.options.map(x=>{if(x.ev){x.ev=EVENTS.find(e=>e.id===x.ev);if(!x.ev)throw 0}return x});
   let mx=0;for(const w of [].concat(G.train,G.stash,G.enemy.train,...G.options.map(x=>(x.items||[]).concat(x.enemy?x.enemy.train:[]))))mx=Math.max(mx,w.uid||0);UID=mx+1;
   G.stop=o.stop>=0?G.options[o.stop]:null;G.sel=G.selRel=null;G.arrive=0;if(G.stop&&G.stop.items)for(const w of G.stop.items)if(!w.uid)w.uid=UID++;
   if(G.stop&&G.stop.ev)G.stop.choices=G.msg?[]:choixDe(G.stop.ev);
@@ -1245,20 +1295,40 @@ function defiCode(tr,hero,nom){const o=[1,propre(nom)||"Un rival",HK.indexOf(her
 function defiLit(code){try{const o=JSON.parse(decodeURIComponent(escape(atob(String(code).replace(/-/g,"+").replace(/_/g,"/")))));if(o[0]!==1||!HK[o[2]]||!Array.isArray(o[3]))return null;
   const ent=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v)||0)),t=o[3].slice(0,9).map(x=>({day:ent(x[0],1,9),train:x[1].slice(0,13).map(w=>({id:WK[ent(w[0],0,WK.length-1)],tier:ent(w[1],0,3),mod:MK[ent(w[2],0,MK.length)-1]||null})),rel:[...new Set(x[2].slice(0,20).map(r=>RK[ent(r,0,RK.length-1)]))],hpMul:ent(x[3],50,200)/100,hpAdd:ent(x[4],0,900)})).filter(x=>x.train.length&&sizeOf(x.train)<=13);
   return t.length?{nom:propre(o[1])||"Un rival",hero:HK[o[2]],t}:null}catch(e){return null}}
+/* ---- vrais adversaires : base Firebase facultative, adresse lue dans serveur.json ----
+   Sans adresse, ou sans réseau, le jeu continue avec les convois générés. */
+let SRV="";const SRVC={};
+const srvOk=u=>/^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u)||/^http:\/\/localhost:\d+$/.test(u);
+const srvReq=(ch,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);return fetch(SRV+ch,Object.assign({signal:c.signal},o)).then(r=>{clearTimeout(t);if(!r.ok)throw Error(r.status);return r.json()})};
+function srvLit(day){if(!SRV||day>9||SRVC[day])return;SRVC[day]=[];srvReq(`/convois/j${day}.json?orderBy=%22%24key%22&limitToLast=60`).then(j=>{const miens=store("dc_miens")||[];
+  for(const k in j||{}){if(miens.includes(k)||!j[k]||typeof j[k].z!=="string")continue;const d=defiLit(j[k].z.slice(0,1500)),x=d&&d.t.find(t=>t.day===day);if(x)SRVC[day].push({hero:d.hero,name:d.nom,x,c:Math.round(+j[k].c)||1000,w:+j[k].w||0})}}).catch(()=>{delete SRVC[day]})}
+function srvEnvoi(sn,w){if(!SRV)return;const z=defiCode([sn],G.hero,store("dc_nom")||pick(PSEUDOS));if(z.length>1500)return;
+ srvReq(`/convois/j${sn.day}.json`,{method:"POST",body:JSON.stringify({z,w,c:G.rating,d:{".sv":"timestamp"}})}).then(r=>{const m=store("dc_miens")||[];m.push(r.name);store("dc_miens",m.slice(-200))}).catch(()=>{})}
+/* le joueur réel dont le parcours ressemble le plus au vôtre */
+function srvEnnemi(day){const L=(SRVC[day]||[]).filter(e=>!(G.vus||[]).includes(e.name+e.c));if(!L.length||Math.random()>.85)return null;
+ const e=L.map(e=>[e,Math.abs(e.w-G.wins)*3+Math.random()*2]).sort((a,b)=>a[1]-b[1])[0][0];G.vus=(G.vus||[]).concat(e.name+e.c).slice(-20);
+ return{hero:e.hero,name:e.name,joueur:1,train:e.x.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:e.x.rel,hpMul:e.x.hpMul,hpAdd:e.x.hpAdd,cote:e.c}}
+try{fetch("serveur.json").then(r=>r.json()).then(j=>{const u=String(j.url||"").replace(/\/+$/,"");if(srvOk(u)){SRV=u;const d=G.phase==="menu"?1:G.day;srvLit(d);srvLit(d+1)}}).catch(()=>{})}catch(e){}
+/* ---- avis des testeurs ---- */
+function avisEcran(){G.note=0;overlay(`<h2>Votre avis</h2><div class="lore">Qu’est-ce qui vous a plu, qu’est-ce qui vous a bloqué ?</div><div class="row notes">${[1,2,3,4,5].map(n=>`<button data-act="note" data-n="${n}" aria-label="${n} sur 5">${n}</button>`).join("")}</div><textarea id="avis-txt" maxlength="600" rows="4" placeholder="Une phrase suffit"></textarea><div class="row"><button class="go" data-act="avisgo">${SRV?"Envoyer":"Copier mon avis"}</button></div>`)}
+function avisEnvoi(){const t=$("#avis-txt").value.trim().slice(0,600);if(!G.note&&!t){toast("Choisissez une note ou écrivez une phrase");return}
+ const inf=`${HEROS[G.hero].n}, ${G.wins||0} victoires, péril ${G.peril||0}, écran ${innerWidth}x${innerHeight}`;
+ if(SRV)srvReq("/avis.json",{method:"POST",body:JSON.stringify({n:G.note||0,t,i:inf,d:{".sv":"timestamp"}})}).then(()=>{overlay("");toast("Merci, votre avis est parti.")}).catch(()=>toast("Envoi impossible, réessayez plus tard"));
+ else{const x=`Dernier Convoi, note ${G.note||"?"}/5. ${t} (${inf})`,a=$("#avis-txt");a.value=x;a.select();const ok=()=>toast("Avis copié. Collez-le dans un message à l’auteur.");try{navigator.clipboard.writeText(x).then(ok,()=>{document.execCommand("copy");ok()})}catch(e){document.execCommand("copy");ok()}}}
 /* pronostic : quelques duels simulés contre l'adversaire du soir */
 const PRONO=[[.12,"Très défavorable","#a3140a"],[.38,"Défavorable","#b8431c"],[.62,"Serré","#7a5a10"],[.88,"Favorable","#2f6a2a"],[2,"Très favorable","#1f6a3a"]];
 let pronoC={k:"",r:null},pronoT=0;
 function prono(){const E=G.enemy;if(!E||!G.train.some(w=>tOf(w)>0)){pronoC={k:"",r:null};return}
- const k=JSON.stringify([G.train.map(w=>[w.id,w.tier,w.mod]),G.rel,G.hpMul,G.hpAdd,G.buff,G.day,E.name]);if(k===pronoC.k)return;clearTimeout(pronoT);
+ const k=JSON.stringify([G.train.map(w=>[w.id,w.tier,w.mod]),G.rel,G.hpMul,G.hpAdd,G.buff,G.day,E.name,has("t_b1")?Math.min(25,G.gold):0]);if(k===pronoC.k)return;clearTimeout(pronoT);
  pronoT=setTimeout(()=>{if(G.phase!=="build")return;let w=0;const N=24;for(let q=0;q<N;q++){const f=mkFight(mySpec(),Object.assign({},E,{day:G.day}),reg().mod);if(G.buff==="jam")f.s[1].jam=2.5;if(G.buff==="weak")f.s[1].hp=Math.round(f.s[1].hp*.85);while(!f.over&&f.t<80)step(f,.05);w+=f.win===0}
   const p=w/N;pronoC={k,r:PRONO.find(x=>p<x[0])};pronoAff()},60)}
 function pronoAff(){const e=$("#prono");if(e&&pronoC.r){e.textContent=pronoC.r[1];e.style.color=pronoC.r[2]}}
 const slots=d=>Math.min(12,5+d)+(has("pas")?1:0);
-const mySpec=()=>({hero:G.hero,name:"Vous",train:G.train,day:G.day,rel:G.rel,hpMul:G.hpMul,hpAdd:G.hpAdd,ai:false});
+const mySpec=()=>({hero:G.hero,name:"Vous",train:G.train,day:G.day,rel:G.rel,hpMul:G.hpMul,hpAdd:G.hpAdd,gold:G.gold,ai:false});
 const reg=()=>REG[Math.min(REG.length,G.day)-1];
 function rang(r){return r<950?"Ferraille":r<1050?"Cuivre":r<1150?"Bronze":r<1300?"Argent":"Or"}
-function newRun(){G.debloque=0;Object.assign(G,{phase:"build",day:1,lives:3,wins:0,gold:12,train:[],stash:[],rel:[],sel:null,selRel:null,stopN:0,hist:[],hpMul:1,hpAdd:0,buff:null,seen:[],msg:null,arrive:1,trace:[],rv:null});optSave();G.enemy=pickEnemy(1);genOptions();render()}
-function relPick(n){const pool=Object.keys(REL).filter(r=>!has(r)&&r!=="sif"&&r!=="vap").sort(()=>Math.random()-.5);return pool.slice(0,n)}
+function newRun(){G.debloque=0;Object.assign(G,{phase:"build",day:1,lives:G.peril>=5?2:3,wins:0,gold:G.hero==="baron"?17:12,bossId:pick(BK),train:[],stash:[],rel:[],sel:null,selRel:null,stopN:0,hist:[],hpMul:1,hpAdd:0,buff:null,seen:[],msg:null,arrive:1,trace:[],rv:null});optSave();G.enemy=pickEnemy(1);genOptions();render()}
+function relPick(n){const pool=Object.keys(REL).filter(r=>!has(r)&&r!=="sif"&&r!=="vap"&&r[1]!=="_").sort(()=>Math.random()-.5);return pool.slice(0,n)}
 function actives(){return G.train.filter(w=>tOf(w)>0)}
 function gainRel(id){if(!has(id))G.rel.push(id);return REL[id].n}
 const EVENTS=[
@@ -1361,7 +1431,7 @@ function genOptions(){
  if(!G.train.length&&!G.stash.length)types=types.map(t=>t==="atelier"||t==="forge"?"butin":t);
  G.sub="choose";G.stop=null;G.msg=null;const used=[];
  G.options=types.map(t=>{const o={type:t};
-  if(t==="rencontre"){const pool=EVENTS.filter(e=>!G.seen.includes(e.id)&&!used.includes(e.id));if(!pool.length)t=o.type="pret";else{o.ev=pick(pool);used.push(o.ev.id);o.titre=o.ev.t;o.txt="Une rencontre sur le bord de la voie."}}
+  if(t==="rencontre"){const pool=EVENTS.filter(e=>!G.seen.includes(e.id)&&e.id!==G.hero&&!used.includes(e.id));if(!pool.length)t=o.type="pret";else{o.ev=pick(pool);used.push(o.ev.id);o.titre=o.ev.t;o.txt="Une rencontre sur le bord de la voie."}}
   if(t==="antiquaire"){o.rels=relPick(3);if(!o.rels.length)t=o.type="pret";else{o.titre="Antiquaire de la Ligne";o.txt="Des reliques à vendre, 7 écus pièce : "+o.rels.map(r=>REL[r].n).join(", ")+"."}}
   if(t==="marche"){o.titre="Marché de gare";o.txt="Cinq wagons à vendre, de toutes écoles.";o.items=[0,1,2,3,4].map(()=>rollW(d))}
   if(t==="spec"){o.tag=pick(Object.keys(TAGC));o.titre="Comptoir "+o.tag;o.txt="Quatre wagons de l’école "+o.tag+", dont un de rang supérieur.";o.items=[0,1,2,3].map(i=>rollW(d,o.tag,i===0?1:0))}
@@ -1376,11 +1446,12 @@ const findW=u=>allW().find(w=>w.uid===+u);
 function zoneOf(w){return G.train.includes(w)?"train":G.stash.includes(w)?"stash":null}
 function gain(w){if(sizeOf(G.train)+W[w.id].s<=slots(G.day))G.train.push(w);else if(G.stash.length<8)G.stash.push(w);else return false;
  if(merge([G.train,G.stash]))toast("Fusion : "+W[w.id].n+" monte d’un rang");return true}
+function pleinTel(){try{const d=document.documentElement;if(document.body.classList.contains("petit")&&matchMedia("(pointer:coarse)").matches&&!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{})).catch(()=>{})}catch(e){}}
 function act(a,el){
  const u=el.dataset.uid,w=u?findW(u):null;
  switch(a){
-  case"hero":G.hero=el.dataset.h;optSave();break;
-  case"start":newRun();return;
+  case"hero":if(!debloq(el.dataset.h)){toast(HEROS[el.dataset.h].dv[1]+" pour rencontrer ce machiniste");return}G.hero=el.dataset.h;optSave();break;
+  case"start":pleinTel();newRun();return;
   case"voie":{const o=G.options[+el.dataset.i];G.stop=o;G.sub="stop";G.msg=null;
    if(o.type==="pret"){G.gold+=o.gold;toast("+"+o.gold+" écus");nextStop();return}
    if(o.type==="raid"){startFight(o.enemy,"pve",{gold:o.gold,item:o.item});return}
@@ -1388,7 +1459,7 @@ function act(a,el){
   case"choix":{const c=G.stop.choices[+el.dataset.i];if(c.fight){const f=c.fight();startFight(f.enemy,"pve",f.opt);return}G.msg=c.go();break}
   case"buy":{const c=price(w);if(G.gold<c){toast("Pas assez d’écus");return}if(!gain(w)){toast("Plus de place : vendez ou rangez un wagon");return}sfx("coin");G.gold-=c;G.stop.items=G.stop.items.filter(x=>x!==w);G.sel=w.uid;G.selRel=null;break}
   case"take":if(!gain(w)){toast("Plus de place : vendez ou rangez un wagon");return}G.stop.items=[];G.sel=w.uid;nextStop();return;
-  case"reroll":if(G.gold<1)return;G.gold--;G.stop.items=G.stop.items.map(()=>rollW(G.day,G.stop.tag));break;
+  case"reroll":if(G.hero==="baron"&&!G.stop.libre)G.stop.libre=1;else{if(G.gold<1)return;G.gold--}G.stop.items=G.stop.items.map(()=>rollW(G.day,G.stop.tag));break;
   case"buyrel":{const id=el.dataset.r;if(G.gold<7){toast("Pas assez d’écus");return}G.gold-=7;gainRel(id);G.stop.rels=G.stop.rels.filter(r=>r!==id);G.selRel=id;G.sel=null;break}
   case"takerel":gainRel(el.dataset.r);G.selRel=el.dataset.r;G.sel=null;genOptions();break;
   case"relinfo":G.selRel=el.dataset.r;G.sel=null;break;
@@ -1399,7 +1470,7 @@ function act(a,el){
   case"swap":moveTo(w,zoneOf(w)==="train"?"stash":"train");break;
   case"duel":if(!G.train.some(w=>tOf(w)>0)&&!G.sansArme){G.sansArme=1;toast("Aucun wagon ne tire dans votre convoi. Touchez encore pour partir quand même.");return}
    G.sansArme=0;saveRun("pvp");startFight(G.enemy,"pvp");return;
-  case"reprendre":if(!loadRun()){toast("Ce voyage ne peut pas être repris");render()}return;
+  case"reprendre":pleinTel();if(!loadRun()){toast("Ce voyage ne peut pas être repris");render()}return;
   case"peril":{const m=store("dc_peril")||0;G.peril=(G.peril+1)%(m+1);optSave();break}
   case"defi":defiEcran();return;
   case"copie":{const i=$("#lien-defi"),n=$("#nom-defi");store("dc_nom",propre(n.value));i.value=defiLien();const ok=()=>toast("Lien copié. Envoyez-le à un ami.");i.select();try{navigator.clipboard.writeText(i.value).then(ok,()=>{document.execCommand("copy")?ok():toast("Copiez le lien affiché")})}catch(e){document.execCommand("copy");ok()}return}
@@ -1409,8 +1480,13 @@ function act(a,el){
   case"vit":G.speed=G.speed===1?2:G.speed===2?4:1;{const b=$(".btns [data-act=vit]");if(b)b.textContent="X"+G.speed}optSave();return;
   case"pause":if(V&&F&&!F.over){V.pause=!V.pause;const b=$(".btns [data-act=pause]");if(b){b.textContent=V.pause?"REPRISE":"PAUSE";b.classList.toggle("on",V.pause)}}return;
   case"passer":if(F&&!F.over){V.pause=false;let n=0;while(!F.over&&n++<4000)step(F,.05);F.ev.length=0;V.proj.length=0;V.endT=.9}return;
-  case"son":G.son=!G.son;el.classList.toggle("on",G.son);optSave();return;
-  case"mus":G.mus=!G.mus;el.classList.toggle("on",G.mus);optSave();return;
+  case"reglages":if(F&&V&&!F.over&&!V.pause)act("pause",el);reglages();return;
+  case"son":G.son=!G.son;optSave();reglages();return;
+  case"mus":G.mus=!G.mus;optSave();reglages();return;
+  case"calme":G.calme=!G.calme;optSave();reglages();return;
+  case"avis":avisEcran();return;
+  case"note":G.note=+el.dataset.n;document.querySelectorAll("[data-act=note]").forEach(b=>b.classList.toggle("on",+b.dataset.n<=G.note));return;
+  case"avisgo":avisEnvoi();return;
   case"suite":afterFight();return;
   case"menu":G.phase="menu";break;
   case"regles":overlay(REGLES);return;
@@ -1428,6 +1504,10 @@ function moveTo(w,zone,before){const z=zoneOf(w);if(!z)return;
 const nStops=d=>d===1?1:2;
 function nextStop(){G.stopN++;G.msg=null;if(G.stopN>=nStops(G.day)){G.sub="ready";G.stop=null;G.options=[]}else genOptions();render()}
 function upgrade(w){if(w.tier>=3){toast("Déjà au rang maximal");return}w.tier++;merge([G.train,G.stash]);toast(W[w.id].n+" passe au rang "+TIERS[w.tier]);nextStop()}
+function reglages(){const b=(a,on,t)=>`<button data-act="${a}" class="${on?"on":""}">${t} : ${on?"oui":"non"}</button>`;
+ overlay(`<h2>Réglages</h2><div class="regl"><label>Bruitages <input type="range" min="0" max="100" value="${G.vs}" data-vol="vs"></label>${b("son",G.son,"Bruitages")}<label>Musique <input type="range" min="0" max="100" value="${G.vm}" data-vol="vm"></label>${b("mus",G.mus,"Musique")}</div><div class="row">${b("calme",G.calme,"Sans secousses ni éclairs")}</div>`)}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.vol;if(k){G[k]=+e.target.value;optSave()}});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.vol==="vs")sfx("coin")});
 function tapW(w){
  if(G.sub==="stop"&&G.stop&&zoneOf(w)){
   if(G.stop.type==="atelier"){upgrade(w);return}
@@ -1453,18 +1533,18 @@ function boucle(tr){const a=tr.filter(w=>tOf(w)>0);if(!a.length)return `<div cla
  return `<div class="boucle" data-tip="Ordre de tir : l’étincelle part de la locomotive et suit cet ordre. La largeur de chaque case est le temps de charge du wagon."><em>Étincelle</em>${a.map(w=>`<span style="flex:${tOf(w)} 1 0;background:${TAGC[W[w.id].tag][0]}">${W[w.id].n} ${tOf(w).toFixed(1)}</span>`).join("")}</div>`}
 const pips=(n,m,c)=>Array.from({length:m},(_,i)=>`<i class="${i<n?c:""}"></i>`).join("");
 function overlay(html){$("#ov").innerHTML=html?`<div class="pan">${html}<div class="row" style="justify-content:flex-end"><button data-act="fermer">Fermer</button></div></div>`:"";paint()}
-const REGLES=`<h2>Comment jouer</h2><div class="lore" style="font-size:21px;max-width:900px">Une étincelle part de la locomotive et déclenche chaque wagon qu’elle traverse, puis recommence. Un convoi court boucle plus vite : chaque wagon ajouté retarde tous les autres. L’ordre compte : Dynamo, Télégraphe, Tender et Amplificateur agissent sur leurs voisins.<br><br>Neuf gares, chacune avec son climat. Trois arrêts par jour : commerce, rencontre, préparation. Puis le duel du soir contre l’écho d’un autre convoi, visible dès le matin.<br><br>Deux wagons identiques de même rang fusionnent. Trois wagons d’une école activent un bonus, cinq le renforcent. Sept victoires avant trois défaites pour entrer à Terminus.<br><br>Survolez ou touchez un wagon, une relique ou une pastille pour lire sa fiche. Le pronostic, sur la fiche de l’adversaire, réagit à l’ordre de vos wagons.<br><br>Clavier : Espace pour avancer, 1 à 5 pour choisir, V pour la vitesse du duel. Le voyage est sauvegardé tout seul.</div>`;
+const REGLES=`<h2>Comment jouer</h2><div class="lore" style="font-size:21px;max-width:900px">Une étincelle part de la locomotive et déclenche chaque wagon qu’elle traverse, puis recommence. Un convoi court boucle plus vite : chaque wagon ajouté retarde tous les autres. L’ordre compte : Dynamo, Télégraphe, Tender et Amplificateur agissent sur leurs voisins.<br><br>Neuf gares, chacune avec son climat. Trois arrêts par jour : commerce, rencontre, préparation. Puis le duel du soir contre l’écho d’un autre convoi, visible dès le matin.<br><br>Deux wagons identiques de même rang fusionnent. Trois wagons d’une école activent un bonus, cinq le renforcent. Sept victoires avant trois défaites pour entrer à Terminus.<br><br>Survolez ou touchez un wagon, une relique ou une pastille pour lire sa fiche. Le pronostic, sur la fiche de l’adversaire, réagit à l’ordre de vos wagons.<br><br>Clavier : Espace pour avancer, 1 à 5 pour choisir, V pour la vitesse du duel. Le voyage est sauvegardé tout seul.<br><br>Quand le serveur est ouvert, vos convois et le nom choisi dans « Défier un ami » sont envoyés pour servir d’adversaires aux autres joueurs.</div>`;
 function render(){
  const A=$("#app");A.className="";document.body.classList.toggle("ciblage",G.phase==="build"&&G.sub==="stop"&&!!G.stop&&(G.stop.type==="atelier"||G.stop.type==="forge"&&!!G.stop.chosen));$("#tip").style.display="none";
  if(G.phase==="menu"){AMB=TH[0].amb;const HS=HEROS[G.hero];A.className="cab menu";A.innerHTML=`
  <div class="vitre"><div class="img" style="background-image:url(${POV[0]})"></div><div class="voile"></div><div class="reflet"></div>
   <div class="poussiere">${[[300,380,8,0],[760,400,9,3],[980,350,6.5,.7],[640,250,7.5,4],[420,200,9,5],[1100,410,7,5.5]].map(p=>`<i style="left:${p[0]}px;top:${p[1]}px;--d:${p[2]}s;--w:${p[3]}s"></i>`).join("")}</div></div>
  <div class="titre-m"><h1>DERNIER CONVOI</h1><p>Depuis l’Embrasement, plus rien ne pousse entre Lisière et Terminus. Il ne reste qu’une voie, et la loi des cheminots : à chaque croisement, deux convois se battent pour le passage. On dit qu’à Terminus, il y a encore de l’eau.</p></div>
- <div class="heros-m">${Object.keys(HEROS).map(h=>{const H=HEROS[h];return `<button class="hero-m${G.hero===h?" sel":""}" data-act="hero" data-h="${h}"><div class="fen"><canvas class="face" width="32" height="32" data-face="${h}"></canvas></div><b>${H.n}</b><span class="loc">Locomotive ${H.loco}</span><span class="ps">${H.pas}</span></button>`}).join("")}</div>
+ <div class="heros-m">${Object.keys(HEROS).map(h=>{const H=HEROS[h],ok=debloq(h);return `<button class="hero-m${G.hero===h?" sel":""}${ok?"":" clos"}" data-act="hero" data-h="${h}"><div class="fen"><canvas class="face" width="32" height="32" data-face="${h}"></canvas></div><b>${ok?H.n:"Inconnu"}</b><span class="loc">${ok?H.loco:H.dv[1]}</span></button>`}).join("")}</div>
  ${(()=>{const r=store("dc_run"),D=store("dc_rival"),m=store("dc_peril")||0,o=[`<button class="dep" data-act="start"><b>${r&&r.v===1?"Nouveau départ":"Départ"}</b></button>`];
   if(r&&r.v===1&&HEROS[r.hero])o.push(`<button class="rep" data-act="reprendre"><b>Reprendre le voyage</b><span>${HEROS[r.hero].n} · jour ${r.day} · ${r.wins}/7 · ${r.lives} vie${r.lives>1?"s":""}</span></button>`);
   if(D)o.push(`<div class="riv"><b>Défi de ${propre(D.nom)}</b><span>Son convoi vous attend sur ${D.t.length} gare${D.t.length>1?"s":""}.</span><button data-act="sansrival">Retirer</button></div>`);
-  if(m)o.push(`<button class="per" data-act="peril" data-tip="Des adversaires mieux équipés et un Léviathan plus solide. Cote en plus à l’arrivée."><b>Péril ${G.peril}</b><span>sur ${m} débloqué${m>1?"s":""}</span></button>`);
+  if(m)o.push(`<button class="per" data-act="peril" data-tip="Des adversaires mieux équipés et un gardien plus solide. Dès le péril 3, une relique de plus en face. Au péril 5, deux vies seulement. Cote en plus à l’arrivée."><b>Péril ${G.peril}</b><span>sur ${m} débloqué${m>1?"s":""}</span></button>`);
   return o.length?`<div class="bande">${o.join("")}</div>`:""})()}
  <img class="pare px" src="${UIA.wind}" alt="">
  <div class="giro"><b>LISIÈRE</b><i style="animation:cblink 1.4s steps(1) infinite">›››</i><span>TERMINUS</span></div>
@@ -1476,12 +1556,12 @@ function render(){
   <div class="fente"><img class="px" src="${UIA.slot}" alt="" style="position:absolute;left:0;top:0;width:77px;height:221px"><div class="or" style="height:60px"></div><span class="lbl" style="left:0;top:202px;width:77px;font-size:11px">CHARBON</span></div>
   <div class="ecran"><div class="fond"></div><div class="in mfiche">
    <div class="hd"><span>MACHINISTE EN SERVICE · ${HS.n.toUpperCase()}</span></div>
-   <div class="mrow"><canvas class="loco" width="172" height="132" data-loco="${G.hero}"></canvas><div class="bio">${HS.bio}</div></div></div><div class="scan"></div></div>
+   <div class="mrow"><canvas class="loco" width="172" height="132" data-loco="${G.hero}"></canvas><div class="bio"><b>${HS.pas}</b><span>Au jour 4, un savoir-faire : ${TAL[G.hero].map(t=>`<u data-r="${t}">${REL[t].n}</u>`).join(" ou ")}.</span><i>${HS.bio}</i></div></div></div><div class="scan"></div></div>
   <div class="leviers"><img class="px" src="${UIA.lev}" alt="">
    <span class="glow" style="left:51px;top:83px;width:28px;height:28px;background:radial-gradient(rgba(120,255,150,.9),rgba(60,255,120,0) 70%);animation:cpulse 1.8s ease-in-out infinite"></span>
    <span class="glow" style="left:16px;top:105px;width:32px;height:32px;background:radial-gradient(rgba(255,90,90,.95),rgba(255,60,60,0) 70%);animation:cpulse .6s ease-in-out infinite"></span>
    <button class="go-lev" data-act="start" aria-label="Départ de Lisière" data-tip="Tirer le régulateur : départ de Lisière"></button><span class="tag pret">DÉPART</span>
-   <div class="btns"><button data-act="carnet">CARNET</button><button data-act="regles">AIDE</button><button class="${G.son?"on":""}" data-act="son">SON</button><button class="${G.mus?"on":""}" data-act="mus">MUS.</button><button data-act="plein">ÉCRAN</button></div></div>
+   <div class="btns deux"><button data-act="carnet">CARNET</button><button data-act="regles">AIDE</button><button data-act="reglages">RÉGLAGES</button><button data-act="plein">ÉCRAN</button></div></div>
  </section>`;
   paint();if(!menuRun){menuRun=true;requestAnimationFrame(menuLoop)}return}
  if(G.phase==="fight"){A.className="duel";renderFight();return}
@@ -1491,23 +1571,23 @@ function render(){
  <img class="pare px" src="${UIA.wind}" alt="">
  <div class="giro"><b>${v?"TERMINUS":REG[ti].n.toUpperCase()}</b><i>■</i><span>${v?"ARRIVÉE":"FIN DE LIGNE"}</span></div>
  <div id="fin" class="final"><div class="pan">
-  <div class="row sp" style="align-items:flex-start"><h2 class="${v?"gagne":"perd"}">${v?"TERMINUS":"CONVOI DÉTRUIT"}</h2><div class="row"><button class="go" data-act="start">Nouveau départ</button><button data-act="defi">Défier un ami</button><button data-act="menu">Changer de machiniste</button></div></div>
+  <div class="row sp" style="align-items:flex-start"><h2 class="${v?"gagne":"perd"}">${v?"TERMINUS":"CONVOI DÉTRUIT"}</h2><div class="row"><button class="go" data-act="start">Nouveau départ</button><button data-act="defi">Défier un ami</button><button data-act="avis">Donner un avis</button><button data-act="menu">Menu</button></div></div>
   <p class="rec">${v?"La grande porte s’ouvre. Derrière, des quais éclairés, des enfants qui courent, et le bruit de l’eau.":"Votre convoi s’immobilise dans la cendre. Son écho, lui, continuera de rouler sur la Ligne."}</p>
-  <p class="rec">${HEROS[G.hero].n} · ${G.wins} victoire${G.wins>1?"s":""} en ${G.hist.length} duel${G.hist.length>1?"s":""} · Cote <b class="${G.delta>=0?"gagne":"perd"}">${G.delta>=0?"+":""}${G.delta}</b>, soit ${G.rating} (${rang(G.rating)})</p>${G.rv?`<p class="rec"><b>Défi contre ${propre(G.rv.n)}</b> : ${G.rv.w} victoire${G.rv.w>1?"s":""}, ${G.rv.l} défaite${G.rv.l>1?"s":""}</p>`:""}${G.debloque?`<p class="rec"><b class="gagne">Péril ${G.debloque} débloqué</b> : la Ligne vous attend, en plus dure.</p>`:""}
+  <p class="rec">${HEROS[G.hero].n} · ${G.wins} victoire${G.wins>1?"s":""} en ${G.hist.length} duel${G.hist.length>1?"s":""} · Cote <b class="${G.delta>=0?"gagne":"perd"}">${G.delta>=0?"+":""}${G.delta}</b>, soit ${G.rating} (${rang(G.rating)})</p>${G.rv?`<p class="rec"><b>Défi contre ${propre(G.rv.n)}</b> : ${G.rv.w} victoire${G.rv.w>1?"s":""}, ${G.rv.l} défaite${G.rv.l>1?"s":""}</p>`:""}${G.debloque?`<p class="rec"><b class="gagne">Péril ${G.debloque} débloqué</b> : la Ligne vous attend, en plus dure.</p>`:""}${(G.nvh||[]).map(h=>`<p class="rec"><b class="gagne">${HEROS[h].n}</b> rejoint les machinistes. À essayer au prochain départ.</p>`).join("")}
   ${quai({hero:G.hero,train:G.train})}${fiche({train:G.train})}<div class="row">${rels(G.rel)}</div></div></div><section class="tdb"><div class="halo"></div></section>`;paint();return}
- const E=G.enemy,st=G.stop,R=reg();let scene="";AMB=TH[ti].amb;A.style.setProperty("--decor","url("+decorURL(ti)+")");
+ const E=G.enemy,st=G.stop,R=reg(),H=HEROS[G.hero];let scene="";AMB=TH[ti].amb;A.style.setProperty("--decor","url("+decorURL(ti)+")");
  const card=(t,body,btn)=>`<div class="voie"><h3>${t}</h3>${body}${btn}</div>`;
- if(G.sub==="relic")scene=`<h2>Butin de la Ligne : choisissez une relique</h2><div class="voies">${G.relOpts.map(r=>card(REL[r].n,`<div class="txt">${REL[r].d}</div>`,`<button data-act="takerel" data-r="${r}">Prendre</button>`)).join("")}</div>`;
+ if(G.sub==="relic")scene=`<h2>${G.day===4?`Savoir-faire : ${H.n} choisit sa voie`:"Butin de la Ligne : choisissez une relique"}</h2><div class="voies nu">${G.relOpts.map(r=>card(REL[r].n,`<div class="txt">${REL[r].d}</div>`,`<button data-act="takerel" data-r="${r}">Prendre</button>`)).join("")}</div>`;
  else if(G.sub==="choose")scene=`<h2>Arrêt ${G.stopN+1} sur ${nStops(G.day)} · ${["commerce","sur la voie"][G.stopN]}</h2><div class="voies">${G.options.map((o,i)=>`<div class="voie t-${o.type}" style="--c:${(ILLU[o.type]||ILLU.marche).c}"><span class="type">${({marche:"Commerce",spec:"Commerce",butin:"Butin",raid:"Combat",atelier:"Amélioration",forge:"Amélioration",pret:"Écus",rencontre:"Rencontre",antiquaire:"Reliques"})[o.type]}</span><div class="illu">${o.ev?`<canvas class="npc" width="32" height="32" data-npc="${EVENTS.indexOf(o.ev)}"></canvas>`:illu(o)}</div><h3>${o.titre}</h3><div class="txt">${o.txt}</div><button data-act="voie" data-i="${i}">${o.type==="raid"?"Attaquer":"S’arrêter ici"}</button></div>`).join("")}</div>`;
- else if(G.sub==="stop"&&(st.type==="marche"||st.type==="spec"))scene=`<div class="row sp"><h2>${st.titre}</h2><div class="row"><button data-act="reroll" ${G.gold<1?"disabled":""}>Renouveler (1 écu)</button><button class="go" data-act="next">Repartir</button></div></div><div class="quai shop">${st.items.map(w=>wg(w,"shop",`<button data-act="buy" data-uid="${w.uid}" ${G.gold<price(w)?"disabled":""}>${price(w)} écus</button>`,1)).join("")||'<span class="vide muted">Étal vide.</span>'}</div>`;
+ else if(G.sub==="stop"&&(st.type==="marche"||st.type==="spec"))scene=`<div class="row sp"><h2>${st.titre}</h2><div class="row">${G.hero==="baron"&&!st.libre?`<button data-act="reroll">Renouveler (gratuit)</button>`:`<button data-act="reroll" ${G.gold<1?"disabled":""}>Renouveler (1 écu)</button>`}<button class="go" data-act="next">Repartir</button></div></div><div class="quai shop">${st.items.map(w=>wg(w,"shop",`<button data-act="buy" data-uid="${w.uid}" ${G.gold<price(w)?"disabled":""}>${price(w)} écus</button>`,1)).join("")||'<span class="vide muted">Étal vide.</span>'}</div>`;
  else if(G.sub==="stop"&&st.type==="butin")scene=`<div class="row sp"><h2>Convoi abandonné : prenez un wagon</h2><button data-act="next">Ne rien prendre</button></div><div class="quai shop">${st.items.map(w=>wg(w,"shop",`<button data-act="take" data-uid="${w.uid}">Prendre</button>`,1)).join("")}</div>`;
  else if(G.sub==="stop"&&st.type==="atelier")scene=`<div class="prete"><h2>Atelier du rail</h2><div class="lore">Touchez, dans votre convoi ou la voie de garage, le wagon à monter d’un rang.</div><button data-act="next">Passer</button></div>`;
  else if(G.sub==="stop"&&st.type==="forge")scene=`<div class="row sp"><h2>Forge de campagne : ${st.chosen?"touchez le wagon actif à greffer":"choisissez une greffe"}</h2><button data-act="next">Passer</button></div><div class="voies">${st.mods.map(m=>`<div class="voie" style="${st.chosen===m?"border-color:var(--signal)":""}"><h3 style="color:${MODS[m].col}">${MODS[m].n}</h3><div class="txt">${MODS[m].d(0)[0].toUpperCase()+MODS[m].d(0).slice(1)}. Les valeurs montent avec le rang du wagon. Remplace la greffe déjà posée.</div><button data-act="greffe" data-m="${m}">${st.chosen===m?"Choisie":"Choisir"}</button></div>`).join("")}</div>`;
  else if(G.sub==="stop"&&st.type==="antiquaire")scene=`<div class="row sp"><h2>Antiquaire de la Ligne</h2><button class="go" data-act="next">Repartir</button></div><div class="voies">${st.rels.map(r=>card(REL[r].n,`<div class="txt">${REL[r].d}</div>`,`<button data-act="buyrel" data-r="${r}" ${G.gold<7?"disabled":""}>Acheter, 7 écus</button>`)).join("")||'<span class="muted">Il ne lui reste rien.</span>'}</div>`;
  else if(G.sub==="stop"&&st.type==="rencontre"){const ev=st.ev;scene=`<div class="row renc" style="flex-wrap:nowrap;align-items:flex-start;gap:16px;flex:1"><canvas class="npc" width="32" height="32" data-npc="${EVENTS.indexOf(ev)}"></canvas><div style="display:flex;flex-direction:column;gap:8px"><h2>${ev.t}</h2><div class="lore" style="font-size:21px">${ev.x}</div>
   ${G.msg?`<div style="font-size:21px">${G.msg}</div><div><button class="go" data-act="next">Repartir</button></div>`:`<div class="choix">${st.choices.map((c,i)=>`<button class="ch" data-act="choix" data-i="${i}" ${c.ok===false?"disabled":""}><b>${c.l}</b><small>${c.h}</small></button>`).join("")}</div>`}</div></div>`}
- else scene=`<div class="prete"><img class="soir" src="${ILLI.soir}" alt=""><h2>Le soir tombe sur ${R.n}</h2><div class="lore" style="font-size:21px">${E.boss?"Le Léviathan barre la dernière voie. Trois fois plus long qu’un convoi ordinaire, il n’a jamais laissé passer personne. Une victoire, et Terminus vous ouvre ses portes.<br>":""}${R.l}<br>Climat du duel : ${R.md}<br><b>Enjeu :</b> une défaite coûte une vie, il vous en reste ${G.lives} sur 3.</div><button class="go" data-act="duel">Lancer le duel</button></div>`;
- const hpMe=mkSide(mySpec(),0,R.mod).maxHp,sw=G.sel&&findW(G.sel),z=sw&&zoneOf(sw),H=HEROS[G.hero],EH=HEROS[E.hero];
+ else scene=`<div class="prete${E.boss?" gard":""}"><img class="soir" src="${ILLI.soir}" alt=""><h2>Le soir tombe sur ${R.n}</h2><div class="lore" style="font-size:21px">${E.boss?bossDe(E).x+" Une victoire, et Terminus vous ouvre ses portes.<br><b>"+bossDe(E).m+"</b><br>":""}${R.l}<br>Climat du duel : ${R.md}<br><b>Enjeu :</b> une défaite coûte une vie, il vous en reste ${G.lives} sur 3.</div><button class="go" data-act="duel">Lancer le duel</button></div>`;
+ const hpMe=mkSide(mySpec(),0,R.mod).maxHp,sw=G.sel&&findW(G.sel),z=sw&&zoneOf(sw),EH=HEROS[E.hero];
  const duelOk=!(G.sub==="relic"||G.sub==="choose"||G.sub==="stop"),nextOk=G.sub==="stop"&&st&&st.type!=="rencontre",
   lev=duelOk?["duel","DUEL"]:nextOk?["next","REPARTIR"]:[null,"EN GARE"],nx=REG[ti+1]?REG[ti+1].n:"TERMINUS",
   ang=-45+270*Math.max(0,Math.min(1,hpMe/1200)),orH=Math.round(99*Math.max(.06,Math.min(1,G.gold/30))),cyc=cycle(G.train);
@@ -1520,8 +1600,8 @@ function render(){
   <div class="relbox">${G.rel.length?rels(G.rel):'<span class="st" style="font-size:12px;color:#bdae96;background:rgba(15,10,6,.8);padding:1px 6px">AUCUNE RELIQUE</span>'}</div>
   <div class="garage-cab"><span class="t st">VOIE DE GARAGE · ${G.stash.length}/8</span><div class="quai mini" data-drop="stash">${G.stash.map(w=>wg(w,"stash")).join("")}</div><div id="vente" data-drop="sell">Déposer ici pour vendre</div></div></div>
  <section class="scene">${scene}</section>
- <aside class="dossier${E.boss?" boss":""}"><img class="tape" src="${UIA.tape}" alt=""><h4>${E.boss?"GARDIEN DE TERMINUS":E.rival?"VOTRE RIVAL":"CONVOI HOSTILE"}</h4>
-  <div class="who"><canvas class="face" width="32" height="32" data-face="${E.boss?"leviathan":E.hero}" data-flip="1" data-tip="${EH.pas}"></canvas><div><b>${E.name}</b><span>${EH.n} · ${E.cote}</span><span>Tour ${cycle(E.train).toFixed(1)} s</span></div></div><div class="pro" data-tip="Estimation tirée de duels simulés avec votre convoi actuel. Changez l’ordre des wagons et regardez-la bouger.">Pronostic <b id="prono">${G.train.length?"…":"aucun convoi"}</b></div>
+ <aside class="dossier${E.boss?" boss":""}"><img class="tape" src="${UIA.tape}" alt=""><h4>${E.boss?"GARDIEN DE TERMINUS":E.rival?"VOTRE RIVAL":E.joueur?"CONVOI D’UN JOUEUR":"CONVOI HOSTILE"}</h4>
+  <div class="who"><canvas class="face" width="32" height="32" data-face="${E.boss?bossDe(E).face:E.hero}" data-flip="1" data-tip="${EH.pas}"></canvas><div><b>${E.name}</b><span>${EH.n} · ${E.cote}</span><span>Tour ${cycle(E.train).toFixed(1)} s</span></div></div><div class="pro" data-tip="Estimation tirée de duels simulés avec votre convoi actuel. Changez l’ordre des wagons et regardez-la bouger.">Pronostic <b id="prono">${G.train.length?"…":"aucun convoi"}</b></div>
   <div class="liste${E.train.length>8?" serre":""}">${E.train.map(w=>`<div class="lw" data-uid="${w.uid}"><i style="background:${TAGC[W[w.id].tag][0]}"></i><span>${W[w.id].n}${w.tier?` <small>${"◆".repeat(w.tier+1)}</small>`:""}</span><em>${tOf(w)>0?tOf(w).toFixed(1)+" s":"passif"}</em></div>`).join("")}</div>
   <div class="bas">${(E.rel||[]).map(r=>`<span class="rel" data-r="${r}">${REL[r].n}</span>`).join("")}<button data-act="fiche">FICHE</button></div><img class="haz" src="${UIA.hazard}" alt=""></aside>
  <img class="pare px" src="${UIA.wind}" alt="">
@@ -1542,13 +1622,13 @@ function render(){
    <span class="glow" style="left:85px;top:83px;width:28px;height:28px;background:radial-gradient(rgba(255,200,80,.9),rgba(255,170,40,0) 70%);animation:cblink 1.4s steps(1) infinite"></span>
    <span class="glow" style="left:16px;top:105px;width:32px;height:32px;background:radial-gradient(rgba(255,90,90,.9),rgba(255,60,60,0) 70%);animation:cpulse 1s ease-in-out infinite"></span>
    <button class="go-lev" ${lev[0]?`data-act="${lev[0]}"`:"disabled"} aria-label="${lev[1]}" data-tip="${lev[0]==="duel"?"Tirer le régulateur : lancer le duel du soir":lev[0]?"Tirer le régulateur : repartir vers l’arrêt suivant":"Choisissez d’abord un arrêt"}"></button><span class="tag${lev[0]?"":" off"}">${lev[1]}</span>
-   <div class="btns"><button class="${G.son?"on":""}" data-act="son">SON</button><button class="${G.mus?"on":""}" data-act="mus">MUS.</button><button data-act="carnet">CARNET</button><button data-act="regles">AIDE</button><button data-act="plein">ÉCRAN</button></div></div>
+   <div class="btns deux"><button data-act="reglages">RÉGLAGES</button><button data-act="carnet">CARNET</button><button data-act="regles">AIDE</button><button data-act="plein">ÉCRAN</button></div></div>
  </section>`;
  paint();if(G.sub==="stop"&&G.stop&&G.stop.type==="rencontre")talk("canvas.npc:not(.petit)",G.msg?1400:2000);
  pronoAff();prono();saveRun();
  if(G.arrive){G.arrive=0;cxAdd("g",ti);arrive(ti)}}
 function arrive(ti){const R=REG[ti],P=PAINT[ti];
- $("#ov").innerHTML=`<div class="arrivee"><div class="img" style="background-image:url(${P?P.src:""})"></div><div class="txt"><h3>JOUR ${G.day} · GARE ${ti+1} SUR 9</h3><h1>${R.n.toUpperCase()}</h1><div class="parchemin">${R.h}</div><div class="rumeur">${R.r}</div><div class="climat">Climat du duel : ${R.md}</div><button class="go" data-act="fermer">Descendre sur le quai</button></div></div>`}
+ $("#ov").innerHTML=`<div class="arrivee"><div class="img" style="background-image:url(${P?P.src:""})"></div><div class="txt"><h3>JOUR ${G.day} · GARE ${ti+1} SUR 9</h3><h1>${R.n.toUpperCase()}</h1><div class="parchemin">${R.h}</div><div class="rumeur">${R.r}</div>${ti===0?`<div class="rumeur">Au bout de la Ligne vous attend <b>${BOSS[G.bossId].n}</b>. ${BOSS[G.bossId].a}</div>`:""}<div class="climat">Climat du duel : ${R.md}</div><button class="go" data-act="fermer">Descendre sur le quai</button></div></div>`}
 function codex(tab){const C=cx(),tabs=[["ligne","La Ligne"],["gares","Les gares"],["ecoles","Les écoles"],["gens","Rencontres"],["voy","Vos voyages"]];let body="";
  if(tab==="ligne")body=LORE.map(e=>`<div class="entree"><h2>${e.t}</h2><div class="parchemin">${e.x}</div></div>`).join("");
  if(tab==="voy"){const v=store("dc_voyages")||[];body=v.length?`<div class="entree" style="grid-column:1/-1"><h2>${v.length} voyage${v.length>1?"s":""} · ${v.filter(x=>x.w>=7).length} arrivée${v.filter(x=>x.w>=7).length>1?"s":""} à Terminus</h2><table class="voy"><tr><th>Date</th><th>Machiniste</th><th>Victoires</th><th>Péril</th><th>Convoi</th></tr>${v.slice(0,12).map(x=>`<tr><td>${new Date(x.d).toLocaleDateString("fr-FR")}</td><td>${HEROS[x.h]?HEROS[x.h].n:""}</td><td>${x.w}/7</td><td>${x.p}</td><td>${x.t.filter(w=>W[w[0]]).map(w=>`<span style="border-bottom:2px solid ${TIERC[w[1]]}">${W[w[0]].n}</span>`).join(", ")}</td></tr>`).join("")}</table></div>`:'<div class="muted">Aucun voyage terminé pour l’instant.</div>'}
@@ -1573,7 +1653,7 @@ document.addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null
  if(w){tapW(w);if(e.pointerType!=="mouse"){const n=G.phase==="build"&&document.querySelector(`#app .wg[data-uid="${d.uid}"]`),t=$("#tip");if(n){t.innerHTML=tipHtml(n);t.style.display="block";placeTip(n)}}}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)act(b.dataset.act,b)});
 document.addEventListener("keydown",e=>{
- if(e.target.tagName==="INPUT"||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.ctrlKey||e.metaKey||e.altKey)return;
  const clic=q=>{const b=[...document.querySelectorAll(q)].find(x=>!x.disabled);if(b){b.click();e.preventDefault()}return !!b};
  if(e.key==="Escape"){clic("#ov [data-act=fermer]");return}
  if(e.key===" "&&!document.activeElement.closest(".wg")){if(document.activeElement.blur)document.activeElement.blur();if($("#ov").innerHTML)clic("#ov [data-act=fermer]");else clic("#fin .go")||(G.phase==="fight"?clic(".btns [data-act=pause]"):clic(".scene .go,.go-lev"));return}
@@ -1666,6 +1746,18 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .cab.over #fin.final{top:50%!important}.cab.over #fin .pan{max-height:700px!important}
 .cab.over #fin h2{font-size:28px!important;margin:0!important;padding:12px 22px!important;transform:rotate(-2deg)!important}
 .cab.over #fin .row.sp{flex-wrap:nowrap;align-items:center!important}
+.cab.menu .heros-m{gap:10px!important;height:176px!important;top:206px!important}
+.cab.menu .hero-m{width:158px!important;border-width:16px 15px!important;border-image-width:16px 15px!important;padding:0 2px 4px!important;gap:2px!important}
+.cab.menu .hero-m .fen,.cab.menu .hero-m .face{width:76px!important;height:76px!important}.cab.menu .hero-m .fen{margin-top:-4px!important}
+.cab.menu .hero-m b{font-size:16px!important;line-height:17px}.cab.menu .hero-m .loc{font-size:12px!important;line-height:14px;text-transform:none!important;letter-spacing:0!important}
+.cab.menu .hero-m.clos .face{filter:brightness(0) opacity(.75)}.cab.menu .hero-m.clos b{color:#a89a84}.cab.menu .hero-m.clos .loc{color:#d9c49a}
+.cab.menu .bande{top:396px!important}
+.cab.menu .mrow .bio{display:flex;flex-direction:column;gap:5px;font-size:15px!important;line-height:1.2!important}.cab.menu .mrow .bio b{font-weight:500;color:#ffe08a;font-size:17px}.cab.menu .mrow .bio i{font-style:normal;opacity:.75}.cab.menu .mrow .bio u{text-decoration:none;color:#8ff0b8;border-bottom:1px dashed #8ff0b8;cursor:help}
+*{font-variant-ligatures:none!important}.cab .prete.gard img.soir{display:none}.cab .scene .voies.nu .txt{font-size:20px!important;line-height:1.2}.cab .scene .voies.nu h3{font-size:23px!important}.cab .leviers .btns.deux button{flex:1 0 46%!important}
+.cab.over #fin .row.sp .row button{font-size:16px!important;padding:9px 12px 10px!important}
+.regl{display:grid;grid-template-columns:1fr 210px;gap:12px 20px;align-items:center;font-size:20px;color:#2a1c10}.regl label{display:flex;gap:14px;align-items:center;justify-content:space-between}.regl input{width:340px;height:30px;accent-color:#a3241a;padding:0!important;border:0!important;background:none!important}
+#ov .pan button.on{outline:2px solid #ffd166}
+#ov textarea{font:18px 'Special Elite',monospace;padding:8px 10px;border:2px solid #6a4a2a;background:#fbf3dc;color:#2a1c10;width:760px;resize:none;-webkit-user-select:text;user-select:text}#ov .notes button{min-width:52px}
 /* petits écrans : textes et boutons agrandis */
 .petit #tip{font-size:30px;max-width:720px;padding:14px 18px;border-width:3px}.petit #tip .nm{font-size:19px;margin-bottom:8px}
 .petit #toast{font-size:18px}
@@ -1681,8 +1773,9 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .petit .cab .leviers .tag{font-size:16px!important}
 .petit .cab .scene .prete .lore{font-size:20px!important}.petit .cab .scene .prete img.soir{max-height:70px}
 .petit .cab .scene .renc button.ch{font-size:20px}.petit .choix small{font-size:19px}
+.plq .chip.gard{border-color:#ff8a6a}.plq .chip.gard b{color:#ffb09a}
 .petit .plq{font-size:18px}.petit .cab #journal{font-size:17px;line-height:18px}
-.petit .cab.menu .hero-m .ps{font-size:19px;line-height:1.15}.petit .cab.menu .hero-m .loc{font-size:15px}.petit .cab.menu .bande>*{font-size:19px;padding:10px 18px}.petit .cab.menu .bande b{font-size:21px}
+.petit .cab.menu .hero-m b{font-size:19px!important;line-height:19px}.petit .cab.menu .hero-m .loc{font-size:16px!important;line-height:16px}.petit .cab.menu .mrow .bio b{font-size:22px}.petit .cab.menu .mrow .bio{font-size:19px!important}.petit .cab.menu .mrow .bio i{display:none}.petit .cab.menu .titre-m p{display:none}.petit .regl{font-size:26px}.petit .regl input{height:44px}.petit #ov .pan button{font-size:22px}.petit .cab.menu .bande>*{font-size:19px;padding:10px 18px}.petit .cab.menu .bande b{font-size:21px}
 .petit .cab #fin table{font-size:18px}.petit .arrivee .parchemin,.petit .arrivee .rumeur{font-size:23px}.petit .arrivee h3{font-size:13px}
 .petit #tuto{width:400px}.petit #tuto .tb{font-size:21px}.petit #tuto button{font-size:19px;padding:9px 14px}
 `}));
@@ -1721,11 +1814,11 @@ function sfx(k){if(!G.son||!audio())return;const t=AC.currentTime;if(LAST[k]&&t-
 const MUS=[[57,[0,2,3,5,7,8,10],84,"triangle"],[62,[0,2,4,5,7,9,10],76,"sine"],[55,[0,2,3,5,7,8,10],70,"triangle"],[52,[0,1,4,5,7,8,10],88,"triangle"],[50,[0,1,3,5,6,8,10],96,"square"],[53,[0,1,4,5,7,8,10],80,"triangle"],[59,[0,2,3,5,7,8,10],66,"sine"],[54,[0,2,3,5,7,9,10],72,"sine"],[60,[0,2,4,5,7,9,11],90,"triangle"]];
 const PROG=[0,5,2,6],hz=m=>440*Math.pow(2,(m-69)/12);
 /* musique : deux morceaux en boucle (gare et duel), fondu enchaîné selon la phase */
-const MUSSRC={duel:"assets/8ac7d5d606.mp3",gare:"assets/6d3c5408f2.mp3"};let MUSF=null;
-function musTick(){if(!AU)return;AU.sg.gain.value=G.son?.55:0;AU.mg.gain.value=0;
- const on=G.son&&G.mus,want=G.phase==="fight"?"duel":"gare";
+const MUSSRC={duel:"assets/1f029f2543.mp3",gare:"assets/61bcfb20b0.mp3"};let MUSF=null;
+function musTick(){if(!AU)return;AU.sg.gain.value=G.son?.7*G.vs/100:0;AU.mg.gain.value=0;
+ const on=G.mus&&G.vm>0,want=G.phase==="fight"?"duel":"gare";
  if(!MUSF){MUSF={};for(const k in MUSSRC){const a=new Audio(MUSSRC[k]);a.loop=true;a.preload="auto";a.volume=0;MUSF[k]=a}}
- for(const k in MUSF){const a=MUSF[k],tv=on&&k===want?.42:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*.12));
+ for(const k in MUSF){const a=MUSF[k],tv=on&&k===want?.6*G.vm/100:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*.12));
   if(tv>0&&a.paused){if(k==="duel")a.currentTime=0;a.play().catch(()=>{})}if(tv===0&&a.volume<.01&&!a.paused)a.pause()}}
 document.addEventListener("pointerdown",()=>{audio();if(AC&&AC.state==="suspended")AC.resume()},true);
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
@@ -1809,7 +1902,7 @@ function bldg(key,hgt,seed,n,o){const R=RNG(seed),B=[],fl=[];for(let i=0;i<n;i++
   return p?(p===o.lit?p:mix(p,o.h,o.ha*(y/hgt))):null});return{im,fl}}
 /* Décors peints (images générées), en pixels écran 1280 de large ; décalés de 40 px vers le haut.
    Bandes : [haut, bas, vitesse de défilement]. pos : rail [avant, arrière] en unités de jeu. */
-const PAINT={1:{"src": "assets/2892f66d3f.jpg", "up": 40, "pos": [286, 175], "bands": [[0, 215, 0.004], [215, 346, 0.15], [346, 409, 0.8], [409, 558, 1], [558, 635, 1.3], [635, 715, 1.8]]},2:{"src": "assets/4d919cd6ba.jpg", "up": 40, "pos": [248, 94], "bands": [[0, 180, 0.004], [180, 715, 1]]},3:{"src": "assets/5f8b8e472f.jpg", "up": 40, "pos": [293, 202], "bands": [[0, 245, 0.004], [245, 400, 0.15], [400, 463, 0.8], [463, 571, 1], [571, 648, 1.3], [648, 715, 1.8]]},4:{"src": "assets/10b2b17f25.jpg", "up": 40, "pos": [291, 216], "bands": [[0, 260, 0.004], [260, 428, 0.15], [428, 491, 0.8], [491, 567, 1], [567, 644, 1.3], [644, 715, 1.8]]},5:{"src": "assets/0e588eeffb.jpg", "up": 40, "pos": [250, 168], "bands": [[0, 207, 0.004], [207, 331, 0.15], [331, 394, 0.8], [394, 486, 1], [486, 563, 1.3], [563, 715, 1.8]]},6:{"src": "assets/ca7fde2ba6.jpg", "up": 40, "pos": [291, 221], "bands": [[0, 265, 0.004], [265, 437, 0.15], [437, 500, 0.8], [500, 567, 1], [567, 644, 1.3], [644, 715, 1.8]]},7:{"src": "assets/ab492d7858.jpg", "up": 40, "pos": [292, 226], "bands": [[0, 271, 0.004], [271, 448, 0.15], [448, 511, 0.8], [511, 569, 1], [569, 646, 1.3], [646, 715, 1.8]]},8:{"src": "assets/a949002558.jpg", "up": 40, "pos": [288, 213], "bands": [[0, 256, 0.004], [256, 421, 0.15], [421, 484, 0.8], [484, 561, 1], [561, 638, 1.3], [638, 715, 1.8]]},0:{src:"assets/74a5111814.jpg",up:40,pos:[288,218],bands:[[0,205,.004],[205,310,.03],[310,452,.25],[452,496,.8],[496,592,1],[592,636,1.3],[636,715,1.8]]}};
+const PAINT={1:{"src": "assets/6f054e0deb.webp", "up": 40, "pos": [286, 175], "bands": [[0, 215, 0.004], [215, 346, 0.15], [346, 409, 0.8], [409, 558, 1], [558, 635, 1.3], [635, 715, 1.8]]},2:{"src": "assets/c63d4692f3.webp", "up": 40, "pos": [248, 94], "bands": [[0, 180, 0.004], [180, 715, 1]]},3:{"src": "assets/a2625d845e.webp", "up": 40, "pos": [293, 202], "bands": [[0, 245, 0.004], [245, 400, 0.15], [400, 463, 0.8], [463, 571, 1], [571, 648, 1.3], [648, 715, 1.8]]},4:{"src": "assets/e455b4d562.webp", "up": 40, "pos": [291, 216], "bands": [[0, 260, 0.004], [260, 428, 0.15], [428, 491, 0.8], [491, 567, 1], [567, 644, 1.3], [644, 715, 1.8]]},5:{"src": "assets/ed6443b3e8.webp", "up": 40, "pos": [250, 168], "bands": [[0, 207, 0.004], [207, 331, 0.15], [331, 394, 0.8], [394, 486, 1], [486, 563, 1.3], [563, 715, 1.8]]},6:{"src": "assets/306342f478.webp", "up": 40, "pos": [291, 221], "bands": [[0, 265, 0.004], [265, 437, 0.15], [437, 500, 0.8], [500, 567, 1], [567, 644, 1.3], [644, 715, 1.8]]},7:{"src": "assets/f95d364d49.webp", "up": 40, "pos": [292, 226], "bands": [[0, 271, 0.004], [271, 448, 0.15], [448, 511, 0.8], [511, 569, 1], [569, 646, 1.3], [646, 715, 1.8]]},8:{"src": "assets/6dc6fee861.webp", "up": 40, "pos": [288, 213], "bands": [[0, 256, 0.004], [256, 421, 0.15], [421, 484, 0.8], [484, 561, 1], [561, 638, 1.3], [638, 715, 1.8]]},0:{src:"assets/4c414eb7c5.webp",up:40,pos:[288,218],bands:[[0,205,.004],[205,310,.03],[310,452,.25],[452,496,.8],[496,592,1],[592,636,1.3],[636,715,1.8]]}};
 /* le décor lointain (ciel + bâtiments) défile d'un seul bloc : sinon un château d'eau ou une usine à cheval sur deux bandes se coupe en deux */
 for(const k in PAINT){const P=PAINT[k],far=P.bands.filter(b=>b[2]<.8);if(far.length>1)P.bands=[[far[0][0],far[far.length-1][1],.06],...P.bands.filter(b=>b[2]>=.8)]}
 for(const k in PAINT){const P=PAINT[k],im=new Image();im.onload=()=>{P.bc=P.bands.map(b=>{const h=b[1]-b[0],cv=document.createElement("canvas");cv.width=2560;cv.height=h;const c=cv.getContext("2d");c.drawImage(im,0,b[0],1280,h,0,0,1280,h);c.save();c.scale(-1,1);c.drawImage(im,0,b[0],1280,h,-2560,0,1280,h);c.restore();return cv});P.ok=1;delete DEC[k];if(typeof G!=="undefined"&&G.phase==="build")render()};im.src=P.src}
@@ -1818,7 +1911,7 @@ function paintBack(c,P,S){c.save();c.scale(.5,.5);const off=-P.up;
  const last=P.bc[P.bc.length-1],lb=P.bands[P.bands.length-1],ox=-Math.floor((S*2*lb[2])%2560),y=lb[1]+off;c.drawImage(last,ox,y);c.drawImage(last,ox+2560,y);
  c.restore()}
 /* Effets peints (planches générées) : explosion 8 images, bouche à feu 4, fumée 6, jet de flammes 4 */
-const FXD={"boom": ["assets/96273728d2.png", "assets/7d6ea3b398.png", "assets/f6328e27cb.png", "assets/2f2d3bd3ba.png", "assets/71b49c713a.png", "assets/ffdb792d61.png", "assets/0b6df3c573.png"], "boomxl": ["assets/dfe52ab48b.png", "assets/e72385605e.png", "assets/7ceff7ad6e.png", "assets/155d6c0f94.png", "assets/ff85d0566f.png", "assets/3aaabbd9a2.png"], "muz": ["assets/2ddc3ed670.png", "assets/fe7c6e3f3c.png", "assets/973ad45338.png", "assets/f54cf7329e.png", "assets/00d104c6eb.png", "assets/5c4e4682ab.png", "assets/0f2914c7f7.png", "assets/77d2f525cd.png"], "gat": ["assets/2395558304.png", "assets/2334f4211a.png", "assets/284ddbdcef.png", "assets/9d9fbc12e7.png"], "jet": ["assets/30187eefeb.png", "assets/bc16a7c03c.png", "assets/3d1e03a952.png", "assets/adc672341e.png", "assets/8beb683936.png", "assets/3e314ae20b.png", "assets/28c57a0317.png"], "puffn": ["assets/82ad68cf02.png", "assets/9729fa7ff5.png", "assets/1d519a82a2.png", "assets/c0b6415e1e.png", "assets/6ed2eda193.png", "assets/abae1df933.png", "assets/9a31bc4f5c.png"], "puff": ["assets/c13656599c.png", "assets/0096e896c0.png", "assets/af2f86b491.png", "assets/62e00f6e8b.png", "assets/57a7e98eab.png", "assets/d9adf9ec65.png", "assets/c13a3057d3.png"], "sif": ["assets/106ec47cdd.png", "assets/849b8d5681.png", "assets/4f646706ca.png", "assets/52101bb1c2.png", "assets/d6d5a53ac7.png", "assets/3186f4251a.png"], "heal": ["assets/f165947cff.png", "assets/05a4b36897.png", "assets/8fce006d24.png", "assets/cbbcac8f83.png", "assets/4d33ca481f.png", "assets/8d98795235.png"], "shield": ["assets/80ee3862ac.png", "assets/355fc25aee.png", "assets/353371f2dd.png", "assets/782b1f60fc.png", "assets/c4ae5d8775.png", "assets/9ac9630ae5.png"], "fire": ["assets/3633dc4d90.png", "assets/9966da5b74.png", "assets/8e00aae706.png", "assets/fe1ff87206.png", "assets/e8a2235e5f.png", "assets/233629f24d.png"], "acid": ["assets/a5b24c016d.png", "assets/3ca1f6f9d9.png", "assets/890c6eceb0.png", "assets/9478714439.png"], "jam": ["assets/11ba4ba366.png", "assets/35f97d78db.png", "assets/345a61cf83.png", "assets/91eae51de2.png", "assets/c5cac4cb7f.png"], "arc": ["assets/09c27874a5.png"]},FXI={};
+const FXD={"boom": ["assets/4becfdf203.webp", "assets/6e72b14f5d.webp", "assets/14107a6907.webp", "assets/33bb6ccbe7.webp", "assets/ac529562e3.webp", "assets/a088f9d244.webp", "assets/b10e839bf9.webp"], "boomxl": ["assets/71364db8db.webp", "assets/f86f00ffd8.webp", "assets/ca658f7784.webp", "assets/29f5077cb5.webp", "assets/a000a495b2.webp", "assets/94cdc9a736.webp"], "muz": ["assets/a3fdcc0105.webp", "assets/9faa126370.webp", "assets/1b8169a485.webp", "assets/da3420f5ed.webp", "assets/09f031262e.webp", "assets/24f566fbb9.webp", "assets/e051e399a8.webp", "assets/331300bf47.webp"], "gat": ["assets/3c1f451ee2.webp", "assets/6f769bdb7d.webp", "assets/6ffaf9299a.webp", "assets/4ea52e022b.webp"], "jet": ["assets/a392e51a43.webp", "assets/d4dda756f9.webp", "assets/d70f22e471.webp", "assets/d0ba91a1c0.webp", "assets/ab178243e7.webp", "assets/6eb5b83679.webp", "assets/8b8df1c9d4.webp"], "puffn": ["assets/0bb07cd6a8.webp", "assets/27ad432859.webp", "assets/e4bbd24088.webp", "assets/d94b3d136f.webp", "assets/70be5272ae.webp", "assets/64ae38e2c4.webp", "assets/67f1fdaab5.webp"], "puff": ["assets/5925a79f38.webp", "assets/5418e6f8d0.webp", "assets/fb1f9e046d.webp", "assets/126760efb5.webp", "assets/1e1f006441.webp", "assets/5326fd1e63.webp", "assets/1e36b2c723.webp"], "sif": ["assets/5e3b0ca423.webp", "assets/69c2777bbb.webp", "assets/95b2a83003.webp", "assets/48d6051192.webp", "assets/56cbd9b267.webp", "assets/ed0a70c580.webp"], "heal": ["assets/82f5ec5c59.webp", "assets/7bab72fa11.webp", "assets/5ff4c79152.webp", "assets/58c3ab8875.webp", "assets/61305e17bd.webp", "assets/df0bdcec60.webp"], "shield": ["assets/6a565da581.webp", "assets/b1b74c7a3f.webp", "assets/fa437cb54b.webp", "assets/c8deb8eb92.webp", "assets/1775ffa55f.webp", "assets/2befd728a6.webp"], "fire": ["assets/42f9a3e7a2.webp", "assets/f8b0bafff1.webp", "assets/ad074286b9.webp", "assets/02bbc38978.webp", "assets/cad678445c.webp", "assets/ae66d96f4d.webp"], "acid": ["assets/3d61487718.webp", "assets/d28f6224e3.webp", "assets/0a69eae282.webp", "assets/d1b47d2686.webp"], "jam": ["assets/03fcdb36dd.webp", "assets/9886034abb.webp", "assets/2a03b6befc.webp", "assets/2eb0964630.webp", "assets/eb9606f3ad.webp"], "arc": ["assets/e7e305b042.webp"]},FXI={};
 for(const k in FXD)FXI[k]=[].concat(FXD[k]).map(src=>{const im=new Image();im.src=src;return im});
 const fxOk=k=>FXI[k]&&FXI[k].every(i=>i.complete&&i.naturalWidth);
 /* flammes des wagons en feu : bas fondu et bords adoucis, pour qu'elles lèchent le wagon au lieu de poser une bande plate */
@@ -1962,7 +2055,7 @@ function startFight(en,kind,opt){
  const dk=L.T.deco;
  V={L,img:PP&&PP.ok?PP:null,scroll:0,parts:[],proj:[],cds:[],lab:[],lights:[],jets:[],bolts:[],scar:[[],[]],bf:[{},{}],lag:[F.s[0].hp,F.s[1].hp],shake:0,flash:0,stop:0,off:[0,0],log:[],last:performance.now(),done:false,endT:0,bt:0,dt:0,
   deco:dk.length?Array.from({length:22},(_,i)=>({x:i*64+ri(40),y:172+ri(64),k:dk[ri(dk.length)]})).sort((a,b)=>a.y-b.y):[]};
- G.phase="fight";render();log(`<b>${F.s[0].name}</b> contre <b>${F.s[1].name}</b> à ${reg().n}. ${kind==="pve"?"Combat sans risque pour vos vies.":en.boss?"<b>Le Léviathan</b> barre la voie de Terminus.":"Duel classé."}`);requestAnimationFrame(loop)}
+ G.phase="fight";render();log(`<b>${F.s[0].name}</b> contre <b>${F.s[1].name}</b> à ${reg().n}. ${kind==="pve"?"Combat sans risque pour vos vies.":en.boss?bossDe(en).m:"Duel classé."}`);requestAnimationFrame(loop)}
 function log(m){if(m)V.log.push(m);if(V.log.length>3)V.log.shift();const j=$("#journal");if(j)j.innerHTML=V.log.map(x=>"<div>"+x+"</div>").join("")}
 function ficheDuel(sp){return `<div class="fiche" style="grid-template-columns:1fr;font-size:19px">${sp.train.map(w=>{const d=W[w.id];return `<div><b style="color:${TAGC[d.tag][1]}">${d.n}</b> <span class="muted">${TIERS[w.tier]}${tOf(w)>0?" · "+tOf(w).toFixed(1)+" s":" · passif"}</span> ${court(w)}${w.mod?` <em style="color:${MODS[w.mod].col}">${MODS[w.mod].n}</em>`:""}</div>`}).join("")}</div>${(sp.rel||[]).length?`<div class="muted">Reliques : ${sp.rel.map(r=>`<span style="color:#ffd98a" title="${REL[r].d}">${REL[r].n}</span>`).join(", ")}</div>`:""}`}
 function renderFight(){const H=HEROS[G.hero],E=HEROS[F.s[1].hero],R=reg();
@@ -1978,13 +2071,13 @@ function renderFight(){const H=HEROS[G.hero],E=HEROS[F.s[1].hero],R=reg();
   <div class="mano" data-tip="Chaudière : vos PV pendant le duel"><img class="px" src="${UIA.hole}" alt="" style="left:0;top:0;width:173px;height:221px"><img src="${UIA.mano}" alt="" style="left:41px;top:56px;width:114px;height:114px"><img id="aig0" class="aiguille" src="${UIA.needle}" alt="" style="left:54px;top:107px;width:82px;height:13px;transform-origin:44px 50%;--a:225deg"><span class="val" id="hp0">${F.s[0].hp}</span><span class="vapeur" style="left:140px;top:150px"></span><span class="vapeur" style="left:146px;top:150px;animation-delay:1.5s"></span><span class="lbl" style="left:16px;top:194px;width:150px">CHAUDIÈRE</span></div>
   <div class="fente" data-tip="Vos écus"><img class="px" src="${UIA.slot}" alt="" style="position:absolute;left:0;top:0;width:77px;height:221px"><div class="or" style="height:${Math.min(99,G.gold*4)}px"></div><div class="n">${G.gold}</div><span class="lbl" style="left:0;top:202px;width:77px;font-size:11px">ÉCUS</span></div>
   <div class="ecran"><div class="fond"></div><div class="in dl">
-   <div class="ligne adv"><canvas class="face" width="32" height="32" data-face="${F.spec[1].boss?"leviathan":F.s[1].hero}" data-flip="1"></canvas><div class="nm"><b>${F.s[1].name}</b><span>${E.n}</span></div><div class="barres"><div class="pv"><i id="hpb1"></i><em id="hpt1"></em></div></div></div>
+   <div class="ligne adv"><canvas class="face" width="32" height="32" data-face="${F.spec[1].boss?bossDe(F.spec[1]).face:F.s[1].hero}" data-flip="1"></canvas><div class="nm"><b>${F.s[1].name}</b><span>${E.n}</span></div><div class="barres"><div class="pv"><i id="hpb1"></i><em id="hpt1"></em></div></div></div>
    <div class="ligne moi"><canvas class="face" width="32" height="32" data-face="${G.hero}"></canvas><div class="nm"><b>VOUS</b><span>${H.n}</span></div><div class="barres"><div class="pv"><i id="hpb0"></i><em id="hpt0"></em></div></div></div>
    <div id="journal"></div></div><div class="scan"></div></div>
   <div class="leviers"><img class="px" src="${UIA.lev}" alt="">
    <span class="glow" style="left:51px;top:83px;width:28px;height:28px;background:radial-gradient(rgba(120,255,150,.9),rgba(60,255,120,0) 70%);animation:cpulse 1.8s ease-in-out infinite"></span>
    <span class="glow" style="left:85px;top:83px;width:28px;height:28px;background:radial-gradient(rgba(255,200,80,.9),rgba(255,170,40,0) 70%);animation:cblink 1.4s steps(1) infinite"></span>
-   <div class="btns"><button data-act="pause">PAUSE</button><button data-act="vit">X${G.speed}</button><button data-act="passer">PASSER</button><button class="${G.son?"on":""}" data-act="son">SON</button><button class="${G.mus?"on":""}" data-act="mus">MUS.</button><button data-act="fiches">FICHES</button></div></div>
+   <div class="btns"><button data-act="pause">PAUSE</button><button data-act="vit">X${G.speed}</button><button data-act="passer">PASSER</button><button data-act="reglages">RÉGLAGES</button><button data-act="fiches">FICHES</button></div></div>
  </section>
  <div id="fiches" style="display:none;position:absolute;inset:60px 40px 240px;z-index:15;gap:12px"><div class="pan" style="flex:1"><h2>Votre convoi</h2>${ficheDuel(F.spec[0])}</div><div class="pan" style="flex:1"><h2>${F.s[1].name}</h2>${ficheDuel(F.spec[1])}<div class="muted">${E.n} : ${E.pas}</div></div></div>
  <div id="fin"></div>`;
@@ -2037,16 +2130,17 @@ function consume(){
   else if(e.k==="rust"){sfx("acid");const a=mpos(e.s,e.w),b=tgt(1-e.s);for(let q=0;q<4;q++)V.proj.push({a,b:{x:b.x+rnd(-14,14),y:b.y+rnd(-6,6)},t:-q*.04,d:.34,arc:18+q*6,kind:"rust",si:1-e.s,last:q===3})}
   else if(e.k==="shield"){const a=wpos(e.s,e.w);if(fxOk("shield"))V.parts.push({t:"fx",k:"shield",x:a.x,y:a.y-4,s:30,ax:.5,ay:.5,life:.45,max:.45,al:1});V.parts.push({t:"n",x:a.x,y:a.y-40,vy:-18,life:.8,tx:"+"+e.v,c:"#8fd0ff",sc:2},{t:"ring",x:a.x,y:a.y,r:26,c:"#8fd0ff",life:.3,max:.3});V.bf[e.s].shield=.2;sfx("shield")}
   else if(e.k==="heal"){const a=wpos(e.s,e.w);if(fxOk("heal")){V.parts.push({t:"fx",k:"heal",x:a.x,y:a.y+10,s:44,ax:.5,ay:1,life:.75,max:.75},{t:"n",x:a.x,y:a.y-40,vy:-18,life:.8,tx:"+"+e.v,c:"#6fd08c",sc:2});sfx("heal");continue}V.parts.push({t:"n",x:a.x,y:a.y-40,vy:-18,life:.8,tx:"+"+e.v,c:"#6fd08c",sc:2});for(let i=0;i<7;i++)V.parts.push({t:"plus",x:a.x+rnd(-14,14),y:a.y-rnd(0,20),vy:-30,life:.7});for(let i=0;i<5;i++)V.parts.push({t:"sp",x:a.x+rnd(-10,10),y:a.y+6,vx:rnd(-60,60),vy:rnd(-120,-40),life:.3,max:.3});sfx("heal")}
-  else if(e.k==="jam"){const a=mpos(e.s,e.w);if(fxOk("jam")){const t=tgt(1-e.s);V.parts.push({t:"fx",k:"jam",x:t.x,y:t.y,s:40,ax:.5,ay:.5,life:.5,max:.5})}for(let q=0;q<3;q++)V.parts.push({t:"ring",x:a.x,y:a.y,r:50+q*30,c:"#6fb7ff",life:.35+q*.12,max:.35+q*.12});V.zap={a,b:{x:POS[1-e.s].xf+V.off[1-e.s]-40,y:POS[1-e.s].y-40},t:.35};V.bf[1-e.s].jam=.3;sfx("jam");log(`<b>${s.wag[e.w].d.n}</b> met ${o.name} en panne pendant ${e.v} s.`)}
+  else if(e.k==="jam"){const a=mpos(e.s,e.w);if(fxOk("jam")){const t=tgt(1-e.s);V.parts.push({t:"fx",k:"jam",x:t.x,y:t.y,s:40,ax:.5,ay:.5,life:.5,max:.5})}for(let q=0;q<3;q++)V.parts.push({t:"ring",x:a.x,y:a.y,r:50+q*30,c:"#6fb7ff",life:.35+q*.12,max:.35+q*.12});V.zap={a,b:{x:POS[1-e.s].xf+V.off[1-e.s]-40,y:POS[1-e.s].y-40},t:.35};V.bf[1-e.s].jam=.3;sfx("jam");log(`<b>${e.w>=0?s.wag[e.w].d.n:s.name}</b> met ${o.name==="Vous"?"votre convoi":o.name} en panne pendant ${e.v} s.`)}
   else if(e.k==="tick"){const kind=e.c==="#ffb347"?"burn":e.c==="#9ac438"?"rust":"shield",q=tgt(e.s);V.bf[e.s][kind]=.35;V.parts.push({t:"n",x:q.x,y:q.y-14,vy:-20,life:.8,tx:"-"+e.v,c:kind==="burn"?"#ff9a3a":kind==="rust"?"#c6f05a":"#e5ecfa",sc:3})}
   else if(e.k==="spark"){const a=wpos(e.s,e.w);V.parts.push({t:"ring",x:a.x,y:a.y+14,r:40,c:"#f6e05e",life:.4,max:.4});log(`<b>${s.name}</b> lance une étincelle supplémentaire.`);sfx("sif")}
   else if(e.k==="sif"){if(fxOk("sif")){const P=POS[e.s],sk=lpt(s.hero,"stack");V.parts.push({t:"fx",k:"sif",x:P.xf+V.off[e.s]-LW-4+sk[0],y:P.y-72+sk[1]+4,s:34,ax:.5,ay:1,life:.9,max:.9})}talk(e.s===0?".hud canvas.face:not([data-flip])":".hud canvas.face[data-flip]",1500);log(`<b>${s.name}</b> tire le sifflet : ${HEROS[s.hero].sif} !`);sfx("sif");V.shake=.3;V.flash=.12;const P=POS[e.s],x=P.xf+V.off[e.s];for(let i=0;i<26;i++)V.parts.push({t:"smoke",x:x-36,y:P.y-58,vx:rnd(-90,30),vy:rnd(-100,-20),life:1,max:1,g:10,tone:0});V.lab.push({x:x-260,y:P.y-150,t:1.3,tx:HEROS[s.hero].sif.toUpperCase(),c:"#f6e05e"})}
+  else if(e.k==="boss"){const P=POS[e.s];V.lab.push({x:Math.max(20,P.xf+V.off[e.s]-250),y:P.y-(V.img?112:140),t:1.5,tx:e.tx,c:e.p2?"#ff8a6a":"#f6e05e",plate:1});V.shake=.25;sfx(e.p2?"big":"jam");log(`<b>${s.name}</b> : ${e.tx.toLowerCase()}.`)}
   else if(e.k==="storm"){log("<b>La tempête de cendres se lève.</b> Les deux convois perdent des PV de plus en plus vite.")}
  }F.ev.length=0}
 /* les fûts sont tracés après tous les wagons du convoi : sinon le wagon suivant les recouvre */
 function drawTrain(c,si,f){V.barq=[];drawTrain0(c,si,f);for(const q of V.barq)q()}
 function drawTrain0(c,si,f){
- const s=F.s[si],P=POS[si],xf=P.xf+V.off[si],B=P.y,T=V.L.T,hpf=Math.max(0,s.hp)/s.maxHp,LB=F.spec[si]&&F.spec[si].boss&&LEVI.complete&&LEVI.naturalWidth,LWs=LB?146:LW;let x=xf-LWs;const xp=s.x0||x;
+ const s=F.s[si],P=POS[si],xf=P.xf+V.off[si],B=P.y,T=V.L.T,hpf=Math.max(0,s.hp)/s.maxHp,LEVI=F.spec[si]&&F.spec[si].boss?BIMG[F.spec[si].boss]||BIMG.levi:null,LB=LEVI&&LEVI.complete&&LEVI.naturalWidth,LWs=LB?146:LW;let x=xf-LWs;const xp=s.x0||x;
  for(let i=0;i<(T.bridge?2:7);i++){c.fillStyle=`rgba(14,6,18,${(.34-i*.04).toFixed(2)})`;c.fillRect(xp+4+i*3,B+1+i,xf-xp+2,1)}
  const bob=(((f>>1)+si*3)%9===0?1:0),LBP={lamp:[.95,.62],stack:[.6,.08],win:[.36,.4]},lp=k=>{if(LB){const q=LBP[k];return[x-4+q[0]*154,B-60-bob+q[1]*60]}const q=lpt(s.hero,k);return[x-4+q[0],B-72-bob+q[1]]},LA=lp("lamp"),SK=lp("stack"),WI=lp("win");
  if(LB)c.drawImage(LEVI,x-4,B-60-bob+(f&2?1:0),154,60);else c.drawImage(lSpr(s.hero,f),x-4,B-72-bob,86,72);
@@ -2055,7 +2149,7 @@ function drawTrain0(c,si,f){
  if(f%6===0&&Math.random()<.5)V.parts.push({t:"smoke",x:x+62,y:B-14,vx:-40,vy:rnd(-6,8),life:.5,max:.5,g:5,tone:0});
  if(!T.bridge&&Math.random()<.5)V.parts.push({t:"smoke",x:xp+rnd(0,12),y:B-2,vx:-90,vy:-rnd(4,16),life:.7,max:.7,g:7,tone:T.dust==null?3:T.dust});
  if(Math.random()<.8)V.parts.push({t:"sp",x:rnd(xp,xf),y:B-1,vx:-rnd(60,160),vy:-rnd(10,50),life:.18,max:.18});
- const cd={},cur={},spd=s.speed*(1+s.tempo)*(s.boostT>0?2.5:1)*(s.rel.has("lan")&&s.hp<s.maxHp/2?1.3:1),jam=s.jam>0;
+ const cd={},cur={},spd=vit(s),jam=s.jam>0;
  for(const k of s.sparks){if(!s.act.length)break;cur[s.act[k.i]]=k;let acc=0;
   for(let j=0;j<s.act.length;j++){const ai=s.act[(k.i+j)%s.act.length],w=s.wag[ai],need=w.t/(j===0&&k.h?2:1);acc+=j===0?need-k.p:need;const r=acc/spd;if(cd[ai]==null||r<cd[ai])cd[ai]=r}}
  s.wag.forEach((w,i)=>{const wp=w.d.s*40-4;x-=4+wp;w.x0=x;w.cx=x+wp/2;const rt={cannon:1,battery:1,ram:1,gatling:2,mortar:3}[w.d.top]||0,fl=w.flash>0?w.flash/.15:0,rec=rt===1?-Math.round(5*fl):rt===2&&fl?((f&1)?-2:1):0,up=(rt===3?-Math.round(3*fl):rt?0:(fl?2:0))+((f+i*5)%22===0?1:0),tur=BAR[w.id]&&wImgOk(w.id),sp=wSpr(w.id,w.tier,f+i,tur);
@@ -2108,7 +2202,7 @@ function draw(dt){
  V.scroll+=dt*150;V.dt=dt;const S=V.scroll,f=Math.floor(S/7),L=V.L,T=L.T,wr=(v,m)=>((v%m)+m)%m;V.cds.length=0;V.lights.length=0;V.lab=V.lab.filter(l=>(l.t-=dt)>0);
  for(let i=0;i<2;i++)for(const k in V.bf[i])V.bf[i][k]-=dt;
  const tile=(im,sp,y)=>{if(!im)return;const ox=-Math.floor((S*sp)%TW);c.drawImage(im,ox,y);c.drawImage(im,ox+TW,y)};
- c.save();if(V.shake>0){V.shake-=dt;c.translate(ri(7)-3,ri(7)-3)}
+ c.save();if(V.shake>0){V.shake-=dt;if(!G.calme)c.translate(ri(7)-3,ri(7)-3)}
  if(V.img){paintBack(c,V.img,S);drawTrain(c,1,f);drawTrain(c,0,f)}else{
  backdrop(c,L,S,f);
  drawTrain(c,1,f);
@@ -2170,7 +2264,7 @@ function draw(dt){
  for(const p of late)num(c,p.tx,p.x,p.y,p.c,p.sc);
  c.font='8px "Press Start 2P",monospace';
  for(const l of V.lab){const w=c.measureText(l.tx).width;if(l.plate){px(c,l.x-4,l.y-4,w+8,16,"#6fb7ff");px(c,l.x-3,l.y-3,w+6,14,"#16324f")}c.fillStyle="#0d0914";c.fillText(l.tx,Math.round(l.x)+1,Math.round(l.y)+1);c.fillStyle=l.c;c.fillText(l.tx,Math.round(l.x),Math.round(l.y))}
- if(V.flash>0){V.flash-=dt;c.globalAlpha=.3;px(c,0,0,DW,CH,"#fff");c.globalAlpha=1}
+ if(V.flash>0){V.flash-=dt;if(!G.calme){c.globalAlpha=.3;px(c,0,0,DW,CH,"#fff");c.globalAlpha=1}}
  c.restore()}
 function plaques(){const L=V.lay;if(!L)return;
  for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i],el=$("#plq"+i);if(!el)continue;const hp=Math.max(0,s.hp);
@@ -2180,7 +2274,7 @@ function plaques(){const L=V.lay;if(!L)return;
   const q=k=>el.querySelector(k);q(".hp").style.width=(100*hp/s.maxHp)+"%";q(".lag").style.width=(100*V.lag[i]/s.maxHp)+"%";q(".sh").style.width=Math.min(100,100*s.shield/s.maxHp)+"%";
   q(".val").textContent=Math.round(hp)+" / "+s.maxHp;el.classList.toggle("bas",hp<s.maxHp*.3);
   const C=[];if(s.burn>0)C.push(["feu","FEU",s.burn,"-"+s.burn+" toutes les 0,5 s"]);if(s.rust>0)C.push(["rouille","ROUILLE",s.rust,"-"+s.rust*(o.rustFast?2:1)+" par s"]);
-  if(s.shield>0)C.push(["blind","BLINDAGE",Math.round(s.shield),"absorbe les coups"]);if(s.jam>0)C.push(["panne","EN PANNE",s.jam.toFixed(1)+" s","tirs bloqués"]);
+  if(s.shield>0)C.push(["blind","BLINDAGE",Math.round(s.shield),"absorbe les coups"]);if(s.jam>0)C.push(["panne","EN PANNE",s.jam.toFixed(1)+" s","tirs bloqués"]);if(s.bk&&!F.over)C.push(["gard",BOSS[s.bk].mn,Math.ceil(s.bn)+" s",""]);
   const pb=V.pb||(V.pb=[{},{}]),now=performance.now();if(s.burn>(pb[i].b||0))pb[i].t=now+1200;pb[i].b=s.burn;const up=(pb[i].t||0)>now;
   const h=C.map(c=>`<span class="chip ${c[0]}${(c[0]==="feu"?V.bf[i].burn:c[0]==="rouille"?V.bf[i].rust:0)>0?" f":""}"><em>${c[1]}</em><b>${c[2]}</b>${c[0]==="feu"&&up?"<i>&#9650;</i>":""}<small>${c[3]}</small></span>`).join("");
   const ch=q(".chips");if(ch.dataset.h!==h){ch.dataset.h=h;ch.innerHTML=h;el.classList.toggle("serre",C.length>2||wpx<520&&C.length>1)}
@@ -2221,14 +2315,14 @@ function afterFight(){
   if(won){if(opt.gold)G.gold+=opt.gold;if(opt.item&&!gain(opt.item)){G.gold+=Math.ceil(price(opt.item)/2);toast("Plus de place : wagon revendu")}if(opt.rel)gainRel(opt.rel)}
   else if(opt.loseGold)G.gold=Math.max(0,G.gold-opt.loseGold);
   nextStop();return}
- G.hist.push(won);G.trace=(G.trace||[]).concat({day:G.day,train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod})),rel:G.rel.slice(),hpMul:G.hpMul,hpAdd:G.hpAdd});if(G.enemy.rival){G.rv=G.rv||{n:G.enemy.name,w:0,l:0};G.rv[won?"w":"l"]++}const gs=store("dc2_ghosts")||[];gs.push({hero:G.hero,day:G.day,rel:G.rel.slice(),train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod}))});store("dc2_ghosts",gs.slice(-40));
+ G.hist.push(won);G.trace=(G.trace||[]).concat({day:G.day,train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod})),rel:G.rel.slice(),hpMul:G.hpMul,hpAdd:G.hpAdd});srvEnvoi(G.trace[G.trace.length-1],G.wins);if(G.enemy.rival){G.rv=G.rv||{n:G.enemy.name,w:0,l:0};G.rv[won?"w":"l"]++}const gs=store("dc2_ghosts")||[];gs.push({hero:G.hero,day:G.day,rel:G.rel.slice(),train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod}))});store("dc2_ghosts",gs.slice(-40));
  if(has("pri"))G.gold+=3;
- if(won){G.wins++;G.gold+=2}else{G.lives--;G.gold+=4}
- if(G.wins>=7||G.lives<=0){G.delta=G.wins*10-25+(G.wins>=7?5*(G.peril||0):0);store("dc_run",null);{const v=store("dc_voyages")||[];v.unshift({d:Date.now(),h:G.hero,w:G.wins,n:G.hist.length,p:G.peril||0,t:G.train.map(w=>[w.id,w.tier])});store("dc_voyages",v.slice(0,30));if(G.wins>=7){const m=store("dc_peril")||0;if((G.peril||0)>=m&&m<5){store("dc_peril",m+1);G.debloque=m+1}}}G.rating=Math.max(0,G.rating+G.delta);store("dc_rating",G.rating);G.phase="over";render();return}
+ if(won){G.wins++;G.gold+=has("t_b2")?4:2}else{G.lives--;G.gold+=has("t_b2")?12:4}
+ if(G.wins>=7||G.lives<=0){G.delta=G.wins*10-25+(G.wins>=7?5*(G.peril||0):0);store("dc_run",null);{const av0=Object.keys(HEROS).filter(debloq),v=store("dc_voyages")||[];v.unshift({d:Date.now(),h:G.hero,w:G.wins,n:G.hist.length,p:G.peril||0,t:G.train.map(w=>[w.id,w.tier])});store("dc_voyages",v.slice(0,30));{store("dc_best",Math.max(1,store("dc_best")||0,G.wins));G.nvh=Object.keys(HEROS).filter(h=>debloq(h)&&!av0.includes(h))}if(G.wins>=7){const m=store("dc_peril")||0;if((G.peril||0)>=m&&m<5){store("dc_peril",m+1);G.debloque=m+1}}}G.rating=Math.max(0,G.rating+G.delta);store("dc_rating",G.rating);G.phase="over";render();return}
  G.day++;const tir=has("tir")?Math.min(5,Math.floor(G.gold/5)):0;
  G.gold+=7+2*G.day+tir+G.train.concat(G.stash).reduce((a,w)=>a+(W[w.id].fx[0][0]==="income"?W[w.id].fx[0][1][w.tier]:0),0);
  G.stopN=0;G.sel=null;G.selRel=null;G.enemy=pickEnemy(G.day);G.arrive=1;
- if([3,5,7].includes(G.day)&&relPick(3).length){G.sub="relic";G.relOpts=relPick(3);G.stop=null;G.options=[];render()}else{genOptions();render()}}
+ if(G.day===4||[3,5,7].includes(G.day)&&relPick(3).length){G.sub="relic";G.relOpts=G.day===4?TAL[G.hero]:relPick(3);G.stop=null;G.options=[];render()}else{genOptions();render()}}
 const defiLien=()=>SITE+"#defi="+defiCode(G.trace,G.hero,store("dc_nom")||"Un rival");
 function defiEcran(){overlay(`<h2>Défier un ami</h2><div class="lore">Ce lien contient votre voyage, gare par gare. Chaque soir, votre ami affrontera le convoi que vous aviez ce jour-là.</div><label class="champ">Votre nom <input id="nom-defi" maxlength="16" value="${propre(store("dc_nom"))}" placeholder="Un rival"></label><input id="lien-defi" class="lien" readonly value="${defiLien()}"><div class="row"><button class="go" data-act="copie">Copier le lien</button>${navigator.share?'<button data-act="partage">Partager</button>':""}</div>`)}
 /* conseil après une défaite : ce qui a vraiment coûté le duel */
