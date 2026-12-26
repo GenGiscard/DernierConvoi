@@ -1308,7 +1308,7 @@ function srvEnvoi(sn,w){if(!SRV)return;const z=defiCode([sn],G.hero,store("dc_no
 function srvEnnemi(day){const L=(SRVC[day]||[]).filter(e=>!(G.vus||[]).includes(e.name+e.c));if(!L.length||Math.random()>.85)return null;
  const e=L.map(e=>[e,Math.abs(e.w-G.wins)*3+Math.random()*2]).sort((a,b)=>a[1]-b[1])[0][0];G.vus=(G.vus||[]).concat(e.name+e.c).slice(-20);
  return{hero:e.hero,name:e.name,joueur:1,train:e.x.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:e.x.rel,hpMul:e.x.hpMul,hpAdd:e.x.hpAdd,cote:e.c}}
-try{fetch("serveur.json").then(r=>r.json()).then(j=>{const u=String(j.url||"").replace(/\/+$/,"");if(srvOk(u)){SRV=u;const d=G.phase==="menu"?1:G.day;srvLit(d);srvLit(d+1)}}).catch(()=>{})}catch(e){}
+try{fetch("serveur.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{const u=String(j.url||"").replace(/\/+$/,"");if(srvOk(u)){SRV=u;const d=G.phase==="menu"?1:G.day;srvLit(d);srvLit(d+1)}}).catch(()=>{})}catch(e){}
 /* ---- avis des testeurs ---- */
 function avisEcran(){G.note=0;overlay(`<h2>Votre avis</h2><div class="lore">Qu’est-ce qui vous a plu, qu’est-ce qui vous a bloqué ?</div><div class="row notes">${[1,2,3,4,5].map(n=>`<button data-act="note" data-n="${n}" aria-label="${n} sur 5">${n}</button>`).join("")}</div><textarea id="avis-txt" maxlength="600" rows="4" placeholder="Une phrase suffit"></textarea><div class="row"><button class="go" data-act="avisgo">${SRV?"Envoyer":"Copier mon avis"}</button></div>`)}
 function avisEnvoi(){const t=$("#avis-txt").value.trim().slice(0,600);if(!G.note&&!t){toast("Choisissez une note ou écrivez une phrase");return}
