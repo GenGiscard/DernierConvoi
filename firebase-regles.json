@@ -8,11 +8,21 @@
         "$id": {
           ".write": "!data.exists() && newData.exists() && $jour.matches(/^j[1-9]$/)",
           ".validate": "newData.hasChildren(['z','w','c','d'])",
-          "z": { ".validate": "newData.isString() && newData.val().length <= 1500 && newData.val().matches(/^[A-Za-z0-9_-]+$/)" },
-          "w": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 7" },
-          "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
-          "d": { ".validate": "newData.val() == now" },
-          "$autre": { ".validate": false }
+          "z": {
+            ".validate": "newData.isString() && newData.val().length <= 1500 && newData.val().matches(/^[A-Za-z0-9_-]+$/)"
+          },
+          "w": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 7"
+          },
+          "c": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "d": {
+            ".validate": "newData.val() == now"
+          },
+          "$autre": {
+            ".validate": false
+          }
         }
       }
     },
@@ -20,11 +30,49 @@
       "$id": {
         ".write": "!data.exists() && newData.exists()",
         ".validate": "newData.hasChildren(['n','i','d'])",
-        "n": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
-        "t": { ".validate": "newData.isString() && newData.val().length <= 600" },
-        "i": { ".validate": "newData.isString() && newData.val().length <= 200" },
-        "d": { ".validate": "newData.val() == now" },
-        "$autre": { ".validate": false }
+        "n": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+        },
+        "t": {
+          ".validate": "newData.isString() && newData.val().length <= 600"
+        },
+        "i": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "d": {
+          ".validate": "newData.val() == now"
+        },
+        "$autre": {
+          ".validate": false
+        }
+      }
+    },
+    "jours": {
+      "$date": {
+        ".read": "$date.matches(/^20[0-9][0-9]-[0-1][0-9]-[0-3][0-9]$/) && query.orderByChild == 's' && query.limitToLast <= 20",
+        ".indexOn": "s",
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && $date.matches(/^20[0-9][0-9]-[0-1][0-9]-[0-3][0-9]$/)",
+          ".validate": "newData.hasChildren(['n','w','v','s','d'])",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+          },
+          "w": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 7"
+          },
+          "v": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+          },
+          "s": {
+            ".validate": "newData.isNumber() && newData.val() >= newData.parent().child('w').val() * 10000 + newData.parent().child('v').val() * 1000 && newData.val() <= newData.parent().child('w').val() * 10000 + newData.parent().child('v').val() * 1000 + 999"
+          },
+          "d": {
+            ".validate": "newData.val() == now"
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
       }
     }
   }

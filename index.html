@@ -371,10 +371,10 @@ const REG=[
 const HEROS={
  chauffeuse:{n:"La Chauffeuse",loco:"Salamandre",col:["#c4513f","#ffb347","#6a2018"],face:[6,"#8a2f1c","#e0b08a"],bio:"Née dans une soute à charbon. Elle parle à sa chaudière, et la chaudière répond.",pas:"Vos Brûlures appliquées gagnent +3. L’adversaire commence le duel en feu : 4 Brûlure, plus 2 par jour de voyage.",sif:"Plein régime",sifd:"Vos étincelles vont 2,5 fois plus vite pendant 3 s."},
  ferrailleur:{n:"Le Ferrailleur",loco:"Mastodonte",col:["#6f7f9a","#d5dcea","#333c4d"],face:[7,"#4a5a70","#c9a080"],bio:"Ancien garde du Col. Il a blindé sa locomotive avec les portes de sa caserne.",pas:"Vous démarrez chaque duel avec 10 % de vos PV en Blindage.",sif:"Éperonnage",sifd:"Gagnez 15 % de vos PV en Blindage, puis infligez votre Blindage en dégâts."},
- telegraphiste:{n:"La Télégraphiste",loco:"Fil d’Ariane",col:["#2a8f8a","#f6e05e","#124845"],face:[8,"#1f5a5a","#e8c0a0"],bio:"Elle écoute les fils. Elle sait toujours qui roule devant, et à quelle vitesse.",pas:"Vos wagons se chargent 10 % plus vite.",sif:"Court-circuit",sifd:""},
+ telegraphiste:{n:"La Télégraphiste",loco:"Fil d’Ariane",col:["#2a8f8a","#f6e05e","#124845"],face:[8,"#1f5a5a","#e8c0a0"],bio:"Elle écoute les fils. Elle sait toujours qui roule devant, et à quelle vitesse.",pas:"Vos wagons se chargent 14 % plus vite.",sif:"Court-circuit",sifd:""},
  baron:{n:"Le Baron Ballast",loco:"Péage",col:["#6a4a8a","#e8c25a","#33204a"],face:[1,"#3a2a4a","#e8c0a0"],bio:"Il possédait un pont. Il préfère maintenant posséder la Ligne, un wagon à la fois.",pas:"5 écus de plus au départ, 3 de plus après chaque duel, et le premier renouvellement de chaque étal est gratuit.",dv:[1,"Terminez un voyage"]},
  veuve:{n:"La Veuve du rail",loco:"Crêpe noir",col:["#3a3f55","#c9d1da","#1a1c2a"],face:[4,"#2a2233","#d9b89a"],bio:"Elle a repris le convoi de son mari. Elle dit qu’il lui parle encore, la nuit, dans la chaudière.",pas:"Votre Rouille appliquée gagne +1, et la moitié de ses dégâts vous répare. Tous les 4 tirs, votre convoi applique 1 Rouille.",dv:[4,"Gagnez 4 duels dans un même voyage"]},
- horloger:{n:"L’Horloger aveugle",loco:"Remontoir",col:["#a8642a","#f6d98a","#4a2a12"],face:[5,"#4a3a5a","#c9a88a"],bio:"Il règle sa locomotive à l’oreille. Plus le duel dure, plus elle tourne juste.",pas:"Chaque tour complet de votre étincelle accélère vos wagons de 4 %, jusqu’à 32 %.",dv:[7,"Atteignez Terminus"]}
+ horloger:{n:"L’Horloger aveugle",loco:"Remontoir",col:["#a8642a","#f6d98a","#4a2a12"],face:[5,"#4a3a5a","#c9a88a"],bio:"Il règle sa locomotive à l’oreille. Plus le duel dure, plus elle tourne juste.",pas:"Chaque tour complet de votre étincelle accélère vos wagons de 4 %, jusqu’à 24 %.",dv:[7,"Atteignez Terminus"]}
 };
 /* machinistes à débloquer : dv = [meilleur nombre de victoires demandé, consigne] */
 const debloq=h=>{const d=HEROS[h].dv;return !d||(store("dc_best")||0)>=d[0]||(d[0]===1&&(store("dc_voyages")||[]).length>0)};
@@ -405,6 +405,10 @@ const PILLARDS=["Pillards du ravin","Draisine folle","Contrebandiers","Train fan
 
 /* ============ OUTILS ============ */
 const $=s=>document.querySelector(s);
+/* voyage du jour : le hasard est tiré d'une graine, la même pour tous les joueurs */
+function graine(t){let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);h>>>=0;return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+function semis(k,f){if(!G.jour)return f();const p=Math.random;Math.random=graine(G.jour+"|"+k);try{return f()}finally{Math.random=p}}
+const cleArret=()=>G.day+"-"+G.stopN;
 const rnd=(a,b)=>a+Math.random()*(b-a), ri=n=>Math.floor(Math.random()*n), pick=a=>a[ri(a.length)];
 const tOf=w=>{const t=W[w.id].t;let v=Array.isArray(t)?t[w.tier]:t;if(w.mod==="leg")v*=.8;if(w.mod==="lou")v*=1.2;return v};
 const price=w=>[3,5,8][W[w.id].s-1]*[1,2,4,8][w.tier]+(w.mod?3:0);
@@ -726,7 +730,7 @@ Object.assign(FACES,{"cartographe": ["assets/dfec4d8f77.webp", "assets/a525519c6
 for(const k in FACES)FIMG[k]=FACES[k].map(src=>{const im=new Image();im.src=src;return im});
 const portOk=k=>FIMG[k]&&FIMG[k].every(i=>i.complete&&i.naturalWidth);
 function talk(sel,ms){document.querySelectorAll(sel).forEach(cv=>cv.dataset.talk=performance.now()+(ms||1600))}
-function drawPort(cv,now){const k=cv.dataset.face||(cv.dataset.npc!=null?EVENTS[+cv.dataset.npc].id:null);if(!k||!portOk(k))return false;
+function drawPort(cv,now){const k=cv.dataset.face||(cv.dataset.npc!=null?EVENTS[+cv.dataset.npc].im||EVENTS[+cv.dataset.npc].id:null);if(!k||!portOk(k))return false;
  if(cv.width!==192){cv.width=192;cv.height=192}const off=(k.length*977)%4200,tk=+(cv.dataset.talk||0);
  let f=0;if(tk>now)f=Math.floor(now/140)%2?2:0;else if((now+off)%4200<140)f=1;
  if(cv.dataset.f==f)return true;cv.dataset.f=f;const c=cv.getContext("2d");c.save();if(cv.dataset.flip){c.translate(192,0);c.scale(-1,1)}c.drawImage(FIMG[k][f],0,0);c.restore();return true}
@@ -1181,7 +1185,7 @@ const POV={"0": "assets/9c31ee96ef.webp", "1": "assets/137560a263.webp", "2": "a
 /* ============ COMBAT (simulation) ============ */
 function mkSide(sp,ix,mod){
  const h=sp.hero,R=new Set(sp.rel||[]),s={ix,hero:h,name:sp.name,rel:R,shield:0,burn:0,rust:0,jam:0,jamImm:0,haste:0,pressure:0,boostT:0,tempo:0,thorns:0,rage:0,
-  bk:sp.boss?(BOSS[sp.boss]?sp.boss:"levi"):null,bn:sp.boss?bossDe(sp).per:0,slow:0,tn:0,vn:0,inv:0,burnPlus:(h==="chauffeuse"?3:0)+(R.has("t_c1")?2:0),rustPlus:(h==="veuve"?1:0)+(R.has("sel")?1:0)+(mod==="sel"?1:0),dmgMult:mod==="fonderie"?1.2:1,critPlus:R.has("pou")?.15:0,speed:(h==="telegraphiste"?1.1:1)*(mod==="vent"?.9:1),
+  bk:sp.boss?(BOSS[sp.boss]?sp.boss:"levi"):null,bn:sp.boss?bossDe(sp).per:0,slow:0,tn:0,vn:0,inv:0,burnPlus:(h==="chauffeuse"?3:0)+(R.has("t_c1")?2:0),rustPlus:(h==="veuve"?1:0)+(R.has("sel")?1:0)+(mod==="sel"?1:0),dmgMult:mod==="fonderie"?1.2:1,critPlus:R.has("pou")?.15:0,speed:(h==="telegraphiste"?1.14:1)*(mod==="vent"?.9:1),
   keep:R.has("gras")?.9:.8,healMult:mod==="cendres"?.7:1,shieldMult:(R.has("riv")?1.3:1)*(mod==="cendres"?.7:1),jamRes:R.has("par")?.5:1,pressRate:R.has("sif")?1.6:1,rustFast:false,
   ai:sp.ai!==false,aiWait:rnd(.3,2.5),uses:0,st:{burn:0,rust:0,sif:0,thorn:0},wag:[],act:[],sparks:[]};
  if(mod==="canicule")s.keep=1-(1-s.keep)/2;
@@ -1261,7 +1265,7 @@ function whistle(F,s){return false;
  F.ev.push({k:"sif",s:s.ix});return true}
 /* vitesse de charge d'un convoi, partagée par le moteur et l'affichage */
 const vit=s=>s.speed*(1+s.tempo)*(1-s.slow)*(s.boostT>0?2.5:1)*(s.rel.has("lan")&&s.hp<s.maxHp/2?1.3:1);
-function tour(s,o){if(s.hero==="horloger")s.tempo=Math.min(Math.max(.32,s.tempo),s.tempo+.04);if(s.rel.has("t_h2"))o.slow=Math.min(.24,o.slow+.03)}
+function tour(s,o){if(s.hero==="horloger")s.tempo=Math.min(Math.max(.24,s.tempo),s.tempo+.04);if(s.rel.has("t_h2"))o.slow=Math.min(.24,o.slow+.03)}
 /* attaques et seconde phase des gardiens */
 function gardien(F,s,o,dt){const B=BOSS[s.bk];s.bn-=dt;
  if(s.bn<=0){s.bn+=B.per;
@@ -1274,7 +1278,8 @@ function gardien(F,s,o,dt){const B=BOSS[s.bk];s.bn-=dt;
   else if(s.bk==="veil"){if(s.act.length)s.sparks.push({i:0,p:0,h:false})}
   else{s.burn=0;s.rust=0;s.hp=Math.min(s.maxHp,s.hp+Math.round(s.maxHp*.18))}
   F.ev.push({k:"boss",s:s.ix,tx:"SECONDE PHASE",p2:1})}}
-function step(F,dt){
+function step(F,dt){if(!F.rng)return step0(F,dt);const p=Math.random;Math.random=F.rng;try{step0(F,dt)}finally{Math.random=p}}
+function step0(F,dt){
  if(F.over)return;F.t+=dt;
  for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i];
   if(s.boostT>0)s.boostT-=dt;if(s.inv>0)s.inv-=dt;if(s.bk)gardien(F,s,o,dt);
@@ -1316,10 +1321,11 @@ function genGhost(day,k,name,tg){
  let best=tr.slice(),bs=-1;for(let n=0;n<14;n++){const p=tr.slice().sort(()=>Math.random()-.5),sc=simScore({hero,name:"",train:p,day,rel});if(sc>bs){bs=sc;best=p}}
  return{hero,name:name||pick(PSEUDOS),train:best,day,rel,cote:Math.round((G.rating||1000)+rnd(-60,60))}}
 function boss(day){const id=BOSS[G.bossId]?G.bossId:"levi",B=BOSS[id],e=genGhost(Math.min(9,day+1),1.05,B.n,B.tags);e.hero=B.hero;e.boss=id;e.hpMul=(id==="goul"?1.36:1.22)+.08*(G.peril||0);e.rel=[...new Set(e.rel.concat(B.rel))];e.cote=G.rating+150;return e}
-function pickEnemy(day){if(G.wins===6)return boss(day);
+function pickEnemy(day,v){return semis("ennemi"+day+(v||""),()=>pickEnemy0(day))}
+function pickEnemy0(day){if(G.wins===6)return boss(day);if(!G.jour)
  {const D=store("dc_rival"),x=D&&D.t&&D.t.find(t=>t.day===day);if(x)return{hero:D.hero,name:D.nom,rival:1,train:x.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:x.rel,hpMul:x.hpMul,hpAdd:x.hpAdd,cote:"Défi"}}
- srvLit(day);srvLit(day+1);{const e=srvEnnemi(day);if(e)return e}
- const gs=(store("dc2_ghosts")||[]).filter(g=>g.day===day);
+ srvLit(day);srvLit(day+1);if(!G.jour){const e=srvEnnemi(day);if(e)return e}
+ const gs=G.jour?[]:(store("dc2_ghosts")||[]).filter(g=>g.day===day);
  if(gs.length&&Math.random()<.3){const g=pick(gs);return{hero:g.hero,name:"Votre écho",train:g.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:g.rel||[],cote:G.rating}}
  const g=genGhost(day,KG*(day===1?.7:day===2?.85:1));if(day<3&&!(G.peril>0))g.hpMul=day===1?.65:.85;return g}
 
@@ -1327,19 +1333,19 @@ function pickEnemy(day){if(G.wins===6)return boss(day);
 const G={phase:"menu",hero:"chauffeuse",rating:store("dc_rating")||1000,speed:1,son:true,mus:true,rel:[]};
 const has=id=>G.rel.includes(id);
 /* réglages gardés d'une visite à l'autre */
-const optSave=()=>store("dc_opt",{son:G.son,mus:G.mus,speed:G.speed,hero:G.hero,peril:G.peril,vs:G.vs,vm:G.vm,calme:G.calme});
+const optSave=()=>store("dc_opt",{son:G.son,mus:G.mus,speed:G.speed,hero:G.avant?G.avant[0]:G.hero,peril:G.avant?G.avant[1]:G.peril,vs:G.vs,vm:G.vm,calme:G.calme});
 G.vs=80;G.vm=70;G.calme=false;
 {const o=store("dc_opt");G.peril=0;if(o){G.son=o.son!==false;G.mus=o.mus!==false;G.speed=[1,2,4].includes(o.speed)?o.speed:1;if(HEROS[o.hero]&&debloq(o.hero))G.hero=o.hero;if(o.vs>=0)G.vs=Math.min(100,+o.vs);if(o.vm>=0)G.vm=Math.min(100,+o.vm);G.calme=!!o.calme;G.peril=Math.max(0,Math.min(5,store("dc_peril")||0,o.peril|0))}}
 /* ---- sauvegarde du voyage en cours ---- */
-const RUNK=["hero","day","lives","wins","gold","train","stash","rel","stopN","hist","hpMul","hpAdd","buff","seen","msg","enemy","sub","relOpts","trace","rv","peril","bossId"];
+const RUNK=["hero","day","lives","wins","gold","train","stash","rel","stopN","hist","hpMul","hpAdd","buff","seen","msg","enemy","sub","relOpts","trace","rv","peril","bossId","jour","att","tps"];
 function saveRun(pend){if(G.phase!=="build"&&!pend)return;const o={v:1,pend:pend||0};for(const k of RUNK)o[k]=G[k];
- o.options=(G.options||[]).map(x=>{const y=Object.assign({},x);if(y.ev)y.ev=y.ev.id;delete y.choices;return y});o.stop=G.stop?G.options.indexOf(G.stop):-1;store("dc_run",o)}
-function loadRun(){const o=store("dc_run");if(!o||o.v!==1||!HEROS[o.hero]||!o.enemy)return false;
+ o.options=(G.options||[]).map(x=>{const y=Object.assign({},x);if(y.ev)y.ev=y.ev.id;delete y.choices;return y});o.stop=G.stop?G.options.indexOf(G.stop):-1;store(G.jour?"dc_run_j":"dc_run",o)}
+function loadRun(cle){const o=store(cle||"dc_run");if(!o||o.v!==1||!HEROS[o.hero]||!o.enemy)return false;
  try{for(const k of RUNK)G[k]=o[k];if(!BOSS[G.bossId])G.bossId="levi";if(G.enemy.boss===1)G.enemy.boss="levi";G.options=o.options.map(x=>{if(x.ev){x.ev=EVENTS.find(e=>e.id===x.ev);if(!x.ev)throw 0}return x});
   let mx=0;for(const w of [].concat(G.train,G.stash,G.enemy.train,...G.options.map(x=>(x.items||[]).concat(x.enemy?x.enemy.train:[]))))mx=Math.max(mx,w.uid||0);UID=mx+1;
   G.stop=o.stop>=0?G.options[o.stop]:null;G.sel=G.selRel=null;G.arrive=0;if(G.stop&&G.stop.items)for(const w of G.stop.items)if(!w.uid)w.uid=UID++;
   if(G.stop&&G.stop.ev)G.stop.choices=G.msg?[]:choixDe(G.stop.ev);
-  G.phase="build";if(o.pend){startFight(G.enemy,"pvp");return true}render();return true}catch(e){store("dc_run",null);G.phase="menu";return false}}
+  G.phase="build";if(o.pend){startFight(G.enemy,"pvp");return true}render();return true}catch(e){store(cle||"dc_run",null);quitteJour();G.phase="menu";return false}}
 /* ---- défi entre amis : tout le voyage tient dans un lien ---- */
 const SITE="https://gengiscard.github.io/DernierConvoi/",HK=Object.keys(HEROS),MK=Object.keys(MODS),RK=Object.keys(REL),WK=Object.keys(W);
 const propre=t=>String(t||"").replace(/[^\p{L}\p{N} _.-]/gu,"").trim().slice(0,16);
@@ -1361,7 +1367,25 @@ function srvEnvoi(sn,w){if(!SRV)return;const z=defiCode([sn],G.hero,store("dc_no
 function srvEnnemi(day){const L=(SRVC[day]||[]).filter(e=>!(G.vus||[]).includes(e.name+e.c));if(!L.length||Math.random()>.85)return null;
  const e=L.map(e=>[e,Math.abs(e.w-G.wins)*3+Math.random()*2]).sort((a,b)=>a[1]-b[1])[0][0];G.vus=(G.vus||[]).concat(e.name+e.c).slice(-20);
  return{hero:e.hero,name:e.name,joueur:1,train:e.x.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:e.x.rel,hpMul:e.x.hpMul,hpAdd:e.x.hpAdd,cote:e.c}}
-try{fetch("serveur.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{const u=String(j.url||"").replace(/\/+$/,"");if(srvOk(u)){SRV=u;const d=G.phase==="menu"?1:G.day;srvLit(d);srvLit(d+1)}}).catch(()=>{})}catch(e){}
+try{fetch("serveur.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{const u=String(j.url||"").replace(/\/+$/,"");if(srvOk(u)){SRV=u;const d=G.phase==="menu"?1:G.day;srvLit(d);srvLit(d+1);clsLit()}}).catch(()=>{})}catch(e){}
+/* ---- voyage du jour ---- */
+const jourCle=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const jourNom=k=>new Date(k+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+const jourHero=k=>HK[Math.floor(graine(k+"|machiniste")()*HK.length)];
+const jourRec=k=>(store("dc_jours")||{})[k];
+function entreJour(k){if(!G.avant)G.avant=[G.hero,G.peril];G.jour=k;G.hero=jourHero(k);G.peril=0}
+function quitteJour(){G.jour=null;if(G.avant){G.hero=G.avant[0];G.peril=G.avant[1];G.avant=null}}
+function jourFin(){const J=store("dc_jours")||{},r=J[G.jour];if(r)r.e=(r.e||1)+1;else J[G.jour]={w:G.wins,v:Math.max(0,G.lives),h:G.hist.slice(),t:Math.round(G.tps||0),e:1};
+ const K=Object.keys(J).sort().slice(-60);store("dc_jours",Object.fromEntries(K.map(k=>[k,J[k]])))}
+function jourTexte(k){const r=jourRec(k);return r?`Dernier Convoi, voyage du ${jourNom(k)} : ${r.w}/7 avec ${HEROS[jourHero(k)].n}. Duels : ${r.h.map(x=>x?"V":"D").join(" ")}. À vous : ${SITE}`:""}
+const jourScore=r=>r.w*10000+r.v*1000+999-Math.min(999,r.t);
+/* classement du jour : visible seulement si le serveur l'accepte */
+let CLS={d:"",ok:false,L:[]};
+function clsLit(suite){const d=jourCle();if(!SRV)return;srvReq(`/jours/${d}.json?orderBy=%22s%22&limitToLast=20`).then(j=>{CLS={d,ok:true,L:Object.keys(j||{}).map(k=>j[k]).filter(x=>x&&typeof x.n==="string"&&x.s>=0).map(x=>({n:propre(x.n)||"Anonyme",w:Math.max(0,Math.min(7,x.w|0)),v:Math.max(0,Math.min(3,x.v|0)),t:999-(x.s%1000),s:+x.s})).sort((a,b)=>b.s-a.s)};if(suite)suite();else if(G.phase==="menu"&&!$("#ov").innerHTML)render()}).catch(()=>{CLS.ok=false})}
+function clsEcran(){const d=jourCle(),r=jourRec(d),me=r&&r.env;
+ overlay(`<h2>Classement du ${jourNom(d)}</h2>${CLS.L.length?`<table class="cls"><tr><th></th><th>Nom</th><th>Victoires</th><th>Vies</th><th>Temps de duel</th></tr>${CLS.L.slice(0,10).map((x,i)=>`<tr class="${me&&x.n===me&&x.s===jourScore(r)?"moi":""}"><td>${i+1}</td><td>${x.n}</td><td>${x.w}/7</td><td>${x.v}</td><td>${x.t} s</td></tr>`).join("")}</table>`:'<div class="lore">Personne n’est encore arrivé. La première place est libre.</div>'}${r&&!me?`<label class="champ">Votre nom <input id="nom-cls" maxlength="16" value="${propre(store("dc_nom"))}" placeholder="Pseudo"></label><div class="row"><button class="go" data-act="clsgo">Inscrire mon ${r.w}/7</button></div>`:""}`)}
+function clsEnvoi(){const d=jourCle(),r=jourRec(d),n=propre($("#nom-cls").value);if(!r||r.env)return;if(!n){toast("Choisissez un pseudo");return}store("dc_nom",n);
+ srvReq(`/jours/${d}.json`,{method:"POST",body:JSON.stringify({n,w:r.w,v:r.v,s:jourScore(r),d:{".sv":"timestamp"}})}).then(()=>{const J=store("dc_jours");J[d].env=n;store("dc_jours",J);clsLit(clsEcran)}).catch(()=>toast("Envoi impossible, réessayez plus tard"))}
 /* ---- avis des testeurs ---- */
 function avisEcran(){G.note=0;overlay(`<h2>Votre avis</h2><div class="lore">Qu’est-ce qui vous a plu, qu’est-ce qui vous a bloqué ?</div><div class="row notes">${[1,2,3,4,5].map(n=>`<button data-act="note" data-n="${n}" aria-label="${n} sur 5">${n}</button>`).join("")}</div><textarea id="avis-txt" maxlength="600" rows="4" placeholder="Une phrase suffit"></textarea><div class="row"><button class="go" data-act="avisgo">${SRV?"Envoyer":"Copier mon avis"}</button></div>`)}
 function avisEnvoi(){const t=$("#avis-txt").value.trim().slice(0,600);if(!G.note&&!t){toast("Choisissez une note ou écrivez une phrase");return}
@@ -1380,38 +1404,44 @@ const slots=d=>Math.min(12,5+d)+(has("pas")?1:0);
 const mySpec=()=>({hero:G.hero,name:"Vous",train:G.train,day:G.day,rel:G.rel,hpMul:G.hpMul,hpAdd:G.hpAdd,gold:G.gold,ai:false});
 const reg=()=>REG[Math.min(REG.length,G.day)-1];
 function rang(r){return r<950?"Ferraille":r<1050?"Cuivre":r<1150?"Bronze":r<1300?"Argent":"Or"}
-function newRun(){G.debloque=0;Object.assign(G,{phase:"build",day:1,lives:G.peril>=5?2:3,wins:0,gold:G.hero==="baron"?17:12,bossId:pick(BK),train:[],stash:[],rel:[],sel:null,selRel:null,stopN:0,hist:[],hpMul:1,hpAdd:0,buff:null,seen:[],msg:null,arrive:1,trace:[],rv:null});optSave();G.enemy=pickEnemy(1);genOptions();render()}
+function newRun(){semis("depart",newRun0);render()}
+function newRun0(){G.debloque=0;Object.assign(G,{att:[],tps:0,phase:"build",day:1,lives:G.peril>=5?2:3,wins:0,gold:G.hero==="baron"?17:12,bossId:pick(BK),train:[],stash:[],rel:[],sel:null,selRel:null,stopN:0,hist:[],hpMul:1,hpAdd:0,buff:null,seen:[],msg:null,arrive:1,trace:[],rv:null});optSave();G.enemy=pickEnemy(1);genOptions()}
 function relPick(n){const pool=Object.keys(REL).filter(r=>!has(r)&&r!=="sif"&&r!=="vap"&&r[1]!=="_").sort(()=>Math.random()-.5);return pool.slice(0,n)}
 function actives(){return G.train.filter(w=>tOf(w)>0)}
 function gainRel(id){if(!has(id))G.rel.push(id);return REL[id].n}
+/* une décision peut revenir plus tard : la suite attend le premier arrêt « sur la voie » possible */
+function suite(id,n){G.att=(G.att||[]).concat({id,j:G.day+n})}
 const EVENTS=[
  {id:"cartographe",t:"La Cartographe",npc:[3,"#5a4a2a","#e0b89a"],x:"Elle dessine la Ligne de mémoire, gare par gare. Elle vend ce qu’elle sait de votre prochain adversaire.",
   ch:()=>[{l:"Acheter ses notes, 4 écus",h:"Ce soir, l’adversaire démarre avec 15 % de PV en moins",ok:G.gold>=4,go:()=>(G.gold-=4,G.buff="weak","Elle entoure au crayon rouge les points faibles du convoi adverse.")},
-   {l:"Lui offrir un relevé de votre trajet",h:"+4 écus",go:()=>(G.gold+=4,"Elle paie chaque croquis d’une pièce, sans marchander.")}]},
+   {l:"Lui offrir un relevé de votre trajet",h:"+4 écus",go:()=>(G.gold+=4,"Elle paie chaque croquis d’une pièce, sans marchander.")},
+   {l:"Demander un autre itinéraire",h:G.wins===6?"Tous les chemins mènent au gardien":"Change l’adversaire de ce soir",ok:G.wins!==6,go:()=>{G.enemy=pickEnemy(G.day,"b");return "Elle trace un détour au crayon. Ce soir, vous croiserez "+G.enemy.name+"."}}]},
  {id:"puits",t:"Le Puits artésien",npc:[0,"#6a4a3a","#c99a7a"],x:"Un puits au milieu de nulle part. L’eau est claire, et le gardien armé.",
   ch:()=>[{l:"Remplir la chaudière",h:"+50 PV max jusqu’au Terminus",go:()=>(G.hpAdd+=50,"La locomotive boit longuement. La pression remonte d’un cran.")},
-   {l:"Remplir des tonneaux pour les revendre",h:"+6 écus",go:()=>(G.gold+=6,"L’eau vaut plus cher que le charbon, ici. +6 écus.")}]},
+   {l:"Remplir des tonneaux pour les revendre",h:"+6 écus",go:()=>(G.gold+=6,"L’eau vaut plus cher que le charbon, ici. +6 écus.")},
+   {l:"Donner votre tour aux réfugiés",h:"Rien tout de suite. Ils s’en souviendront",go:()=>(suite("refugies",2),"Une vieille femme note le numéro de votre locomotive sur son bras, au charbon.")}]},
  {id:"chasseurs",t:"Les Chasseurs de primes",npc:[1,"#3a3a2a","#c9a080"],x:"Ils traquent un convoi pirate. Ils paieront bien qui les aidera à l’arrêter.",
   ch:()=>[{l:"Se joindre à la chasse",h:"Combat sans risque. Victoire : 9 écus et un wagon",fight:()=>({enemy:genGhost(G.day,.75,"Convoi pirate"),opt:{gold:9,item:rollW(G.day,null,1)}})},
    {l:"Leur indiquer une fausse piste",h:"+3 écus",go:()=>(G.gold+=3,"Ils paient d’avance, et partent dans la mauvaise direction.")}]},
  {id:"orphelins",t:"Le Wagon des orphelins",npc:[0,"#5a4a5a","#e0b090"],x:"Une dizaine d’enfants vivent dans un fourgon à bestiaux. Ils réparent tout ce qu’on leur donne.",
-  ch:()=>[{l:"Leur donner 5 écus",h:"Une relique au hasard",ok:G.gold>=5&&relPick(1).length>0,go:()=>{G.gold-=5;return "Le plus petit vous tend un objet poli avec soin. Relique obtenue : "+gainRel(relPick(1)[0])+"."}},
+  ch:()=>[{l:"Leur donner 5 écus",h:"Une relique au hasard",ok:G.gold>=5&&relPick(1).length>0,go:()=>{G.gold-=5;suite("orphelins2",3);return "Le plus petit vous tend un objet poli avec soin. Relique obtenue : "+gainRel(relPick(1)[0])+". Ils agitent la main jusqu’au dernier virage."}},
    {l:"Leur confier un wagon de la voie de garage",h:"Il revient monté d’un rang",ok:G.stash.some(w=>w.tier<3),go:()=>{const w=G.stash.find(w=>w.tier<3);w.tier++;merge([G.train,G.stash]);return W[w.id].n+" revient briqué, graissé, et monté au rang "+TIERS[w.tier]+"."}}]},
  {id:"ingenieure",t:"L’Ingénieure en exil",npc:[3,"#3a4a5a","#d9b0a0"],x:"Chassée de Terminus pour avoir poussé une chaudière au-delà du raisonnable. Elle recommencerait volontiers.",
   ch:()=>{const a=actives().filter(w=>!w.mod);return[{l:"La laisser surcharger un wagon",h:a.length?"Greffe Surchargé sur un wagon actif au hasard":"Aucun wagon actif sans greffe",ok:a.length>0,go:()=>{const w=pick(a);w.mod="lou";return W[w.id].n+" reçoit la greffe Surchargé. Il fume un peu plus qu’avant."}},
-   {l:"Lui acheter ses plans, 5 écus",h:"Un wagon de l’école Acier, rang supérieur",ok:G.gold>=5,go:()=>{const w=rollW(G.day,"Acier",1);if(!gain(w))return "Plus de place à bord.";G.gold-=5;return W[w.id].n+" attelé."}}]}},
+   {l:"Lui acheter ses plans, 5 écus",h:"Un wagon de l’école Acier, rang supérieur",ok:G.gold>=5,go:()=>{const w=rollW(G.day,"Acier",1);if(!gain(w))return "Plus de place à bord.";G.gold-=5;return W[w.id].n+" attelé."}},
+   {l:"L’aider à rentrer à Terminus",h:"PV max -5 % : elle démonte une pompe. Elle vous le rendra",go:()=>(G.hpMul*=.95,suite("ingenieure2",2),"Elle glisse la pompe dans son sac. « Vous me reverrez. Avec mieux. »")}]}},
  {id:"alchimiste",t:"L’Alchimiste des Salines",npc:[5,"#4c661a","#d0c0a0"],x:"Il distille le sel en acides qu’il range dans des bocaux étiquetés à la main.",
   ch:()=>{const a=actives().filter(w=>!w.mod);return[{l:"Faire traiter un canon",h:a.length?"Greffe Corrosif sur un wagon actif au hasard":"Aucun wagon actif sans greffe",ok:a.length>0,go:()=>{const w=pick(a);w.mod="cor";return W[w.id].n+" reçoit la greffe Corrosif."}},
    {l:"Acheter un bocal, 3 écus",h:"Un wagon de l’école Chimie",ok:G.gold>=3,go:()=>{const w=rollW(G.day,"Chimie");if(!gain(w))return "Plus de place à bord.";G.gold-=3;return W[w.id].n+" attelé."}}]}},
  {id:"tempete",t:"La Tempête de sable",npc:[3,"#8a6a3a","#c99a7a"],x:"Un mur de sable avance sur la voie. Un vieux berger propose son abri, contre paiement.",
-  ch:()=>[{l:"Payer l’abri, 3 écus",h:"Rien n’est abîmé",ok:G.gold>=3,go:()=>(G.gold-=3,"Vous attendez la fin de la tempête en buvant un thé trop sucré.")},
+  ch:()=>[{l:"Payer l’abri, 3 écus",h:"Rien n’est abîmé",ok:G.gold>=3,go:()=>(G.gold-=3,suite("berger",2),"Vous attendez la fin de la tempête en buvant un thé trop sucré. Le berger retient votre nom.")},
    {l:"Foncer à travers",h:"PV max -5 % jusqu’au Terminus, mais +6 écus de fret livré à temps",go:()=>(G.hpMul*=.95,G.gold+=6,"Le sable décape la peinture et quelques rivets. Le fret arrive à l’heure.")}]},
  {id:"nomades",t:"Les Ferrailleurs nomades",npc:[0,"#6a5a4a","#b89070"],x:"Une caravane de draisines chargées de tôle. Ils rachètent tout, au poids.",
   ch:()=>{const v=G.stash.reduce((s,w)=>s+price(w),0);return[{l:"Vendre toute la voie de garage",h:G.stash.length?`+${v} écus, le prix d’achat complet`:"Votre voie de garage est vide",ok:G.stash.length>0,go:()=>{G.gold+=v;const n=G.stash.length;G.stash.length=0;return n+" wagon(s) vendu(s). +"+v+" écus."}},
    {l:"Leur acheter un lot, 4 écus",h:"Deux wagons au hasard",ok:G.gold>=4,go:()=>{G.gold-=4;const ok=[rollW(G.day),rollW(G.day)].filter(w=>gain(w));return ok.length?ok.map(w=>W[w.id].n).join(" et ")+" récupérés.":"Plus de place à bord."}}]}},
  {id:"contrebandier",t:"Le Contrebandier",npc:[1,"#2a2a3a","#c9a080"],x:"Il soulève une bâche : des wagons militaires, encore sous scellés.",
-  ch:()=>[{l:"Acheter un wagon scellé, 12 écus",h:"Un wagon deux rangs au-dessus du marché",ok:G.gold>=12,go:()=>{const w=rollW(G.day,null,2);if(!gain(w))return "Plus de place à bord.";G.gold-=12;return W[w.id].n+" ("+TIERS[w.tier]+") attelé, numéro de série limé."}},
-   {l:"Le dénoncer au prochain poste",h:"+5 écus de récompense",go:()=>(G.gold+=5,"Le chef de poste vous paie sans lever les yeux de son registre.")}]},
+  ch:()=>[{l:"Acheter un wagon scellé, 12 écus",h:"Un wagon deux rangs au-dessus du marché",ok:G.gold>=12,go:()=>{const w=rollW(G.day,null,2);if(!gain(w))return "Plus de place à bord.";G.gold-=12;suite("inspecteur",2);return W[w.id].n+" ("+TIERS[w.tier]+") attelé, numéro de série limé."}},
+   {l:"Le dénoncer au prochain poste",h:"+5 écus de récompense",go:()=>(G.gold+=5,suite("contrebandier2",2),"Le chef de poste vous paie sans lever les yeux. Au loin, le contrebandier vous a vu.")}]},
  {id:"loco_sauvage",t:"La Locomotive sauvage",npc:[4,"#3a3a3a","#a09080"],x:"Une locomotive sans conducteur tourne en rond sur une boucle oubliée depuis des années.",
   ch:()=>[{l:"L’arrêter et la démonter",h:"+2 écus par gare restant avant Terminus",go:()=>{const n=Math.max(1,9-G.day)*2;G.gold+=n;return "Ses pièces se revendent bien. +"+n+" écus."}},
    {l:"Récupérer son attelage",h:has("pas")?"+5 écus":"Relique Passe-partout : +1 emplacement",go:()=>has("pas")?(G.gold+=5,"Vous avez déjà un attelage de ce genre. Vous revendez celui-ci. +5 écus."):(gainRel("pas"),"Une rallonge d’attelage forgée main. Relique obtenue : Passe-partout.")}]},
@@ -1420,7 +1450,8 @@ const EVENTS=[
    {l:"Refuser poliment",h:"-2 écus pour calmer le quai",go:()=>(G.gold=Math.max(0,G.gold-2),"Le quai rit. Vous payez une tournée pour qu’on oublie.")}]},
  {id:"medecin",t:"Le Médecin de la Ligne",npc:[5,"#e6dcc2","#d9b89a"],x:"Il soigne les cheminots et, à l’occasion, les machines. Il dit que c’est le même métier.",
   ch:()=>{const a=actives().filter(w=>!w.mod);return[{l:"Faire greffer une pompe de sang",h:a.length?"Greffe Vampirique sur un wagon actif au hasard":"Aucun wagon actif sans greffe",ok:a.length>0,go:()=>{const w=pick(a);w.mod="vam";return W[w.id].n+" reçoit la greffe Vampirique."}},
-   {l:"Faire réviser le convoi, 4 écus",h:"PV max +8 % jusqu’au Terminus",ok:G.gold>=4,go:()=>(G.gold-=4,G.hpMul*=1.08,"Il ausculte chaque essieu au stéthoscope. PV max +8 %.")}]}},
+   {l:"Faire réviser le convoi, 4 écus",h:"PV max +8 % jusqu’au Terminus",ok:G.gold>=4,go:()=>(G.gold-=4,G.hpMul*=1.08,"Il ausculte chaque essieu au stéthoscope. PV max +8 %.")},
+   {l:"Lui céder du blindage pour son hôpital",h:"PV max -6 %, et +10 écus",go:()=>(G.hpMul*=.94,G.gold+=10,"Il fera des brancards avec vos plaques. +10 écus.")}]}},
  {id:"cartes",t:"La Table de jeu",npc:[1,"#3a2a4a","#e8c0a0"],x:"Un train-casino s’est arrêté en gare. On y joue gros, et on y triche fin.",
   ch:()=>{const m=Math.min(10,G.gold);return[{l:`Miser ${m} écus, quitte ou double`,h:"Une chance sur deux",ok:m>0,go:()=>{if(Math.random()<.5){G.gold+=m;return "Carte haute. +"+m+" écus."}G.gold-=m;return "Carte basse. -"+m+" écus."}},
    {l:"Observer les tricheurs",h:"+2 écus ramassés sous une table",go:()=>(G.gold+=2,"Vous repérez un as dans une manche, et deux pièces au sol. +2 écus.")}]}},
@@ -1438,13 +1469,14 @@ const EVENTS=[
    {l:"Leur payer un repas, 3 écus",h:"Ils vous laissent un objet trouvé : une relique",ok:G.gold>=3&&relPick(1).length>0,go:()=>{G.gold-=3;return "En partant, ils laissent un paquet sur le marchepied. Relique obtenue : "+gainRel(relPick(1)[0])+"."}}]},
  {id:"veteran",t:"Le Vieux Canonnier",npc:[7,"#4a5a70","#c9a080"],x:"Il a servi sur le dernier train blindé de l’Armée. Il vend sa pièce, et sa science avec.",
   ch:()=>[{l:"Acheter son canon, 8 écus",h:"Canon de 75, un rang au-dessus du marché",ok:G.gold>=8,go:()=>{const w=mk("c75",Math.min(3,rollTier(G.day)+1));if(!gain(w))return "Plus de place à bord.";G.gold-=8;return "Canon de 75 ("+TIERS[w.tier]+") attelé."}},
-   {l:"Écouter ses conseils",h:"Un canon ou une tourelle de votre convoi gagne la greffe Allégé",ok:G.train.some(w=>["cannon","gatling","battery"].includes(W[w.id].top)),go:()=>{const w=pick(G.train.filter(w=>["cannon","gatling","battery"].includes(W[w.id].top)));w.mod="leg";return W[w.id].n+" reçoit la greffe Allégé."}}]},
+   {l:"Écouter ses conseils",h:"Un canon ou une tourelle de votre convoi gagne la greffe Allégé",ok:G.train.some(w=>["cannon","gatling","battery"].includes(W[w.id].top)),go:()=>{const w=pick(G.train.filter(w=>["cannon","gatling","battery"].includes(W[w.id].top)));w.mod="leg";return W[w.id].n+" reçoit la greffe Allégé."}},
+   {l:"Le défier au tir, 3 écus",h:"Une chance sur deux de gagner 9 écus",ok:G.gold>=3,go:()=>{G.gold-=3;if(Math.random()<.5){G.gold+=9;return "Votre boulet coupe le fanion en deux. Il paie en riant. +9 écus."}return "Il touche du premier coup, sans ses lunettes. -3 écus."}}]},
  {id:"signaleur",t:"Le Signaleur fou",npc:[8,"#124845","#e8c0a0"],x:"Il agite ses drapeaux pour des trains qui ne passent plus. Mais ses fils, eux, chantent encore.",
   ch:()=>{const s=G.train.concat(G.stash).filter(w=>W[w.id].tag==="Signal"&&w.tier<3);return[{l:"Le laisser régler vos fils",h:s.length?"Un wagon Signal au hasard monte d’un rang":"Aucun wagon Signal à améliorer",ok:s.length>0,go:()=>{const w=pick(s);w.tier++;merge([G.train,G.stash]);return W[w.id].n+" grésille, puis passe au rang "+TIERS[w.tier]+"."}},
    {l:"Lui acheter un drapeau, 2 écus",h:"Un wagon de l’école Signal",ok:G.gold>=2,go:()=>{const w=rollW(G.day,"Signal");if(!gain(w))return "Plus de place à bord.";G.gold-=2;return W[w.id].n+" attelé."}}]}},
 
  {id:"moineau",t:"Le passager clandestin",npc:[0,"#6b5a4a","#e0b08a"],x:"Un gamin couvert de suie dort dans votre charbon. Il dit s’appeler Moineau et connaître tous les raccourcis de la Ligne.",
-  ch:()=>[{l:"Le garder à bord",h:has("pas")?"+6 écus de menus services":"Relique Passe-partout : +1 emplacement",go:()=>has("pas")?(G.gold+=6,"Moineau graisse les essieux et revend ce qu’il trouve. +6 écus."):(gainRel("pas"),"Moineau déplie une rallonge d’attelage sortie de nulle part. Relique obtenue : Passe-partout.")},
+  ch:()=>[{l:"Le garder à bord",h:has("pas")?"+6 écus de menus services":"Relique Passe-partout : +1 emplacement",go:()=>has("pas")?(G.gold+=6,"Moineau graisse les essieux et revend ce qu’il trouve. +6 écus."):(suite("moineau2",2),gainRel("pas"),"Moineau déplie une rallonge d’attelage sortie de nulle part. Relique obtenue : Passe-partout.")},
    {l:"Le confier aux gardes de la prochaine gare",h:"+7 écus de prime",go:()=>(G.gold+=7,"Les gardes paient la prime sans poser de question. +7 écus.")}]},
  {id:"veuve",t:"La Veuve du rail",npc:[4,"#2a2233","#d9b89a"],x:"Elle vend les wagons de son mari, disparu aux Salines. Elle ne veut pas d’argent : elle veut qu’ils roulent encore.",
   ch:()=>[{l:"Accepter son plus beau wagon",h:"Un wagon de rang supérieur, mais PV max -10 % jusqu’au Terminus",go:()=>{const w=rollW(G.day,null,1);if(!gain(w))G.gold+=Math.ceil(price(w)/2);G.hpMul*=.9;return "Vous attelez : "+W[w.id].n+" ("+TIERS[w.tier]+"). Le wagon grince comme s’il cherchait quelqu’un. PV max -10 %."}},
@@ -1466,25 +1498,53 @@ const EVENTS=[
  {id:"cimetiere",t:"Le Cimetière des locomotives",npc:[0,"#3a4a3a","#b89a80"],x:"Des carcasses à perte de vue. Certaines portent encore leur plaque, et un gardien qui n’attend plus de visite.",
   ch:()=>{const r=relPick(2);return r.map(id=>({l:"Emporter : "+REL[id].n,h:REL[id].d,go:()=>"Le gardien hoche la tête. Relique obtenue : "+gainRel(id)+"."})).concat([{l:"Ne rien déranger",h:"+3 écus laissés pour vous sur un tampon",go:()=>(G.gold+=3,"« Les morts paient mieux que les vivants. » +3 écus.")}])}},
  {id:"deserteurs",t:"Les Déserteurs",npc:[0,"#4a5a6a","#c9a080"],x:"Quatre artilleurs sans convoi. Ils cherchent un train, pas une solde.",
-  ch:()=>{const a=actives().filter(w=>!w.mod);return[{l:"Les embarquer",h:a.length?"Greffe Jumelé sur un wagon actif au hasard":"Aucun wagon actif sans greffe",ok:a.length>0,go:()=>{const w=pick(a);w.mod="jum";return "Ils prennent leur poste sur "+W[w.id].n+", qui reçoit la greffe Jumelé."}},
+  ch:()=>{const a=actives().filter(w=>!w.mod);return[{l:"Les embarquer",h:a.length?"Greffe Jumelé sur un wagon actif au hasard":"Aucun wagon actif sans greffe",ok:a.length>0,go:()=>{const w=pick(a);w.mod="jum";suite("prevote",2);return "Ils prennent leur poste sur "+W[w.id].n+", qui reçoit la greffe Jumelé."}},
    {l:"Leur acheter leur pièce, 4 écus",h:"Un Canon de 75",ok:G.gold>=4,go:()=>{const w=mk("c75",rollTier(G.day));if(!gain(w))return "Plus de place à bord. Ils gardent leur canon.";G.gold-=4;return "Canon de 75 attelé. Ils regardent le convoi partir sans eux."}}]}},
  {id:"telegramme",t:"Le télégramme en retard",npc:[3,"#2a5a6a","#e0b89a"],x:"Un message pour vous, vieux de trois ans : « Ils coupent le courant avant de tirer. Coupe le leur d’abord. »",
   ch:()=>[{l:"Suivre le conseil",h:"Au prochain duel, l’adversaire démarre en panne 2,5 s",go:()=>(G.buff="jam","Vous préparez un court-circuit pour ce soir.")},
    {l:"Vendre le télégramme à un collectionneur",h:"+5 écus",go:()=>(G.gold+=5,"Il paie comptant et ne lit même pas le message. +5 écus.")}]},
  {id:"mecano",t:"La Mécano fantôme",npc:[2,"#5a5a7a","#cfc0d0"],x:"Personne ne l’a vue monter. Au matin, on entend des coups de clé sous le convoi.",
   ch:()=>{const a=actives().filter(w=>!w.mod),hd=actives()[0];return[{l:"La laisser travailler",h:a.length?"Greffe au hasard sur un wagon actif au hasard":"Aucun wagon actif sans greffe",ok:a.length>0,go:()=>{const w=pick(a);w.mod=pick(Object.keys(MODS));return W[w.id].n+" reçoit la greffe "+MODS[w.mod].n+"."}},
-   {l:"Lui montrer le wagon de tête",h:hd?"Greffe Allégé sur "+W[hd.id].n:"Aucun wagon actif",ok:!!hd,go:()=>{hd.mod="leg";return W[hd.id].n+" reçoit la greffe Allégé."}}]}}
+   {l:"Lui montrer le wagon de tête",h:hd?"Greffe Allégé sur "+W[hd.id].n:"Aucun wagon actif",ok:!!hd,go:()=>{hd.mod="leg";return W[hd.id].n+" reçoit la greffe Allégé."}}]}},
+ {id:"refugies",im:"puits",t:"Les réfugiés du puits",npc:[0,"#6a4a3a","#c99a7a"],x:"Tout un camp vous reconnaît. La vieille femme compare le numéro sur son bras à celui de votre locomotive.",
+  ch:()=>[{l:"Accepter leur cadeau",h:"Un wagon deux rangs au-dessus du marché",go:()=>{const w=rollW(G.day,null,2);if(!gain(w)){const v=Math.ceil(price(w)/2);G.gold+=v;return "Plus de place à bord : ils le revendent pour vous. +"+v+" écus."}return W[w.id].n+" ("+TIERS[w.tier]+") attelé. Ils l’avaient caché sous des couvertures."}},
+   {l:"Leur demander un coup de main",h:"+90 PV max jusqu’au Terminus",go:()=>(G.hpAdd+=90,"Cinquante paires de bras, une nuit, et une locomotive comme neuve. +90 PV max.")}]},
+ {id:"orphelins2",im:"orphelins",t:"Le fourgon repeint",npc:[0,"#5a4a5a","#e0b090"],x:"Le fourgon à bestiaux vous rattrape, repeint en bleu. Les enfants ont une surprise, et beaucoup de cambouis.",
+  ch:()=>{const w=G.train.concat(G.stash).filter(w=>w.tier<3).sort((a,b)=>price(a)-price(b))[0];return[{l:"Les laisser réparer",h:w?W[w.id].n+" monte d’un rang":"Tous vos wagons sont au rang maximal",ok:!!w,go:()=>{w.tier++;merge([G.train,G.stash]);return W[w.id].n+" passe au rang "+TIERS[w.tier]+". Quelqu’un a peint un oiseau sur le flanc."}},
+   {l:"Les inviter à dîner, 4 écus",h:"+60 PV max jusqu’au Terminus",ok:G.gold>=4,go:()=>(G.gold-=4,G.hpAdd+=60,"Ils mangent comme douze et resserrent tous vos boulons. +60 PV max.")}]}},
+ {id:"ingenieure2",im:"ingenieure",t:"L’Ingénieure tient parole",npc:[3,"#3a4a5a","#d9b0a0"],x:"Elle vous attend sur un pont roulant, un chalumeau à la main. « J’ai dit : avec mieux. »",
+  ch:()=>{const w=G.train.filter(w=>w.tier<3).sort((a,b)=>price(b)-price(a))[0];return[{l:"Lui confier votre meilleur wagon",h:w?W[w.id].n+" monte d’un rang":"Aucun wagon à améliorer",ok:!!w,go:()=>{w.tier++;merge([G.train,G.stash]);return W[w.id].n+" passe au rang "+TIERS[w.tier]+". Elle signe la soudure."}},
+   {l:"Récupérer la pompe, en double",h:"PV max +15 % jusqu’au Terminus",go:()=>(G.hpMul*=1.15,"Deux pompes tournent là où il n’y en avait qu’une. PV max +15 %.")}]}},
+ {id:"berger",im:"tempete",t:"Le berger au thé sucré",npc:[3,"#8a6a3a","#c99a7a"],x:"Il a traversé l’erg à pied pour vous prévenir. Il connaît le convoi qui vous attend ce soir.",
+  ch:()=>[{l:"Écouter ce qu’il sait",h:"Ce soir, l’adversaire démarre avec 15 % de PV en moins",go:()=>(G.buff="weak","Il a desserré trois boulons en passant. Il ne dit pas comment.")},
+   {l:"Lui acheter son troc, 3 écus",h:"Une relique au hasard",ok:G.gold>=3&&relPick(1).length>0,go:()=>{G.gold-=3;return "Il la gardait dans son turban. Relique obtenue : "+gainRel(relPick(1)[0])+"."}}]},
+ {id:"inspecteur",im:"archiviste",t:"L’Inspecteur des séries",npc:[5,"#4a3a5a","#c9a88a"],x:"Il compare les numéros de série à sa liste. L’un des vôtres est limé, et il a de très bonnes lunettes.",
+  ch:()=>[{l:"Payer l’amende, 5 écus",h:"L’affaire est classée",ok:G.gold>=5,go:()=>(G.gold-=5,"Il tamponne, il salue, il s’en va.")},
+   {l:"Nier en bloc",h:"Une chance sur deux : rien, ou -9 écus",go:()=>{if(Math.random()<.5)return "Il plisse les yeux, referme son registre et vous souhaite bonne route.";const n=Math.min(9,G.gold);G.gold-=n;return "Il sort une loupe. Puis un carnet de contraventions. -"+n+" écus."}},
+   {l:"Forcer le barrage",h:"Combat sans risque pour vos vies. Victoire : 7 écus. Défaite : -5 écus",fight:()=>({enemy:genGhost(G.day,.75,"Garde des séries"),opt:{gold:7,loseGold:5}})}]},
+ {id:"contrebandier2",im:"contrebandier",t:"Le Contrebandier se souvient",npc:[1,"#2a2a3a","#c9a080"],x:"Il a passé deux jours au poste à cause de vous. Son convoi barre la voie, et il sourit.",
+  ch:()=>[{l:"Accepter l’explication",h:"Combat sans risque pour vos vies. Victoire : relique et 8 écus. Défaite : -6 écus",fight:()=>({enemy:genGhost(G.day,.9,"Le Contrebandier"),opt:{gold:8,rel:relPick(1)[0],loseGold:6}})},
+   {l:"Présenter vos excuses, 4 écus",h:"Il oublie tout, ou presque",ok:G.gold>=4,go:()=>(G.gold-=4,"« Sans rancune. Mais la prochaine fois, achetez. »")},
+   {l:"Attendre qu’il se lasse",h:"PV max -4 % : ses hommes jettent des pierres",go:()=>(G.hpMul*=.96,"Au matin, la voie est libre et votre peinture en piteux état.")}]},
+ {id:"moineau2",im:"moineau",t:"Le raccourci de Moineau",npc:[0,"#6b5a4a","#e0b08a"],x:"Moineau tire votre manche. Il y a une voie de service, là, derrière les wagons morts. Il en est presque sûr.",
+  ch:()=>[{l:"Lui faire confiance",h:"Deux chances sur trois : +10 écus. Sinon PV max -4 %",go:()=>{if(Math.random()<.67){G.gold+=10;return "La voie existe, et personne n’y a pillé les épaves. +10 écus."}G.hpMul*=.96;return "La voie existait. Avant l’éboulement. PV max -4 %."}},
+   {l:"Lui confier un poste",h:"Greffe Allégé sur votre wagon de tête",ok:actives().length>0,go:()=>{const w=actives()[0];w.mod="leg";return "Il se glisse sous "+W[w.id].n+", qui reçoit la greffe Allégé. Vous l’entendez chanter."}}]},
+ {id:"prevote",im:"deserteurs",t:"On réclame les déserteurs",npc:[0,"#4a5a6a","#c9a080"],x:"Un convoi militaire demande ses quatre artilleurs. Ils vous regardent, puis regardent leurs chaussures.",
+  ch:()=>{const w=G.train.concat(G.stash).find(w=>w.mod==="jum");return[{l:"Les livrer",h:w?"+12 écus, mais "+W[w.id].n+" perd sa greffe Jumelé":"+4 écus",go:()=>{if(!w){G.gold+=4;return "Ils étaient déjà partis dans la nuit. On vous paie le dérangement. +4 écus."}w.mod=null;G.gold+=12;return "La prime est lourde dans la main. +12 écus."}},
+   {l:"Refuser",h:"Combat sans risque pour vos vies. Victoire : un wagon de rang supérieur et 5 écus. Défaite : -5 écus",fight:()=>({enemy:genGhost(G.day,.85,"Convoi militaire"),opt:{gold:5,item:rollW(G.day,"Acier",1),loseGold:5}})}]}}
 ];
 /* jamais d'impasse : une sortie est ajoutée si aucun choix n'est possible */
-function choixDe(ev){const L=ev.ch();return L.some(c=>c.ok!==false)?L:L.concat([{l:"Passer son chemin",h:"Rien ne change",go:()=>"Vous saluez, et le convoi repart."}])}
-function genOptions(){
+function choixDe(ev){const L=semis("choix"+cleArret(),()=>ev.ch());return L.some(c=>c.ok!==false)?L:L.concat([{l:"Passer son chemin",h:"Rien ne change",go:()=>"Vous saluez, et le convoi repart."}])}
+function genOptions(){semis("arret"+cleArret(),genOptions0)}
+function genOptions0(){
  const d=G.day,n=G.stopN;let types;
  if(n===0)types=d===1?["marche","spec","butin"]:["marche","spec",pick(["butin","forge","atelier"])];
  else types=["rencontre",pick(["raid","antiquaire","pret","rencontre"]),pick(["marche","spec","atelier","forge"])];
  if(!G.train.length&&!G.stash.length)types=types.map(t=>t==="atelier"||t==="forge"?"butin":t);
  G.sub="choose";G.stop=null;G.msg=null;const used=[];
  G.options=types.map(t=>{const o={type:t};
-  if(t==="rencontre"){const pool=EVENTS.filter(e=>!G.seen.includes(e.id)&&e.id!==G.hero&&!used.includes(e.id));if(!pool.length)t=o.type="pret";else{o.ev=pick(pool);used.push(o.ev.id);o.titre=o.ev.t;o.txt="Une rencontre sur le bord de la voie."}}
+  if(t==="rencontre"){const du=(G.att||[]).filter(a=>a.j<=d&&!G.seen.includes(a.id)&&!used.includes(a.id)).map(a=>EVENTS.find(e=>e.id===a.id))[0];if(du){o.ev=du;used.push(du.id);o.titre=du.t;o.txt="Vous vous êtes déjà croisés. On vous attend.";return o}
+   const pool=EVENTS.filter(e=>!e.im&&!G.seen.includes(e.id)&&e.id!==G.hero&&!used.includes(e.id));if(!pool.length)t=o.type="pret";else{o.ev=pick(pool);used.push(o.ev.id);o.titre=o.ev.t;o.txt="Une rencontre sur le bord de la voie."}}
   if(t==="antiquaire"){o.rels=relPick(3);if(!o.rels.length)t=o.type="pret";else{o.titre="Antiquaire de la Ligne";o.txt="Des reliques à vendre, 7 écus pièce : "+o.rels.map(r=>REL[r].n).join(", ")+"."}}
   if(t==="marche"){o.titre="Marché de gare";o.txt="Cinq wagons à vendre, de toutes écoles.";o.items=[0,1,2,3,4].map(()=>rollW(d))}
   if(t==="spec"){o.tag=pick(Object.keys(TAGC));o.titre="Comptoir "+o.tag;o.txt="Quatre wagons de l’école "+o.tag+", dont un de rang supérieur.";o.items=[0,1,2,3].map(i=>rollW(d,o.tag,i===0?1:0))}
@@ -1504,15 +1564,20 @@ function act(a,el){
  const u=el.dataset.uid,w=u?findW(u):null;
  switch(a){
   case"hero":if(!debloq(el.dataset.h)){toast(HEROS[el.dataset.h].dv[1]+" pour rencontrer ce machiniste");return}G.hero=el.dataset.h;optSave();break;
-  case"start":pleinTel();newRun();return;
+  case"start":quitteJour();pleinTel();newRun();return;
+  case"jour":{const d=jourCle(),o=store("dc_run_j");pleinTel();entreJour(d);if(!(o&&o.v===1&&o.jour===d&&loadRun("dc_run_j")))newRun();return}
+  case"jourtxt":{const x=jourTexte(G.jour||jourCle()),ok=()=>toast("Résultat copié. Collez-le où vous voulez.");if(navigator.share&&PETIT()){navigator.share({text:x}).catch(()=>{});return}
+   try{navigator.clipboard.writeText(x).then(ok,()=>toast(x))}catch(e){toast(x)}return}
+  case"cls":clsEcran();return;
+  case"clsgo":clsEnvoi();return;
   case"voie":{const o=G.options[+el.dataset.i];G.stop=o;G.sub="stop";G.msg=null;
    if(o.type==="pret"){G.gold+=o.gold;toast("+"+o.gold+" écus");nextStop();return}
    if(o.type==="raid"){startFight(o.enemy,"pve",{gold:o.gold,item:o.item});return}
    if(o.type==="rencontre"){G.seen.push(o.ev.id);cxAdd("p",o.ev.id);o.choices=choixDe(o.ev)}break}
-  case"choix":{const c=G.stop.choices[+el.dataset.i];if(c.fight){const f=c.fight();startFight(f.enemy,"pve",f.opt);return}G.msg=c.go();break}
+  case"choix":{const c=G.stop.choices[+el.dataset.i],ds=f=>semis("suite"+cleArret()+el.dataset.i,f);if(c.fight){const f=ds(c.fight);startFight(f.enemy,"pve",f.opt);return}G.msg=ds(c.go);break}
   case"buy":{const c=price(w);if(G.gold<c){toast("Pas assez d’écus");return}if(!gain(w)){toast("Plus de place : vendez ou rangez un wagon");return}sfx("coin");G.gold-=c;G.stop.items=G.stop.items.filter(x=>x!==w);G.sel=w.uid;G.selRel=null;break}
   case"take":if(!gain(w)){toast("Plus de place : vendez ou rangez un wagon");return}G.stop.items=[];G.sel=w.uid;nextStop();return;
-  case"reroll":if(G.hero==="baron"&&!G.stop.libre)G.stop.libre=1;else{if(G.gold<1)return;G.gold--}G.stop.items=G.stop.items.map(()=>rollW(G.day,G.stop.tag));break;
+  case"reroll":if(G.hero==="baron"&&!G.stop.libre)G.stop.libre=1;else{if(G.gold<1)return;G.gold--}G.stop.nr=(G.stop.nr||0)+1;semis("etal"+cleArret()+"-"+G.stop.nr,()=>{G.stop.items=G.stop.items.map(()=>rollW(G.day,G.stop.tag))});break;
   case"buyrel":{const id=el.dataset.r;if(G.gold<7){toast("Pas assez d’écus");return}G.gold-=7;gainRel(id);G.stop.rels=G.stop.rels.filter(r=>r!==id);G.selRel=id;G.sel=null;break}
   case"takerel":gainRel(el.dataset.r);G.selRel=el.dataset.r;G.sel=null;genOptions();break;
   case"relinfo":G.selRel=el.dataset.r;G.sel=null;break;
@@ -1523,7 +1588,7 @@ function act(a,el){
   case"swap":moveTo(w,zoneOf(w)==="train"?"stash":"train");break;
   case"duel":if(!G.train.some(w=>tOf(w)>0)&&!G.sansArme){G.sansArme=1;toast("Aucun wagon ne tire dans votre convoi. Touchez encore pour partir quand même.");return}
    G.sansArme=0;saveRun("pvp");startFight(G.enemy,"pvp");return;
-  case"reprendre":pleinTel();if(!loadRun()){toast("Ce voyage ne peut pas être repris");render()}return;
+  case"reprendre":quitteJour();pleinTel();if(!loadRun()){toast("Ce voyage ne peut pas être repris");render()}return;
   case"peril":{const m=store("dc_peril")||0;G.peril=(G.peril+1)%(m+1);optSave();break}
   case"defi":defiEcran();return;
   case"copie":{const i=$("#lien-defi"),n=$("#nom-defi");store("dc_nom",propre(n.value));i.value=defiLien();const ok=()=>toast("Lien copié. Envoyez-le à un ami.");i.select();try{navigator.clipboard.writeText(i.value).then(ok,()=>{document.execCommand("copy")?ok():toast("Copiez le lien affiché")})}catch(e){document.execCommand("copy");ok()}return}
@@ -1532,7 +1597,7 @@ function act(a,el){
   case"sif":if(F)whistle(F,F.s[0]);return;
   case"vit":G.speed=G.speed===1?2:G.speed===2?4:1;{const b=$(".btns [data-act=vit]");if(b)b.textContent="X"+G.speed}optSave();return;
   case"pause":if(V&&F&&!F.over){V.pause=!V.pause;const b=$(".btns [data-act=pause]");if(b){b.textContent=V.pause?"REPRISE":"PAUSE";b.classList.toggle("on",V.pause)}}return;
-  case"passer":if(F&&!F.over){V.pause=false;let n=0;while(!F.over&&n++<4000)step(F,.05);F.ev.length=0;V.proj.length=0;V.endT=.9}return;
+  case"passer":if(F&&!F.over){V.pause=false;let n=0;while(!F.over&&n++<12000)step(F,F.rng?1/60:.05);F.ev.length=0;V.proj.length=0;V.endT=.9}return;
   case"reglages":if(F&&V&&!F.over&&!V.pause)act("pause",el);reglages();return;
   case"son":G.son=!G.son;optSave();reglages();return;
   case"mus":G.mus=!G.mus;optSave();reglages();return;
@@ -1541,7 +1606,7 @@ function act(a,el){
   case"note":G.note=+el.dataset.n;document.querySelectorAll("[data-act=note]").forEach(b=>b.classList.toggle("on",+b.dataset.n<=G.note));return;
   case"avisgo":avisEnvoi();return;
   case"suite":afterFight();return;
-  case"menu":G.phase="menu";break;
+  case"menu":quitteJour();G.phase="menu";break;
   case"regles":$("#ov").innerHTML=`<div class="pan"><div class="row sp"><h2 class="grand-t">Comment jouer</h2><button data-act="fermer">Fermer</button></div>${REGLES}</div>`;return;
   case"carnet":codex(el.dataset.t||"ligne");return;
   case"fermer":overlay("");return;
@@ -1593,7 +1658,7 @@ function boucle(tr){const a=tr.filter(w=>tOf(w)>0);if(!a.length)return `<div cla
 const pips=(n,m,c)=>Array.from({length:m},(_,i)=>`<i class="${i<n?c:""}"></i>`).join("");
 function overlay(html){$("#ov").innerHTML=html?`<div class="pan">${html}<div class="row" style="justify-content:flex-end"><button data-act="fermer">Fermer</button></div></div>`:"";paint()}
 const REGLES=`<div class="aide"><div><h3>Le duel</h3><p>Une étincelle part de la locomotive et déclenche chaque wagon, l’un après l’autre, puis recommence.</p><p>Convoi court : tours plus rapides. Convoi long : plus de PV et plus d’effets.</p><p>L’ordre compte : Dynamo, Télégraphe, Tender et Amplificateur aident leurs voisins.</p></div>
-<div><h3>Le voyage</h3><p>Neuf gares. Un arrêt le premier jour, deux ensuite, puis le duel du soir.</p><p>Sept victoires ouvrent Terminus. Trois défaites arrêtent le voyage.</p><p>L’adversaire du soir est visible dès le matin : adaptez-vous.</p></div>
+<div><h3>Le voyage</h3><p>Neuf gares. Un arrêt le premier jour, deux ensuite, puis le duel du soir.</p><p>Sept victoires ouvrent Terminus. Trois défaites arrêtent le voyage.</p><p>L’adversaire du soir est visible dès le matin : adaptez-vous.</p><p>Voyage du jour : le même pour tous. Seul le premier essai compte.</p></div>
 <div><h3>Le convoi</h3><p>Deux wagons identiques de même rang fusionnent.</p><p>Trois wagons d’une école donnent un bonus, cinq le renforcent.</p><p>Glissez un wagon pour le déplacer, le garer ou le vendre.</p></div>
 <div><h3>Bon à savoir</h3><p>Touchez un wagon, une relique ou une pastille pour lire sa fiche.</p><p>Clavier : Espace pour avancer, 1 à 5 pour choisir, V pour la vitesse.</p><p>Le voyage est sauvegardé. Vos convois sont envoyés au serveur et deviennent les adversaires d’autres joueurs.</p></div></div>`;
 function render(){
@@ -1605,6 +1670,7 @@ function render(){
  <div class="heros-m">${Object.keys(HEROS).map(h=>{const H=HEROS[h],ok=debloq(h);return `<button class="hero-m${G.hero===h?" sel":""}${ok?"":" clos"}" data-act="hero" data-h="${h}"><div class="fen"><canvas class="face" width="32" height="32" data-face="${h}"></canvas></div><b>${ok?H.n:"Inconnu"}</b><span class="loc">${ok?H.loco:H.dv[1]}</span></button>`}).join("")}</div>
  ${(()=>{const r=store("dc_run"),D=store("dc_rival"),m=store("dc_peril")||0,o=[`<button class="dep" data-act="start"><b>${r&&r.v===1?"Nouveau départ":"Départ"}</b></button>`];
   if(r&&r.v===1&&HEROS[r.hero])o.push(`<button class="rep" data-act="reprendre"><b>Reprendre le voyage</b><span>${HEROS[r.hero].n} · jour ${r.day} · ${r.wins}/7 · ${r.lives} vie${r.lives>1?"s":""}</span></button>`);
+  {const k=jourCle(),q=jourRec(k),e=store("dc_run_j"),en=e&&e.v===1&&e.jour===k;o.push(`<button class="jou" data-act="jour" data-tip="Le même voyage pour tout le monde : même machiniste, mêmes arrêts, mêmes adversaires. Seul votre premier essai compte."><b>${en?"Reprendre le jour":"Voyage du jour"}</b><span>${HEROS[jourHero(k)].n}${en?" · "+e.wins+"/7":q?" · votre score "+q.w+"/7":" · "+jourNom(k)}</span></button>`);if(CLS.ok&&CLS.d===k)o.push(`<button class="jou" data-act="cls"><b>Classement</b></button>`)}
   if(D)o.push(`<div class="riv"><b>Défi de ${propre(D.nom)}</b><span>Son convoi vous attend sur ${D.t.length} gare${D.t.length>1?"s":""}.</span><button data-act="sansrival">Retirer</button></div>`);
   if(m)o.push(`<button class="per" data-act="peril" data-tip="Des adversaires mieux équipés et un gardien plus solide. Dès le péril 3, une relique de plus en face. Au péril 5, deux vies seulement. Cote en plus à l’arrivée."><b>Péril ${G.peril}</b><span>sur ${m} débloqué${m>1?"s":""}</span></button>`);
   return o.length?`<div class="bande">${o.join("")}</div>`:""})()}
@@ -1633,9 +1699,9 @@ function render(){
  <img class="pare px" src="${UIA.wind}" alt="">
  <div class="giro"><b>${v?"TERMINUS":REG[ti].n.toUpperCase()}</b><i>■</i><span>${v?"ARRIVÉE":"FIN DE LIGNE"}</span></div>
  <div id="fin" class="final"><div class="pan">
-  <div class="row sp" style="align-items:flex-start"><h2 class="${v?"gagne":"perd"}">${v?"TERMINUS":"CONVOI DÉTRUIT"}</h2><div class="row"><button class="go" data-act="start">Nouveau départ</button><button data-act="defi">Défier un ami</button><button data-act="avis">Donner un avis</button><button data-act="menu">Menu</button></div></div>
+  <div class="row sp" style="align-items:flex-start"><h2 class="${v?"gagne":"perd"}">${v?"TERMINUS":"CONVOI DÉTRUIT"}</h2><div class="row"><button class="go" data-act="start">Nouveau départ</button>${G.jour?`<button data-act="jourtxt">Partager mon score</button>${CLS.ok&&jourCle()===G.jour?`<button data-act="cls">Classement</button>`:""}`:`<button data-act="defi">Défier un ami</button>`}<button data-act="avis">Donner un avis</button><button data-act="menu">Menu</button></div></div>
   <p class="rec">${v?"La grande porte s’ouvre. Derrière, des quais éclairés, des enfants qui courent, et le bruit de l’eau.":"Votre convoi s’immobilise dans la cendre. Son écho, lui, continuera de rouler sur la Ligne."}</p>
-  <p class="rec">${HEROS[G.hero].n} · ${G.wins} victoire${G.wins>1?"s":""} en ${G.hist.length} duel${G.hist.length>1?"s":""} · Cote <b class="${G.delta>=0?"gagne":"perd"}">${G.delta>=0?"+":""}${G.delta}</b>, soit ${G.rating} (${rang(G.rating)})</p>${G.rv?`<p class="rec"><b>Défi contre ${propre(G.rv.n)}</b> : ${G.rv.w} victoire${G.rv.w>1?"s":""}, ${G.rv.l} défaite${G.rv.l>1?"s":""}</p>`:""}${G.debloque?`<p class="rec"><b class="gagne">Péril ${G.debloque} débloqué</b> : la Ligne vous attend, en plus dure.</p>`:""}${(G.nvh||[]).map(h=>`<p class="rec"><b class="gagne">${HEROS[h].n}</b> rejoint les machinistes. À essayer au prochain départ.</p>`).join("")}
+  <p class="rec">${HEROS[G.hero].n} · ${G.wins} victoire${G.wins>1?"s":""} en ${G.hist.length} duel${G.hist.length>1?"s":""}${G.jour?"":` · Cote <b class="${G.delta>=0?"gagne":"perd"}">${G.delta>=0?"+":""}${G.delta}</b>, soit ${G.rating} (${rang(G.rating)})`}</p>${G.jour&&jourRec(G.jour)?`<p class="rec"><b>Voyage du ${jourNom(G.jour)}</b> : ${jourRec(G.jour).e>1?`essai ${jourRec(G.jour).e}. Votre score du jour reste celui du premier, ${jourRec(G.jour).w}/7.`:"premier essai, c’est votre score du jour."}</p>`:""}${G.rv?`<p class="rec"><b>Défi contre ${propre(G.rv.n)}</b> : ${G.rv.w} victoire${G.rv.w>1?"s":""}, ${G.rv.l} défaite${G.rv.l>1?"s":""}</p>`:""}${G.debloque?`<p class="rec"><b class="gagne">Péril ${G.debloque} débloqué</b> : la Ligne vous attend, en plus dure.</p>`:""}${(G.nvh||[]).map(h=>`<p class="rec"><b class="gagne">${HEROS[h].n}</b> rejoint les machinistes. À essayer au prochain départ.</p>`).join("")}
   ${quai({hero:G.hero,train:G.train})}${fiche({train:G.train})}<div class="row">${rels(G.rel)}</div></div></div><section class="tdb"><div class="halo"></div></section>`;paint();return}
  const E=G.enemy,st=G.stop,R=reg(),H=HEROS[G.hero];let scene="";AMB=TH[ti].amb;A.style.setProperty("--decor","url("+decorURL(ti)+")");
  const card=(t,body,btn)=>`<div class="voie"><h3>${t}</h3>${body}${btn}</div>`;
@@ -1668,7 +1734,7 @@ function render(){
   <div class="bas">${(()=>{const n=E.train.length,r=E.rel||[],o=[];if(n>6)o.push(`<u class="tel">+${n-5} wagons</u>`);if(n>9)o.push(`<u class="pc">+${n-8} wagons</u>`);return (o.length?`<span class="nrel">${o.join("")}</span>`:"")+r.map(x=>`<span class="rel seul" data-r="${x}">${pictoH(x)}</span>`).join("")})()}</div><img class="haz" src="${UIA.hazard}" alt=""></aside>
  <img class="pare px" src="${UIA.wind}" alt="">
  <div class="giro"><b>${R.n.toUpperCase()}</b><i style="animation:cblink 1.4s steps(1) infinite">›››</i><span>${nx.toUpperCase()}</span></div>
- <div class="coin-g"><span class="st" style="color:#e8d6b4">JOUR ${G.day}</span><span class="cpt" data-tip="Sept victoires pour entrer à Terminus"><em>VICTOIRES</em><b>${G.wins}/7</b></span><span class="cpt vies" data-tip="Chaque duel classé perdu coûte une vie. À zéro, le convoi s’arrête."><em>VIES</em>${[0,1,2].map(i=>`<i class="lampe${i<G.lives?" on":""}"></i>`).join("")}<b>${G.lives}/3</b></span></div>
+ <div class="coin-g"><span class="st" style="color:#e8d6b4">${G.jour?"DU JOUR · ":""}JOUR ${G.day}</span><span class="cpt" data-tip="Sept victoires pour entrer à Terminus"><em>VICTOIRES</em><b>${G.wins}/7</b></span><span class="cpt vies" data-tip="Chaque duel classé perdu coûte une vie. À zéro, le convoi s’arrête."><em>VIES</em>${[0,1,2].map(i=>`<i class="lampe${i<G.lives?" on":""}"></i>`).join("")}<b>${G.lives}/3</b></span></div>
  <div class="coin-d st" data-tip="${R.l}">${R.md}</div>
  <img class="pendu" src="${UIA.charm}" alt="" style="left:1208px;top:30px;width:58px;animation:csway 3.4s ease-in-out infinite">
  <img class="pendu" src="${UIA.mask}" alt="" style="left:-4px;top:200px;width:58px;animation:csway 4.2s ease-in-out infinite reverse">
@@ -1941,6 +2007,18 @@ body.ciblage .cab .tdb::before{top:-82px!important}
 #hud .chips *{letter-spacing:0!important}
 .petit .cab .ecran:not(.grand) .ligne .nm{font-size:16px!important;line-height:15px!important}.petit .cab .ecran:not(.grand) .ligne .nm b,.petit .cab .ecran:not(.grand) .pv em{font-size:16px!important}
 .petit .cab #fin h3{font-size:20px}.petit .cab #fin table{font-size:18px!important}
+
+/* ===== lot 3 : voyage du jour ===== */
+.cab.menu .bande .jou{background:#1f4a44;color:#e6fff4;border-color:#7dd8c0}
+.cab.menu .bande button{white-space:nowrap}
+#ov .cls{font-size:19px;margin:8px 0;min-width:620px}#ov .cls td,#ov .cls th{padding:3px 12px;text-align:left}#ov .cls .moi td{background:rgba(163,36,26,.16);font-weight:700}
+.petit #ov .cls{font-size:23px}
+#ov .cls th{color:#8a1a10!important}
+.cab.menu .bande>button{flex-direction:column;justify-content:center;gap:1px!important;line-height:1.05;padding:5px 14px}
+.cab.over #fin .rec .gagne{color:#1f6a3a!important}.cab.over #fin .rec .perd{color:#a3140a!important}.cab.over #fin .fiche b{filter:brightness(.4) saturate(1.5)!important}
+.cab.over #fin .row.sp{flex-wrap:nowrap}.cab.over #fin .row.sp .row{flex-wrap:wrap;justify-content:flex-end;row-gap:8px;flex:1}
+.cab .dossier .pro b{font-size:14px;white-space:nowrap;letter-spacing:-.2px}
+.petit .cab.menu .bande{gap:7px;left:90px!important;width:1100px!important}.petit .cab.menu .bande>*{padding:6px 12px}
 `}));
 function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);document.body.classList.toggle("petit",k<.72);$("#stage").style.setProperty("--k",k)}
 addEventListener("resize",fit);fit();
@@ -2214,7 +2292,7 @@ function startFight(en,kind,opt){
  try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
  const me=mySpec(),foe={hero:en.hero,name:en.name,train:en.train,day:G.day,rel:en.rel||[],hpMul:en.hpMul,hpAdd:en.hpAdd,boss:en.boss},ti=Math.min(REG.length,G.day)-1,L=layers(ti);AMB=L.T.amb;
  const PP=PAINT[ti];POS[0].y=PP&&PP.ok?PP.pos[0]:300;POS[1].y=PP&&PP.ok?PP.pos[1]:160;
- F=mkFight(me,foe,reg().mod);F.kind=kind;F.opt=opt||{};F.spec=[me,foe];
+ F=mkFight(me,foe,reg().mod);F.kind=kind;F.opt=opt||{};F.spec=[me,foe];if(G.jour){F.rng=graine(G.jour+"|duel"+cleArret()+kind);F.ac=0}
  if(G.buff==="jam"&&kind==="pvp"){F.s[1].jam=2.5;G.buff=null}
  if(G.buff==="weak"&&kind==="pvp"){F.s[1].hp=Math.round(F.s[1].hp*.85);G.buff=null}
  const dk=L.T.deco;
@@ -2455,7 +2533,7 @@ function hud(){plaques();
 function loop(now){
  if(G.phase!=="fight"||!F)return;let dt=Math.max(0,Math.min(.05,(now-V.last)/1000));V.last=now;if(V.pause)dt=0;if(F.over&&V.endT<.3)dt*=.4;
  if(!F.over){V.ch=(V.ch||0)-dt*(G.speed||1);if(V.ch<=0){V.ch=.3;sfx("chuff")}}
- try{if(V.stop>0)V.stop-=dt;else if(!F.over&&dt)for(let i=0;i<G.speed;i++)step(F,dt);
+ try{if(V.stop>0)V.stop-=dt;else if(!F.over&&dt){if(F.rng){F.ac+=dt*G.speed;while(F.ac>=1/60&&!F.over){F.ac-=1/60;step(F,1/60)}}else for(let i=0;i<G.speed;i++)step(F,dt)}
  consume()}catch(e){F.ev.length=0;if(!V.errLog){V.errLog=1;console.error(e)}}
  if(F.over){V.endT+=dt;const L=1-F.win;V.off[L]-=dt*(20+V.endT*70);V.off[F.win]=Math.min(10,V.off[F.win]+dt*8);V.bt-=dt;
   if(V.bt<=0&&V.endT<1.5){V.bt=.11;const p=tgt(L);boom(p.x,p.y,14);V.shake=.12;sfx("big")}}
@@ -2475,7 +2553,7 @@ function bilan(){
    +`<div class="compte"><div>VIES ${[0,1,2].map(i=>`<i class="vie${i<l?" on":""}${!won&&i===l?" perdue":""}"></i>`).join("")}</div><div>VICTOIRES ${[0,1,2,3,4,5,6].map(i=>`<i class="cran${i<v?" on":""}${won&&i===v-1?" neuf":""}"></i>`).join("")} ${v}/7</div></div>`}
  $("#fin").innerHTML=`<div class="pan"><div class="row sp"><h2 class="${won?"gagne":"perd"}">${won?"VICTOIRE":"DÉFAITE"} en ${F.t.toFixed(1)} s</h2><button class="go" data-act="suite">Continuer</button></div><div>${suite}</div>${won?"":`<div class="conseil"><b>Ce qui a coûté le duel :</b> ${conseil()}</div>`}<div class="bilan">${col(0)}${col(1)}</div></div>`;}
 function afterFight(){
- const won=F.win===0,kind=F.kind,opt=F.opt;F=null;G.phase="build";
+ const won=F.win===0,kind=F.kind,opt=F.opt;if(kind==="pvp")G.tps=(G.tps||0)+F.t;F=null;G.phase="build";
  if(kind==="pve"){
   if(won){if(opt.gold)G.gold+=opt.gold;if(opt.item&&!gain(opt.item)){G.gold+=Math.ceil(price(opt.item)/2);toast("Plus de place : wagon revendu")}if(opt.rel)gainRel(opt.rel)}
   else if(opt.loseGold)G.gold=Math.max(0,G.gold-opt.loseGold);
@@ -2483,11 +2561,11 @@ function afterFight(){
  G.hist.push(won);G.trace=(G.trace||[]).concat({day:G.day,train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod})),rel:G.rel.slice(),hpMul:G.hpMul,hpAdd:G.hpAdd});srvEnvoi(G.trace[G.trace.length-1],G.wins);if(G.enemy.rival){G.rv=G.rv||{n:G.enemy.name,w:0,l:0};G.rv[won?"w":"l"]++}const gs=store("dc2_ghosts")||[];gs.push({hero:G.hero,day:G.day,rel:G.rel.slice(),train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod}))});store("dc2_ghosts",gs.slice(-40));
  if(has("pri"))G.gold+=3;if(G.hero==="baron")G.gold+=3;
  if(won){G.wins++;G.gold+=has("t_b2")?4:2}else{G.lives--;G.gold+=has("t_b2")?12:4}
- if(G.wins>=7||G.lives<=0){G.delta=G.wins*10-25+(G.wins>=7?5*(G.peril||0):0);store("dc_run",null);{const av0=Object.keys(HEROS).filter(debloq),v=store("dc_voyages")||[];v.unshift({d:Date.now(),h:G.hero,w:G.wins,n:G.hist.length,p:G.peril||0,t:G.train.map(w=>[w.id,w.tier])});store("dc_voyages",v.slice(0,30));{store("dc_best",Math.max(1,store("dc_best")||0,G.wins));G.nvh=Object.keys(HEROS).filter(h=>debloq(h)&&!av0.includes(h))}if(G.wins>=7){const m=store("dc_peril")||0;if((G.peril||0)>=m&&m<5){store("dc_peril",m+1);G.debloque=m+1}}}G.rating=Math.max(0,G.rating+G.delta);store("dc_rating",G.rating);G.phase="over";render();return}
+ if(G.wins>=7||G.lives<=0){G.delta=G.jour?0:G.wins*10-25+(G.wins>=7?5*(G.peril||0):0);store(G.jour?"dc_run_j":"dc_run",null);if(G.jour)jourFin();{const av0=Object.keys(HEROS).filter(debloq),v=store("dc_voyages")||[];v.unshift({d:Date.now(),h:G.hero,w:G.wins,n:G.hist.length,p:G.peril||0,t:G.train.map(w=>[w.id,w.tier])});store("dc_voyages",v.slice(0,30));{store("dc_best",Math.max(1,store("dc_best")||0,G.wins));G.nvh=Object.keys(HEROS).filter(h=>debloq(h)&&!av0.includes(h))}if(G.wins>=7&&!G.jour){const m=store("dc_peril")||0;if((G.peril||0)>=m&&m<5){store("dc_peril",m+1);G.debloque=m+1}}}G.rating=Math.max(0,G.rating+G.delta);store("dc_rating",G.rating);G.phase="over";render();return}
  G.day++;const tir=has("tir")?Math.min(5,Math.floor(G.gold/5)):0;
  G.gold+=7+2*G.day+tir+G.train.concat(G.stash).reduce((a,w)=>a+(W[w.id].fx[0][0]==="income"?W[w.id].fx[0][1][w.tier]:0),0);
  G.stopN=0;G.sel=null;G.selRel=null;G.enemy=pickEnemy(G.day);G.arrive=1;
- if(G.day===4||[3,5,7].includes(G.day)&&relPick(3).length){G.sub="relic";G.relOpts=G.day===4?TAL[G.hero]:relPick(3);G.stop=null;G.options=[];render()}else{genOptions();render()}}
+ if(G.day===4||[3,5,7].includes(G.day)&&relPick(3).length){G.sub="relic";G.relOpts=G.day===4?TAL[G.hero]:semis("relique"+G.day,()=>relPick(3));G.stop=null;G.options=[];render()}else{genOptions();render()}}
 const defiLien=()=>SITE+"#defi="+defiCode(G.trace,G.hero,store("dc_nom")||"Un rival");
 function defiEcran(){overlay(`<h2>Défier un ami</h2><div class="lore">Ce lien contient votre voyage, gare par gare. Chaque soir, votre ami affrontera le convoi que vous aviez ce jour-là.</div><label class="champ">Votre nom <input id="nom-defi" maxlength="16" value="${propre(store("dc_nom"))}" placeholder="Un rival"></label><input id="lien-defi" class="lien" readonly value="${defiLien()}"><div class="row"><button class="go" data-act="copie">Copier le lien</button>${navigator.share?'<button data-act="partage">Partager</button>':""}</div>`)}
 /* conseil après une défaite : ce qui a vraiment coûté le duel */
