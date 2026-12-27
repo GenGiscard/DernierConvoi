@@ -289,20 +289,20 @@ const TAGC={Feu:["#e2562b","#ffb347","#7a2413"],Acier:["#8a94a6","#d5dcea","#454
 const ECOLES={Feu:["Brûlures appliquées +2","Brûlures appliquées +3, elles s’atténuent deux fois moins vite"],Acier:["Dégâts +15 %","Dégâts +35 %, critiques +10 %"],Signal:["Charge 12 % plus rapide","Charge 18 % plus rapide, une étincelle de plus pendant 6 s"],Atelier:["PV max +20 %","PV max +40 %, soins +50 %"],Chimie:["Rouille appliquée +1","Rouille appliquée +2, elle ronge deux fois plus fort"]};
 const W={
  lf:{n:"Lance-flammes",s:1,t:1.2,tag:"Feu",top:"flame",fx:[["burn",[4,6,10,15]]]},
- ch:{n:"Chaudière",s:2,t:1.6,tag:"Feu",top:"boiler",fx:[["dmg",[10,18,30,50]],["heat",[3,5,9,15]]]},
- mb:{n:"Mortier à braises",s:3,t:2.6,tag:"Feu",top:"mortar",fx:[["dmg",[25,45,75,125]],["burn",[5,8,13,20]]]},
- so:{n:"Soufflet",s:1,t:1.0,tag:"Feu",top:"amp",fx:[["dmgPerBurn",[2.5,4,6,9]]]},
+ ch:{n:"Chaudière",s:2,t:1.6,tag:"Feu",top:"boiler",fx:[["dmg",[12,21,35,58]],["heat",[3,5,9,15]]]},
+ mb:{n:"Mortier à braises",s:3,t:2.6,tag:"Feu",top:"mortar",fx:[["dmg",[21,40,72,122]],["burn",[4,7,12,20]]]},
+ so:{n:"Soufflet",s:1,t:1.0,tag:"Feu",top:"amp",fx:[["dmgPerBurn",[2.8,4.5,6.8,10]]]},
  ci:{n:"Wagon-citerne",s:2,t:0,tag:"Feu",top:"tank",fx:[["auraBurn",[3,4,6,9]]]},
  fo:{n:"Fournaise",s:2,t:2.4,tag:"Feu",top:"furnace",fx:[["burn",[4,6,10,15]],["consume",[6,9,13,20]]]},
  fg:{n:"Wagon-forge",s:2,t:0,tag:"Feu",top:"anvil",fx:[["rage",[25,38,58,90]]]},
  c75:{n:"Canon de 75",s:2,t:1.8,tag:"Acier",top:"cannon",crit:.25,fx:[["dmg",[20,35,60,100]]]},
  ga:{n:"Gatling",s:1,t:0.5,tag:"Acier",top:"gatling",fx:[["dmg",[3,5,9,15]]]},
- pl:{n:"Plaques rivetées",s:1,t:1.0,tag:"Acier",top:"plates",fx:[["shield",[8,14,24,40]]]},
+ pl:{n:"Plaques rivetées",s:1,t:1.0,tag:"Acier",top:"plates",fx:[["shield",[9,16,28,47]]]},
  cu:{n:"Wagon cuirassé",s:3,t:0,tag:"Acier",top:"armored",fx:[["startShield",[50,95,170,290]]]},
- ep:{n:"Éperon",s:2,t:2.0,tag:"Acier",top:"ram",fx:[["shield",[8,14,24,40]],["dmgPerShield",[60,85,120,170]]]},
- ob:{n:"Obusier lourd",s:3,t:3.2,tag:"Acier",top:"cannon",tail:1.5,fx:[["dmg",[46,85,143,240]]]},
+ ep:{n:"Éperon",s:2,t:2.0,tag:"Acier",top:"ram",fx:[["shield",[9,16,27,45]],["dmgPerShield",[60,85,120,170]]]},
+ ob:{n:"Obusier lourd",s:3,t:3.2,tag:"Acier",top:"cannon",tail:1.5,fx:[["dmg",[42,80,140,238]]]},
  tj:{n:"Tourelle jumelle",s:2,t:1.4,tag:"Acier",top:"gatling",fx:[["dmg",[8,14,24,40]],["dmg",[8,14,24,40]]]},
- bs:{n:"Batterie de salut",s:3,t:3.0,tag:"Acier",top:"battery",fx:[["dmgPerTag",[16,27,45,74],"Acier"]]},
+ bs:{n:"Batterie de salut",s:3,t:3.0,tag:"Acier",top:"battery",fx:[["dmgPerTag",[17,29,49,80],"Acier"]]},
  an:{n:"Ancre de voie",s:1,t:0,tag:"Acier",top:"anchor",fx:[["antiJam",[40,55,70,85]]]},
  pt:{n:"Wagon à pointes",s:2,t:0,tag:"Acier",top:"spikes",fx:[["thorns",[3,5,8,12]]]},
  dy:{n:"Dynamo",s:1,t:1.2,tag:"Signal",top:"dynamo",fx:[["haste",[1,2,2,3]],["dmg",[2,4,7,12]]]},
@@ -313,19 +313,19 @@ const W={
  am:{n:"Amplificateur",s:1,t:0,tag:"Signal",top:"amp",fx:[["amp",[15,22,30,45]]]},
  hg:{n:"Horloge de gare",s:1,t:1.4,tag:"Signal",top:"clock",fx:[["tempo",[4,5,7,9]]]},
  ac:{n:"Accumulateur",s:2,t:0,tag:"Signal",top:"accu",fx:[["accu",[11,19,32,52]]]},
- at:{n:"Wagon-atelier",s:2,t:1.8,tag:"Atelier",top:"tent",fx:[["heal",[28,48,82,135]]]},
- gr:{n:"Grue de réparation",s:1,t:1.2,tag:"Atelier",top:"crane",fx:[["heal",[6,11,18,30]],["shield",[7,12,20,33]]]},
- ho:{n:"Wagon-hôpital",s:3,t:2.8,tag:"Atelier",top:"tent",fx:[["heal",[48,84,140,230]],["cleanse"]]},
- si:{n:"Siphon",s:2,t:1.6,tag:"Atelier",top:"tank",fx:[["drain",[12,22,37,60]]]},
+ at:{n:"Wagon-atelier",s:2,t:1.8,tag:"Atelier",top:"tent",fx:[["heal",[32,57,104,182]]]},
+ gr:{n:"Grue de réparation",s:1,t:1.2,tag:"Atelier",top:"crane",fx:[["heal",[7,13,23,40]],["shield",[8,14,24,40]]]},
+ ho:{n:"Wagon-hôpital",s:3,t:2.8,tag:"Atelier",top:"tent",fx:[["heal",[46,84,148,255]],["cleanse"]]},
+ si:{n:"Siphon",s:2,t:1.6,tag:"Atelier",top:"tank",fx:[["drain",[12,23,42,70]]]},
  re:{n:"Wagon-restaurant",s:2,t:0,tag:"Atelier",top:"coach",fx:[["maxHp",[60,120,210,340]]]},
  cb:{n:"Wagon de charbon",s:1,t:0,tag:"Atelier",top:"crate",fx:[["income",[1,2,3,4]]]},
  tn:{n:"Tender",s:1,t:0,tag:"Atelier",top:"tender",fx:[["echo",[4,3,3,2]]]},
- ex:{n:"Extincteur",s:1,t:1.4,tag:"Atelier",top:"flame",fx:[["douse",[4,7,11,18]],["shield",[5,9,15,24]]]},
- pa:{n:"Pulvérisateur",s:1,t:1.3,tag:"Chimie",top:"flame",fx:[["rust",[1,2,3,5]]]},
- cc:{n:"Cuve corrosive",s:2,t:2.2,tag:"Chimie",top:"tank",fx:[["rust",[3,5,8,13]]]},
- ca:{n:"Catalyseur",s:1,t:1.0,tag:"Chimie",top:"tesla",fx:[["dmgPerRust",[2,3,4,6]]]},
+ ex:{n:"Extincteur",s:1,t:1.4,tag:"Atelier",top:"flame",fx:[["douse",[5,9,14,24]],["shield",[6,11,18,30]]]},
+ pa:{n:"Pulvérisateur",s:1,t:1.3,tag:"Chimie",top:"flame",fx:[["rust",[1,2,4,7]]]},
+ cc:{n:"Cuve corrosive",s:2,t:2.0,tag:"Chimie",top:"tank",fx:[["rust",[3,5,9,16]]]},
+ ca:{n:"Catalyseur",s:1,t:1.0,tag:"Chimie",top:"tesla",fx:[["dmgPerRust",[2,3,5,8]]]},
  po:{n:"Poudrière",s:1,t:1.5,tag:"Chimie",top:"crate",fx:[["dmg",[28,48,82,135]],["selfDmg",[8,14,24,40]]]},
- al:{n:"Alambic",s:2,t:1.8,tag:"Chimie",top:"still",fx:[["rustPerBurn",[1,2,3,5]]]}
+ al:{n:"Alambic",s:2,t:1.8,tag:"Chimie",top:"still",fx:[["rustPerBurn",[1,2,4,7]]]}
 };
 const IDS=Object.keys(W);
 const MODS={
@@ -369,11 +369,11 @@ const REG=[
  {n:"Les Fils Chantants",l:"Des lieues de fils télégraphiques qui bourdonnent dans le vent.",mod:"fils",md:"Une étincelle de plus pour chaque convoi."},
  {n:"Terminus",l:"La dernière gare libre. Un seul convoi entre par la grande porte.",mod:"cendres",md:"Soins et Blindage gagnés réduits de 30 %."}];
 const HEROS={
- chauffeuse:{n:"La Chauffeuse",loco:"Salamandre",col:["#c4513f","#ffb347","#6a2018"],face:[6,"#8a2f1c","#e0b08a"],bio:"Née dans une soute à charbon. Elle parle à sa chaudière, et la chaudière répond.",pas:"Vos Brûlures appliquées gagnent +3.",sif:"Plein régime",sifd:"Vos étincelles vont 2,5 fois plus vite pendant 3 s."},
+ chauffeuse:{n:"La Chauffeuse",loco:"Salamandre",col:["#c4513f","#ffb347","#6a2018"],face:[6,"#8a2f1c","#e0b08a"],bio:"Née dans une soute à charbon. Elle parle à sa chaudière, et la chaudière répond.",pas:"Vos Brûlures appliquées gagnent +3. L’adversaire commence le duel en feu : 4 Brûlure, plus 2 par jour de voyage.",sif:"Plein régime",sifd:"Vos étincelles vont 2,5 fois plus vite pendant 3 s."},
  ferrailleur:{n:"Le Ferrailleur",loco:"Mastodonte",col:["#6f7f9a","#d5dcea","#333c4d"],face:[7,"#4a5a70","#c9a080"],bio:"Ancien garde du Col. Il a blindé sa locomotive avec les portes de sa caserne.",pas:"Vous démarrez chaque duel avec 10 % de vos PV en Blindage.",sif:"Éperonnage",sifd:"Gagnez 15 % de vos PV en Blindage, puis infligez votre Blindage en dégâts."},
  telegraphiste:{n:"La Télégraphiste",loco:"Fil d’Ariane",col:["#2a8f8a","#f6e05e","#124845"],face:[8,"#1f5a5a","#e8c0a0"],bio:"Elle écoute les fils. Elle sait toujours qui roule devant, et à quelle vitesse.",pas:"Vos wagons se chargent 10 % plus vite.",sif:"Court-circuit",sifd:""},
- baron:{n:"Le Baron Ballast",loco:"Péage",col:["#6a4a8a","#e8c25a","#33204a"],face:[1,"#3a2a4a","#e8c0a0"],bio:"Il possédait un pont. Il préfère maintenant posséder la Ligne, un wagon à la fois.",pas:"5 écus de plus au départ, et le premier renouvellement de chaque étal est gratuit.",dv:[1,"Terminez un voyage"]},
- veuve:{n:"La Veuve du rail",loco:"Crêpe noir",col:["#3a3f55","#c9d1da","#1a1c2a"],face:[4,"#2a2233","#d9b89a"],bio:"Elle a repris le convoi de son mari. Elle dit qu’il lui parle encore, la nuit, dans la chaudière.",pas:"Votre Rouille appliquée gagne +1, et la moitié de ses dégâts vous répare.",dv:[4,"Gagnez 4 duels dans un même voyage"]},
+ baron:{n:"Le Baron Ballast",loco:"Péage",col:["#6a4a8a","#e8c25a","#33204a"],face:[1,"#3a2a4a","#e8c0a0"],bio:"Il possédait un pont. Il préfère maintenant posséder la Ligne, un wagon à la fois.",pas:"5 écus de plus au départ, 3 de plus après chaque duel, et le premier renouvellement de chaque étal est gratuit.",dv:[1,"Terminez un voyage"]},
+ veuve:{n:"La Veuve du rail",loco:"Crêpe noir",col:["#3a3f55","#c9d1da","#1a1c2a"],face:[4,"#2a2233","#d9b89a"],bio:"Elle a repris le convoi de son mari. Elle dit qu’il lui parle encore, la nuit, dans la chaudière.",pas:"Votre Rouille appliquée gagne +1, et la moitié de ses dégâts vous répare. Tous les 4 tirs, votre convoi applique 1 Rouille.",dv:[4,"Gagnez 4 duels dans un même voyage"]},
  horloger:{n:"L’Horloger aveugle",loco:"Remontoir",col:["#a8642a","#f6d98a","#4a2a12"],face:[5,"#4a3a5a","#c9a88a"],bio:"Il règle sa locomotive à l’oreille. Plus le duel dure, plus elle tourne juste.",pas:"Chaque tour complet de votre étincelle accélère vos wagons de 4 %, jusqu’à 32 %.",dv:[7,"Atteignez Terminus"]}
 };
 /* machinistes à débloquer : dv = [meilleur nombre de victoires demandé, consigne] */
@@ -396,9 +396,9 @@ Object.assign(REL,{
  t_h2:{n:"Contretemps",d:"Chaque tour de votre étincelle ralentit l’adversaire de 3 %, jusqu’à 24 %."}});
 /* gardiens de Terminus : l'un des trois est tiré au départ et annoncé */
 const BOSS={
- levi:{n:"Le Léviathan",hero:"ferrailleur",face:"leviathan",tags:["Acier","Acier"],rel:["riv","pou"],per:9,mn:"ÉPERONNAGE",m:"Toutes les 9 s, il éperonne : 8 % de vos PV max. À mi-vie, il se couvre de Blindage.",x:"Le Léviathan barre la dernière voie. Trois fois plus long qu’un convoi ordinaire, il n’a jamais laissé passer personne.",a:"Prévoyez du Blindage, et des dégâts en réserve pour la seconde moitié."},
+ levi:{n:"Le Léviathan",hero:"ferrailleur",face:"leviathan",tags:["Acier","Acier"],rel:["riv","pou"],per:9,mn:"ÉPERONNAGE",m:"Toutes les 9 s, il éperonne : 6 % de vos PV max. À mi-vie, il se couvre de Blindage.",x:"Le Léviathan barre la dernière voie. Trois fois plus long qu’un convoi ordinaire, il n’a jamais laissé passer personne.",a:"Prévoyez du Blindage, et des dégâts en réserve pour la seconde moitié."},
  veil:{n:"La Veilleuse",hero:"telegraphiste",face:"veilleuse",tags:["Signal","Signal"],rel:["gra","par"],per:8,mn:"COUPURE",m:"Toutes les 8 s, elle vous met en panne 1,5 s. À mi-vie, elle lance une étincelle de plus.",x:"La Veilleuse attend, tous feux bleus allumés. Quand elle coupe le courant, la Ligne entière se tait.",a:"Une Ancre de voie ou un Paratonnerre raccourcit ses pannes."},
- goul:{n:"La Goule",hero:"veuve",face:"goule",tags:["Chimie","Feu"],rel:["sel","gras"],per:7,mn:"CRACHAT",m:"Toutes les 7 s, elle crache de la Rouille. À mi-vie, elle efface ses Brûlures et sa Rouille, et se répare.",x:"La Goule ronge les rails sous ses propres roues. L’air pique les yeux bien avant qu’on la voie.",a:"Extincteur et Wagon-hôpital, ou un duel très court."}};
+ goul:{n:"La Goule",hero:"veuve",face:"goule",tags:["Chimie","Feu"],rel:["sel","gras"],per:6,mn:"CRACHAT",m:"Toutes les 6 s, elle crache de la Rouille. À mi-vie, elle efface ses Brûlures et sa Rouille, et se répare.",x:"La Goule ronge les rails sous ses propres roues. L’air pique les yeux bien avant qu’on la voie.",a:"Extincteur et Wagon-hôpital, ou un duel très court."}};
 const BK=Object.keys(BOSS),bossDe=e=>BOSS[e.boss]||BOSS.levi;
 const PSEUDOS=["Vapeur_Noire","LocoMotiv","Mme_Piston","Ballast42","Chef_de_Gare","Tchou2Rage","Rouille_Fine","Aiguilleur_Fou","Braise_Express","Bielle_et_Bete","Petit_Gris","Cendrine"];
 const PILLARDS=["Pillards du ravin","Draisine folle","Contrebandiers","Train fantôme"];
@@ -409,7 +409,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a), ri=n=>Math.floor(Math.random()*n), pick=
 const tOf=w=>{const t=W[w.id].t;let v=Array.isArray(t)?t[w.tier]:t;if(w.mod==="leg")v*=.8;if(w.mod==="lou")v*=1.2;return v};
 const price=w=>[3,5,8][W[w.id].s-1]*[1,2,4,8][w.tier]+(w.mod?3:0);
 const sizeOf=tr=>tr.reduce((a,w)=>a+W[w.id].s,0);
-const baseHp=d=>170+75*(d-1);
+const baseHp=d=>Math.round((170+75*(d-1))*(1+.08*Math.max(0,d-4))); /* plus de PV en fin de Ligne : des duels lisibles */
 let UID=1; const mk=(id,tier=0,mod)=>({id,tier,uid:UID++,mod:mod||null});
 function store(k,v){try{if(v===undefined){const r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2400)}
@@ -474,7 +474,7 @@ const LORE=[
  {t:"L’étincelle",x:"Un convoi blindé ne se pilote pas wagon par wagon. Une étincelle part de la chaudière, court le long du câble d’attelage et réveille chaque machine à son passage. Un bon machiniste ne règle pas ses canons : il règle l’ordre de ses wagons."},
  {t:"Les échos",x:"Quand un convoi tombe, le télégraphe garde la trace de sa composition et de sa manière de se battre. Les cheminots appellent cela un écho. On dit que les échos roulent encore la nuit, et qu’on les croise parfois sur la voie."},
  {t:"Terminus",x:"La dernière gare libre, derrière des remparts plus vieux que l’Embrasement. On y trouverait de l’eau courante, des champs verts, et une porte qui ne s’ouvre qu’à un convoi par saison."},
- {t:"Le Léviathan",x:"Un convoi immense qui garde la porte de Terminus et ne s’arrête jamais. Personne n’a vu son machiniste. Les rares rescapés disent qu’il ne tire pas pour tuer, mais pour trier."}];
+ {t:"Le Léviathan",x:"Un convoi immense qui garde la porte de Terminus et ne s’arrête jamais. Il n’est pas seul : la Goule et la Veilleuse se relaient devant la porte. Les rares rescapés disent qu’ils ne tirent pas pour tuer, mais pour trier."}];
 const REG_H=[
  ["Ancienne gare de triage devenue le bazar de tous ceux qui partent. On y vend des wagons rafistolés, des cartes fausses et des promesses d’eau.","« Le chef de gare garde une carte de la Ligne d’avant l’Embrasement. Il ne la montre à personne. »"],
  ["Une mer s’est évaporée ici en une seule nuit. Il en reste une croûte blanche qui brûle les yeux, et une usine de pompage où plus personne ne travaille.","« Le sel des Salines fait rouiller un essieu en trois jours. Les Distillateurs le récoltent pour leurs cuves. »"],
@@ -1130,7 +1130,7 @@ const POV={"0": "assets/9c31ee96ef.webp", "1": "assets/137560a263.webp", "2": "a
 /* ============ COMBAT (simulation) ============ */
 function mkSide(sp,ix,mod){
  const h=sp.hero,R=new Set(sp.rel||[]),s={ix,hero:h,name:sp.name,rel:R,shield:0,burn:0,rust:0,jam:0,jamImm:0,haste:0,pressure:0,boostT:0,tempo:0,thorns:0,rage:0,
-  bk:sp.boss?(BOSS[sp.boss]?sp.boss:"levi"):null,bn:sp.boss?bossDe(sp).per:0,slow:0,tn:0,inv:0,burnPlus:(h==="chauffeuse"?3:0)+(R.has("t_c1")?2:0),rustPlus:(h==="veuve"?1:0)+(R.has("sel")?1:0)+(mod==="sel"?1:0),dmgMult:mod==="fonderie"?1.2:1,critPlus:R.has("pou")?.15:0,speed:(h==="telegraphiste"?1.1:1)*(mod==="vent"?.9:1),
+  bk:sp.boss?(BOSS[sp.boss]?sp.boss:"levi"):null,bn:sp.boss?bossDe(sp).per:0,slow:0,tn:0,vn:0,inv:0,burnPlus:(h==="chauffeuse"?3:0)+(R.has("t_c1")?2:0),rustPlus:(h==="veuve"?1:0)+(R.has("sel")?1:0)+(mod==="sel"?1:0),dmgMult:mod==="fonderie"?1.2:1,critPlus:R.has("pou")?.15:0,speed:(h==="telegraphiste"?1.1:1)*(mod==="vent"?.9:1),
   keep:R.has("gras")?.9:.8,healMult:mod==="cendres"?.7:1,shieldMult:(R.has("riv")?1.3:1)*(mod==="cendres"?.7:1),jamRes:R.has("par")?.5:1,pressRate:R.has("sif")?1.6:1,rustFast:false,
   ai:sp.ai!==false,aiWait:rnd(.3,2.5),uses:0,st:{burn:0,rust:0,sif:0,thorn:0},wag:[],act:[],sparks:[]};
  if(mod==="canicule")s.keep=1-(1-s.keep)/2;
@@ -1159,7 +1159,8 @@ function mkSide(sp,ix,mod){
  s.hp=s.maxHp;
  if(s.act.length){const n=Math.min(4,1+(R.has("aig")?1:0)+(lv("Signal")===2?1:0)+(mod==="fils"?1:0));const perm=1+(mod==="fils"?1:0);for(let q=0;q<n;q++){const k={i:Math.floor(q*s.act.length/n)%s.act.length,p:0,h:false};if(q>=perm)k.ttl=6;s.sparks.push(k)}}
  return s}
-function mkFight(a,b,mod){return{t:0,mod:mod||null,stormT:mod==="erg"?15:22,s:[mkSide(a,0,mod),mkSide(b,1,mod)],ev:[],bt:0,rt:0,over:false,win:-1,storm:false}}
+function mkFight(a,b,mod){const F={t:0,mod:mod||null,stormT:mod==="erg"?15:22,s:[mkSide(a,0,mod),mkSide(b,1,mod)],ev:[],bt:0,rt:0,over:false,win:-1,storm:false};
+ [a,b].forEach((sp,i)=>{if(sp.hero==="chauffeuse"&&sp.train.length)F.s[1-i].burn+=4+2*(sp.day||1)});return F}
 function hit(F,s,o,w,v,crit){v=Math.max(0,Math.round(v));const a=Math.min(o.shield,v);o.shield-=a;o.hp-=v-a;if(w)w.st.d+=v;
  s.pressure+=40*v/o.maxHp*s.pressRate;o.pressure+=70*v/o.maxHp*o.pressRate;F.ev.push({k:"dmg",s:s.ix,w:w?w.ix:-1,v,crit});
  if(w&&o.thorns>0){const t=o.thorns,b=Math.min(s.shield,t);s.shield-=b;s.hp-=t-b;o.st.thorn+=t;F.ev.push({k:"tick",s:s.ix,v:t,c:"#d5dcea"})}
@@ -1197,7 +1198,7 @@ function fire(F,s,o,w,depth){
  else if(w.mod==="cor"){o.rust+=1+T;F.ev.push({k:"rust",s:s.ix,w:w.ix,v:1+T})}
  else if(w.mod==="vam")healS(F,s,w,4*(T+1));
  if(depth<4)for(const j of [w.ix-1,w.ix+1]){const a=s.wag[j];if(a&&a.accu){a.chg++;if(a.chg>=3){a.chg=0;a.flash=.15;a.st.f++;dmgOf(F,s,o,a,a.accu)}}}}
-function trig(F,s,o,w){fire(F,s,o,w,0);w.cnt++;let n=0;if(w.echoN&&w.cnt%w.echoN===0)n++;if(w.mod==="jum"&&Math.random()<.25)n++;if(s.rel.has("que")&&w.ix===s.act[s.act.length-1])n++;if(s.rel.has("t_t2")&&++s.tn%5===0)n++;
+function trig(F,s,o,w){fire(F,s,o,w,0);w.cnt++;let n=0;if(w.echoN&&w.cnt%w.echoN===0)n++;if(w.mod==="jum"&&Math.random()<.25)n++;if(s.rel.has("que")&&w.ix===s.act[s.act.length-1])n++;if(s.rel.has("t_t2")&&++s.tn%5===0)n++;if(s.hero==="veuve"&&++s.vn%4===0)o.rust+=1;
  for(let q=0;q<n&&s.hp>0&&o.hp>0;q++)fire(F,s,o,w,1)}
 function whistle(F,s){return false;
  if(s.pressure<100||F.over)return false;const o=F.s[1-s.ix];s.pressure=0;s.uses++;s.aiWait=rnd(.3,2.5);
@@ -1212,14 +1213,14 @@ function tour(s,o){if(s.hero==="horloger")s.tempo=Math.min(Math.max(.32,s.tempo)
 /* attaques et seconde phase des gardiens */
 function gardien(F,s,o,dt){const B=BOSS[s.bk];s.bn-=dt;
  if(s.bn<=0){s.bn+=B.per;
-  if(s.bk==="levi")hit(F,s,o,null,o.maxHp*.08,true);
+  if(s.bk==="levi")hit(F,s,o,null,o.maxHp*.06,true);
   else if(s.bk==="veil"){o.jam=Math.max(o.jam,1.5*o.jamRes);F.ev.push({k:"jam",s:s.ix,w:-1,v:+o.jam.toFixed(1)})}
-  else{const v=3+Math.round(o.maxHp/220);o.rust+=v;F.ev.push({k:"rust",s:s.ix,w:-1,v})}
+  else{const v=4+Math.round(o.maxHp/190);o.rust+=v;F.ev.push({k:"rust",s:s.ix,w:-1,v})}
   F.ev.push({k:"boss",s:s.ix,tx:B.mn})}
  if(!s.ph2&&s.hp<s.maxHp/2&&s.hp>0){s.ph2=true;
-  if(s.bk==="levi")s.shield+=Math.round(s.maxHp*.18);
+  if(s.bk==="levi")s.shield+=Math.round(s.maxHp*.14);
   else if(s.bk==="veil"){if(s.act.length)s.sparks.push({i:0,p:0,h:false})}
-  else{s.burn=0;s.rust=0;s.hp=Math.min(s.maxHp,s.hp+Math.round(s.maxHp*.1))}
+  else{s.burn=0;s.rust=0;s.hp=Math.min(s.maxHp,s.hp+Math.round(s.maxHp*.18))}
   F.ev.push({k:"boss",s:s.ix,tx:"SECONDE PHASE",p2:1})}}
 function step(F,dt){
  if(F.over)return;F.t+=dt;
@@ -1241,7 +1242,7 @@ function step(F,dt){
  F.rt+=dt;if(F.rt>=1){F.rt-=1;for(let i=0;i<2;i++){const s=F.s[i],o=F.s[1-i];if(s.rust>0){const v=s.rust*(o.rustFast?2:1)*(o.rel.has("t_v1")&&s.hp<s.maxHp/2?2:1);s.hp-=v;o.st.rust+=v;if(o.hero==="veuve"&&o.hp>0)o.hp=Math.min(o.maxHp,o.hp+Math.round(v/2));F.ev.push({k:"tick",s:i,v,c:"#9ac438"})}}}
  for(const s of F.s)if(s.hp<=0){if(s.inv>0)s.hp=1;else if(s.rel.has("t_v2")&&!s.dv){s.dv=true;s.inv=2;s.hp=1;F.ev.push({k:"boss",s:s.ix,tx:"DERNIER VOYAGE"})}}
  if(F.s[0].hp<=0||F.s[1].hp<=0){F.over=true;F.win=F.s[0].hp>=F.s[1].hp?0:1}}
-function simScore(sp){const F=mkFight(sp,{hero:"chauffeuse",name:"",train:[],day:sp.day,hpAdd:1e6});const h0=F.s[1].hp;while(F.t<14&&!F.over)step(F,.05);const s=F.s[0];
+function simScore(sp){const F=mkFight(sp,{hero:"horloger",name:"",train:[],day:sp.day,hpAdd:1e6});const h0=F.s[1].hp;while(F.t<14&&!F.over)step(F,.05);const s=F.s[0];
  return h0-F.s[1].hp+.7*(s.shield+s.wag.reduce((a,w)=>a+w.st.h,0))}
 
 /* ============ FANTÔMES ============ */
@@ -1250,7 +1251,7 @@ function merge(lists){let again=true,did=false;while(again){again=false;const al
   for(const a of all){if(a.tier>=3)continue;const b=all.find(x=>x!==a&&x.id===a.id&&x.tier===a.tier);if(b){a.tier++;if(!a.mod)a.mod=b.mod;for(const L of lists){const i=L.indexOf(b);if(i>=0)L.splice(i,1)}again=did=true;break}}}return did}
 function genGhost(day,k,name,tg){
  let gold=((k||KG)+.11*(G.peril||0))*Array.from({length:day},(_,i)=>9+2*i).reduce((a,b)=>a+b,0);
- const hero=pick(Object.keys(HEROS)),tags=tg||[pick(Object.keys(TAGC)),pick(Object.keys(TAGC))],tr=[],cap=Math.min(12,5+day);
+ const hero=pick(Object.keys(HEROS)),tags=tg||[pick(Object.keys(TAGC)),pick(Object.keys(TAGC))],tr=[],cap=Math.min(12,5+day);if(hero==="baron")gold*=1.12;
  for(let n=0;n<140&&gold>=3;n++){const w=rollW(day,Math.random()<(tg?.88:.75)?pick(tags):null),c=price(w);if(c>gold)continue;
   const dup=tr.find(x=>x.id===w.id&&x.tier===w.tier&&x.tier<3);
   if(!dup&&sizeOf(tr)+W[w.id].s>cap)continue;
@@ -1262,13 +1263,13 @@ function genGhost(day,k,name,tg){
  if(day>=4&&!tg)rel.push(pick(TAL[hero].filter(t=>t!=="t_b2")));
  let best=tr.slice(),bs=-1;for(let n=0;n<14;n++){const p=tr.slice().sort(()=>Math.random()-.5),sc=simScore({hero,name:"",train:p,day,rel});if(sc>bs){bs=sc;best=p}}
  return{hero,name:name||pick(PSEUDOS),train:best,day,rel,cote:Math.round((G.rating||1000)+rnd(-60,60))}}
-function boss(day){const id=BOSS[G.bossId]?G.bossId:"levi",B=BOSS[id],e=genGhost(Math.min(9,day+1),1.05,B.n,B.tags);e.hero=B.hero;e.boss=id;e.hpMul=1.22+.08*(G.peril||0);e.rel=[...new Set(e.rel.concat(B.rel))];e.cote=G.rating+150;return e}
+function boss(day){const id=BOSS[G.bossId]?G.bossId:"levi",B=BOSS[id],e=genGhost(Math.min(9,day+1),1.05,B.n,B.tags);e.hero=B.hero;e.boss=id;e.hpMul=(id==="goul"?1.36:1.22)+.08*(G.peril||0);e.rel=[...new Set(e.rel.concat(B.rel))];e.cote=G.rating+150;return e}
 function pickEnemy(day){if(G.wins===6)return boss(day);
  {const D=store("dc_rival"),x=D&&D.t&&D.t.find(t=>t.day===day);if(x)return{hero:D.hero,name:D.nom,rival:1,train:x.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:x.rel,hpMul:x.hpMul,hpAdd:x.hpAdd,cote:"Défi"}}
  srvLit(day);srvLit(day+1);{const e=srvEnnemi(day);if(e)return e}
  const gs=(store("dc2_ghosts")||[]).filter(g=>g.day===day);
  if(gs.length&&Math.random()<.3){const g=pick(gs);return{hero:g.hero,name:"Votre écho",train:g.train.map(w=>mk(w.id,w.tier,w.mod)),day,rel:g.rel||[],cote:G.rating}}
- return genGhost(day,KG*(day===1?.7:day===2?.85:1))}
+ const g=genGhost(day,KG*(day===1?.7:day===2?.85:1));if(day<3&&!(G.peril>0))g.hpMul=day===1?.65:.85;return g}
 
 /* ============ PARTIE ============ */
 const G={phase:"menu",hero:"chauffeuse",rating:store("dc_rating")||1000,speed:1,son:true,mus:true,rel:[]};
@@ -1489,7 +1490,7 @@ function act(a,el){
   case"avisgo":avisEnvoi();return;
   case"suite":afterFight();return;
   case"menu":G.phase="menu";break;
-  case"regles":overlay(REGLES);return;
+  case"regles":$("#ov").innerHTML=`<div class="pan"><div class="row sp"><h2 class="grand-t">Comment jouer</h2><button data-act="fermer">Fermer</button></div>${REGLES}</div>`;return;
   case"carnet":codex(el.dataset.t||"ligne");return;
   case"fermer":overlay("");return;
   case"fiche":overlay(`<h2>Convoi de ${G.enemy.name}</h2><div class="muted">${HEROS[G.enemy.hero].n} : ${HEROS[G.enemy.hero].pas}</div>${fiche(G.enemy)}<div class="row">${rels(G.enemy.rel||[])}</div>`);return;
@@ -1524,16 +1525,25 @@ function quai(sp,cls){return `<div class="quai mini${cls||""}"><canvas class="lo
 function fiche(sp){return `<div class="fiche">${sp.train.map(w=>{const d=W[w.id];return `<div><b style="color:${TAGC[d.tag][1]}">${d.n}</b> <span class="muted">${TIERS[w.tier]}${tOf(w)>0?" · "+tOf(w).toFixed(1)+" s":" · passif"}</span> ${court(w)}${w.mod?` <em style="color:${MODS[w.mod].col}">${MODS[w.mod].n}</em>`:""}</div>`}).join("")}</div>`}
 function rels(list,col){return list.map(r=>`<span class="rel" data-r="${r}">${REL[r].n}</span>`).join(col?"":" ")}
 function ecoles(tr){const c={};tr.forEach(w=>c[W[w.id].tag]=(c[W[w.id].tag]||0)+1);return Object.keys(c).map(t=>{const n=c[t],lv=n>=5?2:n>=3?1:0;return `<span class="chip${lv===2?" max":lv===1?" on":""}" data-tip="École ${t}. À 3 wagons : ${ECOLES[t][0]}. À 5 : ${ECOLES[t][1]}.">${t} ${n}/${n>=3?5:3}</span>`}).join(" ")}
-function cases(){const libre=slots(G.day)-sizeOf(G.train),o=[];
+/* largeur d'un emplacement : le convoi remplit l'écran de la planche de bord */
+const PETIT=()=>document.body.classList.contains("petit");
+function uTrain(){return Math.min(PETIT()?46:52,640/(Math.max(slots(G.day),sizeOf(G.train))+2.25))}
+/* voie de garage : la plus grande taille qui laisse voir tous les wagons */
+function uGar(){const H=(PETIT()?206:226)-(PETIT()?22:19)*Math.max(0,G.rel.length-1);
+ for(let u=38;u>15;u--){let r=1,x=0;for(const w of G.stash){const l=W[w.id].s*u+2;if(x+l>142&&x){r++;x=0}x+=l}if(r*(u*2.2+2)<=H)return u}return 15}
+function cases(){const libre=slots(G.day)-sizeOf(G.train),o=[],u=uTrain(),mx=Math.floor(640/u-2.25)-Math.max(slots(G.day),sizeOf(G.train));
  for(let i=0;i<libre;i++)o.push(`<div class="case libre"><span>Libre</span></div>`);
- for(let n=slots(G.day)+1,d=G.day+1;n<=12+(has("pas")?1:0);n++,d++)o.push(`<div class="case bloq"><span>Jour ${d}</span></div>`);
+ for(let n=slots(G.day)+1,d=G.day+1;n<=12+(has("pas")?1:0)&&d-G.day<=mx;n++,d++)o.push(`<div class="case bloq"><span>Jour ${d}</span></div>`);
  return o.join("")}
 function cycle(tr){return tr.reduce((a,w)=>a+tOf(w),0)}
 function boucle(tr){const a=tr.filter(w=>tOf(w)>0);if(!a.length)return `<div class="boucle"><em>Aucun wagon actif</em></div>`;
  return `<div class="boucle" data-tip="Ordre de tir : l’étincelle part de la locomotive et suit cet ordre. La largeur de chaque case est le temps de charge du wagon."><em>Étincelle</em>${a.map(w=>`<span style="flex:${tOf(w)} 1 0;background:${TAGC[W[w.id].tag][0]}">${W[w.id].n} ${tOf(w).toFixed(1)}</span>`).join("")}</div>`}
 const pips=(n,m,c)=>Array.from({length:m},(_,i)=>`<i class="${i<n?c:""}"></i>`).join("");
 function overlay(html){$("#ov").innerHTML=html?`<div class="pan">${html}<div class="row" style="justify-content:flex-end"><button data-act="fermer">Fermer</button></div></div>`:"";paint()}
-const REGLES=`<h2>Comment jouer</h2><div class="lore" style="font-size:21px;max-width:900px">Une étincelle part de la locomotive et déclenche chaque wagon qu’elle traverse, puis recommence. Un convoi court boucle plus vite : chaque wagon ajouté retarde tous les autres. L’ordre compte : Dynamo, Télégraphe, Tender et Amplificateur agissent sur leurs voisins.<br><br>Neuf gares, chacune avec son climat. Trois arrêts par jour : commerce, rencontre, préparation. Puis le duel du soir contre l’écho d’un autre convoi, visible dès le matin.<br><br>Deux wagons identiques de même rang fusionnent. Trois wagons d’une école activent un bonus, cinq le renforcent. Sept victoires avant trois défaites pour entrer à Terminus.<br><br>Survolez ou touchez un wagon, une relique ou une pastille pour lire sa fiche. Le pronostic, sur la fiche de l’adversaire, réagit à l’ordre de vos wagons.<br><br>Clavier : Espace pour avancer, 1 à 5 pour choisir, V pour la vitesse du duel. Le voyage est sauvegardé tout seul.<br><br>Quand le serveur est ouvert, vos convois et le nom choisi dans « Défier un ami » sont envoyés pour servir d’adversaires aux autres joueurs.</div>`;
+const REGLES=`<div class="aide"><div><h3>Le duel</h3><p>Une étincelle part de la locomotive et déclenche chaque wagon, l’un après l’autre, puis recommence.</p><p>Convoi court : tours plus rapides. Convoi long : plus de PV et plus d’effets.</p><p>L’ordre compte : Dynamo, Télégraphe, Tender et Amplificateur aident leurs voisins.</p></div>
+<div><h3>Le voyage</h3><p>Neuf gares. Un arrêt le premier jour, deux ensuite, puis le duel du soir.</p><p>Sept victoires ouvrent Terminus. Trois défaites arrêtent le voyage.</p><p>L’adversaire du soir est visible dès le matin : adaptez-vous.</p></div>
+<div><h3>Le convoi</h3><p>Deux wagons identiques de même rang fusionnent.</p><p>Trois wagons d’une école donnent un bonus, cinq le renforcent.</p><p>Glissez un wagon pour le déplacer, le garer ou le vendre.</p></div>
+<div><h3>Bon à savoir</h3><p>Touchez un wagon, une relique ou une pastille pour lire sa fiche.</p><p>Clavier : Espace pour avancer, 1 à 5 pour choisir, V pour la vitesse.</p><p>Le voyage est sauvegardé. Vos convois sont envoyés au serveur et deviennent les adversaires d’autres joueurs.</p></div></div>`;
 function render(){
  const A=$("#app");A.className="";document.body.classList.toggle("ciblage",G.phase==="build"&&G.sub==="stop"&&!!G.stop&&(G.stop.type==="atelier"||G.stop.type==="forge"&&!!G.stop.chosen));$("#tip").style.display="none";
  if(G.phase==="menu"){AMB=TH[0].amb;const HS=HEROS[G.hero];A.className="cab menu";A.innerHTML=`
@@ -1554,7 +1564,7 @@ function render(){
  <section class="tdb"><div class="halo"></div>
   <div class="mano"><img class="px" src="${UIA.hole}" alt="" style="left:0;top:0;width:173px;height:221px"><img src="${UIA.mano}" alt="" style="left:41px;top:56px;width:114px;height:114px"><img class="aiguille" src="${UIA.needle}" alt="" style="left:54px;top:107px;width:82px;height:13px;transform-origin:44px 50%;--a:${-45+270*Math.min(1,G.rating/2000)}deg"><span class="val">${G.rating}</span><span class="vapeur" style="left:140px;top:150px"></span><span class="lbl" style="left:16px;top:194px;width:150px">COTE ${rang(G.rating).toUpperCase()}</span></div>
   <div class="fente"><img class="px" src="${UIA.slot}" alt="" style="position:absolute;left:0;top:0;width:77px;height:221px"><div class="or" style="height:60px"></div><span class="lbl" style="left:0;top:202px;width:77px;font-size:11px">CHARBON</span></div>
-  <div class="ecran"><div class="fond"></div><div class="in mfiche">
+  <div class="ecran grand"><div class="fond"></div><div class="in mfiche">
    <div class="hd"><span>MACHINISTE EN SERVICE · ${HS.n.toUpperCase()}</span></div>
    <div class="mrow"><canvas class="loco" width="172" height="132" data-loco="${G.hero}"></canvas><div class="bio"><b>${HS.pas}</b><span>Au jour 4, un savoir-faire : ${TAL[G.hero].map(t=>`<u data-r="${t}">${REL[t].n}</u>`).join(" ou ")}.</span><i>${HS.bio}</i></div></div></div><div class="scan"></div></div>
   <div class="leviers"><img class="px" src="${UIA.lev}" alt="">
@@ -1578,7 +1588,7 @@ function render(){
  const E=G.enemy,st=G.stop,R=reg(),H=HEROS[G.hero];let scene="";AMB=TH[ti].amb;A.style.setProperty("--decor","url("+decorURL(ti)+")");
  const card=(t,body,btn)=>`<div class="voie"><h3>${t}</h3>${body}${btn}</div>`;
  if(G.sub==="relic")scene=`<h2>${G.day===4?`Savoir-faire : ${H.n} choisit sa voie`:"Butin de la Ligne : choisissez une relique"}</h2><div class="voies nu">${G.relOpts.map(r=>card(REL[r].n,`<div class="txt">${REL[r].d}</div>`,`<button data-act="takerel" data-r="${r}">Prendre</button>`)).join("")}</div>`;
- else if(G.sub==="choose")scene=`<h2>Arrêt ${G.stopN+1} sur ${nStops(G.day)} · ${["commerce","sur la voie"][G.stopN]}</h2><div class="voies">${G.options.map((o,i)=>`<div class="voie t-${o.type}" style="--c:${(ILLU[o.type]||ILLU.marche).c}"><span class="type">${({marche:"Commerce",spec:"Commerce",butin:"Butin",raid:"Combat",atelier:"Amélioration",forge:"Amélioration",pret:"Écus",rencontre:"Rencontre",antiquaire:"Reliques"})[o.type]}</span><div class="illu">${o.ev?`<canvas class="npc" width="32" height="32" data-npc="${EVENTS.indexOf(o.ev)}"></canvas>`:illu(o)}</div><h3>${o.titre}</h3><div class="txt">${o.txt}</div><button data-act="voie" data-i="${i}">${o.type==="raid"?"Attaquer":"S’arrêter ici"}</button></div>`).join("")}</div>`;
+ else if(G.sub==="choose")scene=`<h2>Arrêt ${G.stopN+1} sur ${nStops(G.day)} · ${["commerce","sur la voie"][G.stopN]}</h2><div class="voies">${G.options.map((o,i)=>`<div class="voie clic t-${o.type}" data-act="voie" data-i="${i}" style="--c:${(ILLU[o.type]||ILLU.marche).c}"><span class="type">${({marche:"Commerce",spec:"Commerce",butin:"Butin",raid:"Combat",atelier:"Amélioration",forge:"Amélioration",pret:"Écus",rencontre:"Rencontre",antiquaire:"Reliques"})[o.type]}</span><div class="illu">${o.ev?`<canvas class="npc" width="32" height="32" data-npc="${EVENTS.indexOf(o.ev)}"></canvas>`:illu(o)}</div><h3>${o.titre}</h3><div class="txt">${o.txt}</div><button data-act="voie" data-i="${i}">${o.type==="raid"?"Attaquer":"S’arrêter ici"}</button></div>`).join("")}</div>`;
  else if(G.sub==="stop"&&(st.type==="marche"||st.type==="spec"))scene=`<div class="row sp"><h2>${st.titre}</h2><div class="row">${G.hero==="baron"&&!st.libre?`<button data-act="reroll">Renouveler (gratuit)</button>`:`<button data-act="reroll" ${G.gold<1?"disabled":""}>Renouveler (1 écu)</button>`}<button class="go" data-act="next">Repartir</button></div></div><div class="quai shop">${st.items.map(w=>wg(w,"shop",`<button data-act="buy" data-uid="${w.uid}" ${G.gold<price(w)?"disabled":""}>${price(w)} écus</button>`,1)).join("")||'<span class="vide muted">Étal vide.</span>'}</div>`;
  else if(G.sub==="stop"&&st.type==="butin")scene=`<div class="row sp"><h2>Convoi abandonné : prenez un wagon</h2><button data-act="next">Ne rien prendre</button></div><div class="quai shop">${st.items.map(w=>wg(w,"shop",`<button data-act="take" data-uid="${w.uid}">Prendre</button>`,1)).join("")}</div>`;
  else if(G.sub==="stop"&&st.type==="atelier")scene=`<div class="prete"><h2>Atelier du rail</h2><div class="lore">Touchez, dans votre convoi ou la voie de garage, le wagon à monter d’un rang.</div><button data-act="next">Passer</button></div>`;
@@ -1598,12 +1608,12 @@ function render(){
  <div class="col-g">
   <div class="carte-id"><canvas class="face" width="32" height="32" data-face="${G.hero}" data-tip="${H.pas}"></canvas><div><b class="st">${H.n}</b><span>${H.loco}</span></div></div>
   <div class="relbox">${G.rel.length?rels(G.rel):'<span class="st" style="font-size:12px;color:#bdae96;background:rgba(15,10,6,.8);padding:1px 6px">AUCUNE RELIQUE</span>'}</div>
-  <div class="garage-cab"><span class="t st">VOIE DE GARAGE · ${G.stash.length}/8</span><div class="quai mini" data-drop="stash">${G.stash.map(w=>wg(w,"stash")).join("")}</div><div id="vente" data-drop="sell">Déposer ici pour vendre</div></div></div>
+  <div class="garage-cab"><span class="t st">${PETIT()?"GARAGE":"VOIE DE GARAGE"} · ${G.stash.length}/8</span><div class="quai mini" data-drop="stash" style="--u:${uGar()}px!important">${G.stash.map(w=>wg(w,"stash")).join("")||'<span class="vg">Glissez ici les wagons à garder pour plus tard.</span>'}</div><div id="vente" data-drop="sell">${PETIT()?"Vendre ici":"Déposer ici pour vendre"}</div></div></div>
  <section class="scene">${scene}</section>
  <aside class="dossier${E.boss?" boss":""}"><img class="tape" src="${UIA.tape}" alt=""><h4>${E.boss?"GARDIEN DE TERMINUS":E.rival?"VOTRE RIVAL":E.joueur?"CONVOI D’UN JOUEUR":"CONVOI HOSTILE"}</h4>
   <div class="who"><canvas class="face" width="32" height="32" data-face="${E.boss?bossDe(E).face:E.hero}" data-flip="1" data-tip="${EH.pas}"></canvas><div><b>${E.name}</b><span>${EH.n} · ${E.cote}</span><span>Tour ${cycle(E.train).toFixed(1)} s</span></div></div><div class="pro" data-tip="Estimation tirée de duels simulés avec votre convoi actuel. Changez l’ordre des wagons et regardez-la bouger.">Pronostic <b id="prono">${G.train.length?"…":"aucun convoi"}</b></div>
-  <div class="liste${E.train.length>8?" serre":""}">${E.train.map(w=>`<div class="lw" data-uid="${w.uid}"><i style="background:${TAGC[W[w.id].tag][0]}"></i><span>${W[w.id].n}${w.tier?` <small>${"◆".repeat(w.tier+1)}</small>`:""}</span><em>${tOf(w)>0?tOf(w).toFixed(1)+" s":"passif"}</em></div>`).join("")}</div>
-  <div class="bas">${(E.rel||[]).map(r=>`<span class="rel" data-r="${r}">${REL[r].n}</span>`).join("")}<button data-act="fiche">FICHE</button></div><img class="haz" src="${UIA.hazard}" alt=""></aside>
+  <div class="liste${E.train.length>7?" serre":""}${E.train.length>9?" long":""}">${E.train.map(w=>`<div class="lw" data-uid="${w.uid}"><i style="background:${TAGC[W[w.id].tag][0]}"></i><span>${W[w.id].n}${w.tier?` <small>${"◆".repeat(w.tier+1)}</small>`:""}</span><em>${tOf(w)>0?tOf(w).toFixed(1)+" s":"passif"}</em></div>`).join("")}</div>
+  <div class="bas">${(()=>{const n=E.train.length,r=E.rel||[],o=[];if(n>7)o.push(`<u class="tel">+${n-6} wagon${n>7?"s":""}</u>`);if(n>9)o.push(`<u class="pc">+${n-8} wagons</u>`);return n>5&&r.length>1||n>9?`<span class="nrel">${o.join("")}${r.length?r.length+" relique"+(r.length>1?"s":""):""}</span>`:(o.length?`<span class="nrel">${o.join("")}</span>`:"")+r.map(x=>`<span class="rel" data-r="${x}">${REL[x].n}</span>`).join("")})()}<button data-act="fiche">FICHE</button></div><img class="haz" src="${UIA.hazard}" alt=""></aside>
  <img class="pare px" src="${UIA.wind}" alt="">
  <div class="giro"><b>${R.n.toUpperCase()}</b><i style="animation:cblink 1.4s steps(1) infinite">›››</i><span>${nx.toUpperCase()}</span></div>
  <div class="coin-g"><span class="st" style="color:#e8d6b4">JOUR ${G.day}</span><span class="cpt" data-tip="Sept victoires pour entrer à Terminus"><em>VICTOIRES</em><b>${G.wins}/7</b></span><span class="cpt vies" data-tip="Chaque duel classé perdu coûte une vie. À zéro, le convoi s’arrête."><em>VIES</em>${[0,1,2].map(i=>`<i class="lampe${i<G.lives?" on":""}"></i>`).join("")}<b>${G.lives}/3</b></span></div>
@@ -1613,9 +1623,9 @@ function render(){
  <section class="tdb"><div class="halo"></div>
   <div class="mano" data-tip="PV max de votre convoi pour le duel de ce soir"><img class="px" src="${UIA.hole}" alt="" style="left:0;top:0;width:173px;height:221px"><img src="${UIA.mano}" alt="" style="left:41px;top:56px;width:114px;height:114px"><img class="aiguille" src="${UIA.needle}" alt="" style="left:54px;top:107px;width:82px;height:13px;transform-origin:44px 50%;--a:${ang}deg"><span class="val">${hpMe}</span><span class="vapeur" style="left:140px;top:150px"></span><span class="vapeur" style="left:146px;top:150px;animation-delay:1.5s"></span><span class="lbl" style="left:16px;top:194px;width:150px">CHAUDIÈRE ${hpMe} PV</span></div>
   <div class="fente" data-tip="Vos écus"><img class="px" src="${UIA.slot}" alt="" style="position:absolute;left:0;top:0;width:77px;height:221px"><div class="or" style="height:${orH}px"></div><div class="n">${G.gold}</div><span class="lbl" style="left:0;top:202px;width:77px;font-size:11px">ÉCUS</span></div>
-  <div class="ecran"><div class="fond"></div><div class="in">
-   <div class="hd"><span>COMPOSITION ${sizeOf(G.train)}/${slots(G.day)} · TOUR ${cyc.toFixed(1)} S</span>${ecoles(G.train)}<div class="act">${z?`<b style="font-weight:500;color:#ffd166">${W[sw.id].n}</b><button data-act="avance" data-uid="${sw.uid}">Tête</button><button data-act="recule" data-uid="${sw.uid}">Queue</button><button data-act="swap" data-uid="${sw.uid}">${z==="train"?"Ranger":"Atteler"}</button><button data-act="sell" data-uid="${sw.uid}">Vendre +${Math.ceil(price(sw)/2)}</button>`:`<span class="legende" data-tip="Rang des wagons : ◆ Bronze, ◆◆ Argent, ◆◆◆ Or, ◆◆◆◆ Diamant"><span style="color:#c98a5a">◆</span><span style="color:#dfe6ee">◆◆</span><span style="color:#ffd166">◆◆◆</span><span style="color:#7fe9ff">◆◆◆◆</span></span>`}</div></div>
-   <div class="quai" data-drop="train"><canvas class="loco" width="172" height="132" data-loco="${G.hero}"></canvas>${G.train.map(w=>wg(w,"train")).join("")}${cases()}</div>
+  <div class="ecran grand"><div class="fond"></div><div class="in${z?" choisi":""}">
+   <div class="hd"><span>CONVOI ${sizeOf(G.train)}/${slots(G.day)} · TOUR ${cyc.toFixed(1)} S</span>${ecoles(G.train)}<div class="act">${z?`<b style="font-weight:500;color:#ffd166">${W[sw.id].n}</b><button data-act="avance" data-uid="${sw.uid}">Tête</button><button data-act="recule" data-uid="${sw.uid}">Queue</button><button data-act="swap" data-uid="${sw.uid}">${z==="train"?"Ranger":"Atteler"}</button><button data-act="sell" data-uid="${sw.uid}">Vendre +${Math.ceil(price(sw)/2)}</button>`:`<span class="legende" data-tip="Rang des wagons : ◆ Bronze, ◆◆ Argent, ◆◆◆ Or, ◆◆◆◆ Diamant"><span style="color:#c98a5a">◆</span><span style="color:#dfe6ee">◆◆</span><span style="color:#ffd166">◆◆◆</span><span style="color:#7fe9ff">◆◆◆◆</span></span>`}</div></div>
+   <div class="quai" data-drop="train" style="--u:${uTrain().toFixed(1)}px!important"><canvas class="loco" width="172" height="132" data-loco="${G.hero}"></canvas>${G.train.map(w=>wg(w,"train")).join("")}${cases()}</div>
    <div style="--cy:${Math.max(1,cyc).toFixed(1)}s;display:contents">${boucle(G.train)}</div></div><div class="scan"></div></div>
   <div class="leviers"><img class="px" src="${UIA.lev}" alt="">
    <span class="glow" style="left:51px;top:83px;width:28px;height:28px;background:radial-gradient(rgba(120,255,150,.9),rgba(60,255,120,0) 70%);animation:cpulse 1.8s ease-in-out infinite"></span>
@@ -1778,6 +1788,83 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .petit .cab.menu .hero-m b{font-size:19px!important;line-height:19px}.petit .cab.menu .hero-m .loc{font-size:16px!important;line-height:16px}.petit .cab.menu .mrow .bio b{font-size:22px}.petit .cab.menu .mrow .bio{font-size:19px!important}.petit .cab.menu .mrow .bio i{display:none}.petit .cab.menu .titre-m p{display:none}.petit .regl{font-size:26px}.petit .regl input{height:44px}.petit #ov .pan button{font-size:22px}.petit .cab.menu .bande>*{font-size:19px;padding:10px 18px}.petit .cab.menu .bande b{font-size:21px}
 .petit .cab #fin table{font-size:18px}.petit .arrivee .parchemin,.petit .arrivee .rumeur{font-size:23px}.petit .arrivee h3{font-size:13px}
 .petit #tuto{width:400px}.petit #tuto .tb{font-size:21px}.petit #tuto button{font-size:19px;padding:9px 14px}
+
+/* ===== lot 1 : convoi agrandi, textes lisibles ===== */
+.cab .ecran.grand{left:284px!important;top:-50px!important;width:690px!important;height:214px!important;border:14px solid #3a281c!important;border-image:url(${UIA.ecran}) 18 fill / 14px stretch!important;box-shadow:0 10px 22px rgba(0,0,0,.65);z-index:4;overflow:visible!important}
+.cab .ecran.grand .fond,.cab .ecran.grand .scan{overflow:hidden}
+.cab .ecran.grand .in{inset:2px 6px!important;gap:1px!important}
+.cab .ecran.grand .hd{min-height:23px!important;font-size:16px!important;gap:6px!important}
+.cab .ecran.grand .hd .chip{font-size:14px!important;padding:1px 5px!important}
+.cab .ecran.grand .hd button{font-size:15px!important;padding:2px 9px!important}
+.cab .ecran.grand .hd .legende{font-size:14px}
+.cab .ecran.grand .hd .act b{font-size:16px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.cab .ecran.grand .choisi .hd .chip{display:none}
+.cab .ecran.grand .quai{--lab:19px!important;overflow:hidden!important}
+.cab .ecran.grand .quai .wg .lab i{font-size:14px!important;line-height:17px!important}
+.cab .ecran.grand .quai .wg:after{font-size:9px!important;line-height:11px!important;top:1px!important}
+.cab .ecran.grand .case span{font-size:12px!important;line-height:12px}
+.cab .ecran.grand .boucle{height:21px!important;flex:0 0 auto}
+.cab .ecran.grand .boucle span,.cab .ecran.grand .boucle em{font-size:14px!important;line-height:19px!important}
+.cab .ecran.grand .boucle:after{top:5px}
+.cab .ecran.grand .mfiche .loco{width:210px!important;height:162px!important}
+.cab .ecran.grand .mfiche .bio{font-size:17px!important;line-height:1.2!important}.cab .ecran.grand .mfiche .bio b{font-size:19px!important}
+body.ciblage .cab .tdb::before{top:-82px!important}
+/* gauche et droite */
+.cab .relbox .rel{font-size:14px}
+.cab .garage-cab .t{font-size:13px}
+.garage-cab .vg{font:15px/18px 'Alegreya Sans',sans-serif;color:#bda98a;padding:8px;white-space:normal}
+.cab .dossier .who span{font-size:13px}.cab .dossier .lw{font-size:14px}.cab .dossier .liste.serre .lw{font-size:13px;line-height:15px}.cab .dossier .lw small{font-size:9px}
+.cab .dossier .rel,.cab .dossier .nrel{font-size:13px}.cab .dossier .nrel{font-family:'Special Elite',monospace;color:#5a3a1a}
+.cab .dossier button{font-size:15px;padding:4px 12px}
+.cpt em{font-size:13px!important}
+/* cartes, compteurs, boutons */
+.cab .scene .voie .type{font-size:14px}
+.cab .scene .voie.clic{cursor:pointer}
+.cab .scene .quai.shop .wg .lab i{font-size:15px;line-height:1.15}
+.cab.menu .hero-m .loc{font-size:14px!important}
+.cab .mano .lbl,.cab .fente .lbl{font-size:12px!important}
+.cab .mano .val{font-size:13px!important}
+.cab .leviers .btns button{font-size:14px!important}
+.cab .leviers .tag{font-size:14px!important}
+/* duel */
+.cab .ecran:not(.grand) .ligne .nm{width:124px!important;font-size:12px!important;line-height:13px!important}.cab .ecran:not(.grand) .ligne .nm b{font-size:14px!important}
+.cab .ecran:not(.grand) .pv em{font-size:13px!important}
+.cab #journal{font-size:13px!important;line-height:14px!important}
+/* aide et carnet */
+.aide{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;width:940px;max-width:100%;margin-top:10px}
+.aide h3{font:700 21px 'Stardos Stencil',monospace;color:#a3241a;margin:0 0 6px;border-bottom:1px dashed #8a6a3a}
+.aide p{font:18px/1.28 'Special Elite',monospace;color:#2a1c10;margin:0 0 7px}
+#ov .pan.carnet .cbody{gap:4px 26px}
+#ov .pan.carnet .entree{gap:2px}#ov .pan.carnet .entree h2{margin:3px 0 1px}
+#ov .pan.carnet .parchemin{line-height:1.2}
+#ov .pan h2.grand-t{font-size:28px!important}
+.cab .scene .voie .illu{flex:0 1 auto!important;min-height:0!important}.cab .scene .voies button:not(.ch){flex:0 0 auto!important}
+.cab .leviers .tag{font-size:13px!important;padding-left:5px!important;padding-right:5px!important;letter-spacing:0!important}
+.nrel u{display:block;text-decoration:none}.nrel u.tel{display:none}.cab .dossier .liste.long .lw:nth-child(n+9){display:none}
+/* telephone */
+.petit .cab .dossier .liste.serre .lw:nth-child(n+7){display:none}.petit .nrel u.tel{display:block}.petit .nrel u.pc{display:none}
+.petit .cab .leviers .tag{top:20px!important;z-index:5}
+.petit .cab .ecran.grand .hd{font-size:20px!important;min-height:30px!important}
+.petit .cab .ecran.grand .hd .chip{font-size:18px!important}
+.petit .cab .ecran.grand .hd button{font-size:19px!important;padding:5px 12px!important}
+.petit .cab .ecran.grand .hd .act b,.petit .cab .ecran.grand .hd .legende{display:none!important}
+.petit .cab .ecran.grand .quai .wg .lab i{font-size:17px!important}
+.petit .cab .ecran.grand .boucle{height:25px!important}.petit .cab .ecran.grand .boucle span,.petit .cab .ecran.grand .boucle em{font-size:17px!important;line-height:23px!important}
+.petit .cab .ecran.grand .case span{font-size:14px!important}
+.petit .cab .ecran.grand .mfiche .bio{font-size:19px!important}.petit .cab .ecran.grand .mfiche .bio b{font-size:21px!important;line-height:1.1}
+.petit .cab .scene .voie .illu{height:74px}
+.petit .cab .scene .voies button:not(.ch){font-size:23px!important;padding:16px 10px 17px!important}
+.petit .cab .leviers .btns{left:1048px!important;top:74px!important;width:226px!important}.petit .cab .leviers .btns button{font-size:17px!important;padding:17px 0!important}
+.petit .cab .scene h2{font-size:23px}
+.petit .cab .garage-cab .t{font-size:16px}.petit .garage-cab .vg{font-size:18px;line-height:20px}.petit #vente{font-size:16px!important}
+.petit .cab .dossier h4{font-size:15px}.petit .cab .dossier .who span{font-size:16px}.petit .cab .dossier .lw{font-size:17px}.petit .cab .dossier .liste.serre .lw{font-size:15px;line-height:16px}.petit .cab .dossier .rel,.petit .cab .dossier .nrel{font-size:16px}.petit .cab .dossier button{font-size:20px;padding:10px 16px}
+.petit .cab .mano .lbl,.petit .cab .fente .lbl{font-size:14px!important}
+.petit .cab .ecran:not(.grand) .ligne .nm{font-size:14px!important}.petit .cab .ecran:not(.grand) .ligne .nm b,.petit .cab .ecran:not(.grand) .pv em{font-size:15px!important}
+.petit .cpt em{font-size:17px!important}
+.petit .cab #fin table{font-size:17px!important}.petit .cab #fin table td:last-child,.petit .cab #fin table th:last-child:empty{display:none}
+.petit .aide{gap:8px 30px;width:1080px}.petit .aide h3{font-size:25px}.petit .aide p{font-size:22px;line-height:1.18;margin-bottom:6px}
+.petit #ov .pan.carnet .parchemin{font-size:19px!important}.petit #ov .pan.carnet .entree h2{font-size:20px!important}
+.petit #ov .pan .onglets button{padding:12px 16px 18px}
 `}));
 function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);document.body.classList.toggle("petit",k<.72);$("#stage").style.setProperty("--k",k)}
 addEventListener("resize",fit);fit();
@@ -1815,9 +1902,11 @@ const MUS=[[57,[0,2,3,5,7,8,10],84,"triangle"],[62,[0,2,4,5,7,9,10],76,"sine"],[
 const PROG=[0,5,2,6],hz=m=>440*Math.pow(2,(m-69)/12);
 /* musique : deux morceaux en boucle (gare et duel), fondu enchaîné selon la phase */
 const MUSSRC={duel:"assets/1f029f2543.mp3",gare:"assets/61bcfb20b0.mp3"};let MUSF=null;
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(MUSF)for(const k in MUSF){MUSF[k].pause();MUSF[k].volume=0}if(AC&&AC.state==="running")AC.suspend()}else if(AC&&AC.state==="suspended")AC.resume()});
 function musTick(){if(!AU)return;AU.sg.gain.value=G.son?.7*G.vs/100:0;AU.mg.gain.value=0;
  const on=G.mus&&G.vm>0,want=G.phase==="fight"?"duel":"gare";
  if(!MUSF){MUSF={};for(const k in MUSSRC){const a=new Audio(MUSSRC[k]);a.loop=true;a.preload="auto";a.volume=0;MUSF[k]=a}}
+ if(document.hidden)return;
  for(const k in MUSF){const a=MUSF[k],tv=on&&k===want?.6*G.vm/100:0;a.volume=Math.max(0,Math.min(1,a.volume+(tv-a.volume)*.12));
   if(tv>0&&a.paused){if(k==="duel")a.currentTime=0;a.play().catch(()=>{})}if(tv===0&&a.volume<.01&&!a.paused)a.pause()}}
 document.addEventListener("pointerdown",()=>{audio();if(AC&&AC.state==="suspended")AC.resume()},true);
@@ -2316,7 +2405,7 @@ function afterFight(){
   else if(opt.loseGold)G.gold=Math.max(0,G.gold-opt.loseGold);
   nextStop();return}
  G.hist.push(won);G.trace=(G.trace||[]).concat({day:G.day,train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod})),rel:G.rel.slice(),hpMul:G.hpMul,hpAdd:G.hpAdd});srvEnvoi(G.trace[G.trace.length-1],G.wins);if(G.enemy.rival){G.rv=G.rv||{n:G.enemy.name,w:0,l:0};G.rv[won?"w":"l"]++}const gs=store("dc2_ghosts")||[];gs.push({hero:G.hero,day:G.day,rel:G.rel.slice(),train:G.train.map(w=>({id:w.id,tier:w.tier,mod:w.mod}))});store("dc2_ghosts",gs.slice(-40));
- if(has("pri"))G.gold+=3;
+ if(has("pri"))G.gold+=3;if(G.hero==="baron")G.gold+=3;
  if(won){G.wins++;G.gold+=has("t_b2")?4:2}else{G.lives--;G.gold+=has("t_b2")?12:4}
  if(G.wins>=7||G.lives<=0){G.delta=G.wins*10-25+(G.wins>=7?5*(G.peril||0):0);store("dc_run",null);{const av0=Object.keys(HEROS).filter(debloq),v=store("dc_voyages")||[];v.unshift({d:Date.now(),h:G.hero,w:G.wins,n:G.hist.length,p:G.peril||0,t:G.train.map(w=>[w.id,w.tier])});store("dc_voyages",v.slice(0,30));{store("dc_best",Math.max(1,store("dc_best")||0,G.wins));G.nvh=Object.keys(HEROS).filter(h=>debloq(h)&&!av0.includes(h))}if(G.wins>=7){const m=store("dc_peril")||0;if((G.peril||0)>=m&&m<5){store("dc_peril",m+1);G.debloque=m+1}}}G.rating=Math.max(0,G.rating+G.delta);store("dc_rating",G.rating);G.phase="over";render();return}
  G.day++;const tir=has("tir")?Math.min(5,Math.floor(G.gold/5)):0;
